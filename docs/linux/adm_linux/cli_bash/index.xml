@@ -257,21 +257,10 @@ window.yaContextCb.push(() =&gt; {
 &lt;/script&gt;
 
 &lt;p&gt;То есть сгенерировать пароль в Linux поможет следующая команда:&lt;/p&gt;</description></item><item><title>Дата, время и часовой пояс в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/date-time-linux/</link><pubDate>Wed, 20 Jul 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/date-time-linux/</guid><description>&lt;h2 id="текущее-время-в-системе-linux"&gt;Текущее время в системе Linux&lt;/h2&gt;
-&lt;p&gt;Чтобы посмотреть текущее время на вашем сервере linux воспользуйтесь командой &lt;strong&gt;date&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;Чтобы посмотреть текущее время на сервере linux воспользуйтесь командой &lt;strong&gt;date&lt;/strong&gt;:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;$ date
 Ср 13 июл 2022 13:40:27 UTC
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;В выводе мы видим не только дату и время, но также и часовой пояс. Сейчас вместо часового пояса используется UTC.&lt;/p&gt;
-
-&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
-&lt;script&gt;
-window.yaContextCb.push(() =&gt; {
- Ya.Context.AdvManager.render({
- "blockId": "R-A-19820658-1",
- "renderTo": "yandex_rtb_R-A-19820658-1"
- })
-})
-&lt;/script&gt;
-
 &lt;p&gt;Также можно использовать другую команду — &lt;strong&gt;timedatectl&lt;/strong&gt;:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;$ timedatectl
  Local time: Ср 2022-07-20 07:56:41 UTC

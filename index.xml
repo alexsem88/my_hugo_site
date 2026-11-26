@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Sysadminium</title><link>https://blog.sysadminium.ru/</link><description>Recent content on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Sat, 21 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/index.xml" rel="self" type="application/rss+xml"/><item><title>О блоге</title><link>https://blog.sysadminium.ru/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/about/</guid><description>&lt;p&gt;&lt;strong&gt;Привет! Меня зовут Александр&lt;/strong&gt;. Я практикующий системный администратор с опытом более 10 лет (начал карьеру в 2013 году). А с 2014 года я плотно работаю с Linux, MikroTik и 1С.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Sysadminium</title><link>https://blog.sysadminium.ru/</link><description>Recent content on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/index.xml" rel="self" type="application/rss+xml"/><item><title>О блоге</title><link>https://blog.sysadminium.ru/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/about/</guid><description>&lt;p&gt;&lt;strong&gt;Привет! Меня зовут Александр&lt;/strong&gt;. Я практикующий системный администратор с опытом более 10 лет (начал карьеру в 2013 году). А с 2014 года я плотно работаю с Linux, MikroTik и 1С.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Как появился этот блог?&lt;/strong&gt; Всё началось с личных заметок. Чтобы не забыть полезные команды, настройки и решения задач, я начал всё записывать. Позже я создал канал во &lt;a href="https://vk.com/linux_windows_net"
  
  target="_blank" rel="noopener noreferrer"&gt;
@@ -12,7 +12,32 @@
 &lt;li&gt;регистрации и личных кабинетов;&lt;/li&gt;
 &lt;li&gt;собственной базы данных с информацией о посетителях.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Однако на сайте используется &lt;strong&gt;Яндекс Метрика&lt;/strong&gt;. Она нужна мне для того, чтобы понимать, сколько людей посещает сайт, какие материалы читают и насколько удобно пользоваться сайтом.&lt;/p&gt;</description></item><item><title>Python 3. Многопоточность</title><link>https://blog.sysadminium.ru/docs/programming/python3-threading/</link><pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-threading/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Однако на сайте используется &lt;strong&gt;Яндекс Метрика&lt;/strong&gt;. Она нужна мне для того, чтобы понимать, сколько людей посещает сайт, какие материалы читают и насколько удобно пользоваться сайтом.&lt;/p&gt;</description></item><item><title>Комада pidstat</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/pidstat/</link><pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/pidstat/</guid><description>&lt;h2 id="команда-pidstat"&gt;Команда pidstat&lt;/h2&gt;
+&lt;p&gt;Команда &lt;code&gt;pidstat&lt;/code&gt; входит в пакет &lt;code&gt;sysstat&lt;/code&gt; и показывает статистику использования ресурсов &lt;strong&gt;по каждому процессу&lt;/strong&gt;: процессор, память, диск, переключения контекста. В отличие от &lt;code&gt;ps&lt;/code&gt;, которая показывает срез на текущий момент, &lt;code&gt;pidstat&lt;/code&gt; собирает данные &lt;strong&gt;за интервал времени&lt;/strong&gt; и может выводить их многократно. Благодаря этому с её помощью удобно искать процессы, которые грузят систему, и ловить кратковременные скачки нагрузки.&lt;/p&gt;
+&lt;p&gt;Установим пакет &lt;code&gt;sysstat&lt;/code&gt; и проверим версию:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo apt install sysstat
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;pidstat -V
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;У меня версия - 12.6.1. От версии зависит набор опций и колонок в выводе. Например, в старых версиях нет колонки &lt;code&gt;%wait&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="синтаксис"&gt;Синтаксис&lt;/h2&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;pidstat [опции] [интервал [количество]]
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;интервал&lt;/strong&gt; — через сколько секунд выводить статистику;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;количество&lt;/strong&gt; — сколько раз её выводить. Если не указать, то вывод будет бесконечным.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Если не указать интервал, то мы увидим статистику &lt;strong&gt;с момента загрузки системы&lt;/strong&gt;. Обычно это бесполезно, поэтому интервал указывайте всегда.&lt;/p&gt;</description></item><item><title>Python 3. Многопоточность</title><link>https://blog.sysadminium.ru/docs/programming/python3-threading/</link><pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-threading/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
 &lt;p&gt;Когда мы запускаем обычную (однопоточную) программу, создаётся один процесс, внутри которого работает один поток. Именно поток выполняет полезную работу на процессоре. В одном процессе может работать сразу несколько потоков, и они могут выполняться на разных ядрах процессора одновременно. Включив в Python коде многопоточность, мы можем распараллелить некоторые задачи, но не все из-за ограничений &lt;strong&gt;GIL&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;В Python 3.14 появилась официальная поддержка сборки интерпретатора без GIL. О ней мы поговорим в конце статьи, а сначала разберёмся, как всё работает в обычной сборке. Статья написана для Python 3.14 и стандартного интерпретатора &lt;strong&gt;CPython&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Python 3. Исключения</title><link>https://blog.sysadminium.ru/docs/programming/python3-exceptions/</link><pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-exceptions/</guid><description>&lt;h2 id="исключения-exceptions"&gt;Исключения (exceptions)&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Исключение в программировании&lt;/strong&gt; — это нетипичная ситуация (ошибка), которая возникает во время работы программы и, если с ней ничего не сделать, приводит к аварийному завершению. При этом Python не просто &amp;ldquo;падает&amp;rdquo;, а пишет сообщение о том, где и какая ошибка произошла.&lt;/p&gt;
@@ -2836,21 +2861,10 @@ window.yaContextCb.push(() =&gt; {
  SystemD
 &lt;/a&gt;
  становится системой инициализации по умолчанию во многих популярных дистрибутивах Linux. В том числе и в &lt;strong&gt;Ubuntu 22.04&lt;/strong&gt;, и в &lt;strong&gt;Debian 11&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Дата, время и часовой пояс в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/date-time-linux/</link><pubDate>Wed, 20 Jul 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/date-time-linux/</guid><description>&lt;h2 id="текущее-время-в-системе-linux"&gt;Текущее время в системе Linux&lt;/h2&gt;
-&lt;p&gt;Чтобы посмотреть текущее время на вашем сервере linux воспользуйтесь командой &lt;strong&gt;date&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;Чтобы посмотреть текущее время на сервере linux воспользуйтесь командой &lt;strong&gt;date&lt;/strong&gt;:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;$ date
 Ср 13 июл 2022 13:40:27 UTC
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;В выводе мы видим не только дату и время, но также и часовой пояс. Сейчас вместо часового пояса используется UTC.&lt;/p&gt;
-
-&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
-&lt;script&gt;
-window.yaContextCb.push(() =&gt; {
- Ya.Context.AdvManager.render({
- "blockId": "R-A-19820658-1",
- "renderTo": "yandex_rtb_R-A-19820658-1"
- })
-})
-&lt;/script&gt;
-
 &lt;p&gt;Также можно использовать другую команду — &lt;strong&gt;timedatectl&lt;/strong&gt;:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;$ timedatectl
  Local time: Ср 2022-07-20 07:56:41 UTC

@@ -1,4 +1,29 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linux on Sysadminium</title><link>https://blog.sysadminium.ru/tags/linux/</link><description>Recent content in Linux on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Fri, 02 Oct 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/linux/index.xml" rel="self" type="application/rss+xml"/><item><title>Пакетные менеджеры apt и apt-get</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/package-managers-apt-get/</link><pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/package-managers-apt-get/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linux on Sysadminium</title><link>https://blog.sysadminium.ru/tags/linux/</link><description>Recent content in Linux on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/linux/index.xml" rel="self" type="application/rss+xml"/><item><title>Комада pidstat</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/pidstat/</link><pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/pidstat/</guid><description>&lt;h2 id="команда-pidstat"&gt;Команда pidstat&lt;/h2&gt;
+&lt;p&gt;Команда &lt;code&gt;pidstat&lt;/code&gt; входит в пакет &lt;code&gt;sysstat&lt;/code&gt; и показывает статистику использования ресурсов &lt;strong&gt;по каждому процессу&lt;/strong&gt;: процессор, память, диск, переключения контекста. В отличие от &lt;code&gt;ps&lt;/code&gt;, которая показывает срез на текущий момент, &lt;code&gt;pidstat&lt;/code&gt; собирает данные &lt;strong&gt;за интервал времени&lt;/strong&gt; и может выводить их многократно. Благодаря этому с её помощью удобно искать процессы, которые грузят систему, и ловить кратковременные скачки нагрузки.&lt;/p&gt;
+&lt;p&gt;Установим пакет &lt;code&gt;sysstat&lt;/code&gt; и проверим версию:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo apt install sysstat
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;pidstat -V
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;У меня версия - 12.6.1. От версии зависит набор опций и колонок в выводе. Например, в старых версиях нет колонки &lt;code&gt;%wait&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="синтаксис"&gt;Синтаксис&lt;/h2&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;pidstat [опции] [интервал [количество]]
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;интервал&lt;/strong&gt; — через сколько секунд выводить статистику;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;количество&lt;/strong&gt; — сколько раз её выводить. Если не указать, то вывод будет бесконечным.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Если не указать интервал, то мы увидим статистику &lt;strong&gt;с момента загрузки системы&lt;/strong&gt;. Обычно это бесполезно, поэтому интервал указывайте всегда.&lt;/p&gt;</description></item><item><title>Пакетные менеджеры apt и apt-get</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/package-managers-apt-get/</link><pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/package-managers-apt-get/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
 &lt;p&gt;В этой статье мы рассмотрим следующие утилиты:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;apt-get&lt;/code&gt; — используется для установки, удаления и обновления пакетов.&lt;/li&gt;
@@ -785,21 +810,10 @@ window.yaContextCb.push(() =&gt; {
  SystemD
 &lt;/a&gt;
  становится системой инициализации по умолчанию во многих популярных дистрибутивах Linux. В том числе и в &lt;strong&gt;Ubuntu 22.04&lt;/strong&gt;, и в &lt;strong&gt;Debian 11&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Дата, время и часовой пояс в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/date-time-linux/</link><pubDate>Wed, 20 Jul 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/date-time-linux/</guid><description>&lt;h2 id="текущее-время-в-системе-linux"&gt;Текущее время в системе Linux&lt;/h2&gt;
-&lt;p&gt;Чтобы посмотреть текущее время на вашем сервере linux воспользуйтесь командой &lt;strong&gt;date&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;Чтобы посмотреть текущее время на сервере linux воспользуйтесь командой &lt;strong&gt;date&lt;/strong&gt;:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;$ date
 Ср 13 июл 2022 13:40:27 UTC
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;В выводе мы видим не только дату и время, но также и часовой пояс. Сейчас вместо часового пояса используется UTC.&lt;/p&gt;
-
-&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
-&lt;script&gt;
-window.yaContextCb.push(() =&gt; {
- Ya.Context.AdvManager.render({
- "blockId": "R-A-19820658-1",
- "renderTo": "yandex_rtb_R-A-19820658-1"
- })
-})
-&lt;/script&gt;
-
 &lt;p&gt;Также можно использовать другую команду — &lt;strong&gt;timedatectl&lt;/strong&gt;:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;$ timedatectl
  Local time: Ср 2022-07-20 07:56:41 UTC
