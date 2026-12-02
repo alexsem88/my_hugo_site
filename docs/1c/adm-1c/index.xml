@@ -1,4 +1,15 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Администрирование 1C on Sysadminium</title><link>https://blog.sysadminium.ru/docs/1c/adm-1c/</link><description>Recent content in Администрирование 1C on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Mon, 07 Sep 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/1c/adm-1c/index.xml" rel="self" type="application/rss+xml"/><item><title>Частые ошибки 1С</title><link>https://blog.sysadminium.ru/docs/1c/adm-1c/1c-errors/</link><pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/1c/adm-1c/1c-errors/</guid><description>&lt;h2 id="вступление"&gt;Вступление&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Администрирование 1C on Sysadminium</title><link>https://blog.sysadminium.ru/docs/1c/adm-1c/</link><description>Recent content in Администрирование 1C on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/1c/adm-1c/index.xml" rel="self" type="application/rss+xml"/><item><title>Менеджер лицензий 1С Предприятия 8.5.4</title><link>https://blog.sysadminium.ru/docs/1c/adm-1c/rmlic/</link><pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/1c/adm-1c/rmlic/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Раньше для защиты программных продуктов 1С использовала две технологии:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Программные лицензии&lt;/strong&gt; - это лицензии в виде файлов, которые привязываются к оборудованию компьютера или к аппаратному ключу.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Аппаратные лицензии&lt;/strong&gt; - это лицензии в виде USB-ключей, технология разработана фирмой Aladdin.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Программные лицензии можно было установить на:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;клиенте: клиент сам искал лицензию и мог работать с файловыми и клиент-серверными базами;&lt;/li&gt;
+&lt;li&gt;сервере: клиент получал лицензию с сервера 1С и мог работать только с клиент-серверными базами.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20261202102635.png" alt=""&gt;&lt;/p&gt;</description></item><item><title>Частые ошибки 1С</title><link>https://blog.sysadminium.ru/docs/1c/adm-1c/1c-errors/</link><pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/1c/adm-1c/1c-errors/</guid><description>&lt;h2 id="вступление"&gt;Вступление&lt;/h2&gt;
 &lt;p&gt;В работе с 1С пользователи и администраторы регулярно сталкиваются с типовыми ошибками. Многие из них решаются довольно быстро, если понимать причину проблемы. В этой статье рассмотрим несколько распространённых ошибок 1С и способы их устранения.&lt;/p&gt;
 
 &lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
