@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Sysadminium</title><link>https://blog.sysadminium.ru/</link><description>Recent content on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/index.xml" rel="self" type="application/rss+xml"/><item><title>О блоге</title><link>https://blog.sysadminium.ru/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/about/</guid><description>&lt;p&gt;&lt;strong&gt;Привет! Меня зовут Александр&lt;/strong&gt;. Я практикующий системный администратор с опытом более 10 лет (начал карьеру в 2013 году). А с 2014 года я плотно работаю с Linux, MikroTik и 1С.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Sysadminium</title><link>https://blog.sysadminium.ru/</link><description>Recent content on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/index.xml" rel="self" type="application/rss+xml"/><item><title>О блоге</title><link>https://blog.sysadminium.ru/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/about/</guid><description>&lt;p&gt;&lt;strong&gt;Привет! Меня зовут Александр&lt;/strong&gt;. Я практикующий системный администратор с опытом более 10 лет (начал карьеру в 2013 году). А с 2014 года я плотно работаю с Linux, MikroTik и 1С.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Как появился этот блог?&lt;/strong&gt; Всё началось с личных заметок. Чтобы не забыть полезные команды, настройки и решения задач, я начал всё записывать. Позже я создал канал во &lt;a href="https://vk.com/linux_windows_net"
  
  target="_blank" rel="noopener noreferrer"&gt;
@@ -12,7 +12,32 @@
 &lt;li&gt;регистрации и личных кабинетов;&lt;/li&gt;
 &lt;li&gt;собственной базы данных с информацией о посетителях.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Однако на сайте используется &lt;strong&gt;Яндекс Метрика&lt;/strong&gt;. Она нужна мне для того, чтобы понимать, сколько людей посещает сайт, какие материалы читают и насколько удобно пользоваться сайтом.&lt;/p&gt;</description></item><item><title>Менеджер лицензий 1С Предприятия 8.5.4</title><link>https://blog.sysadminium.ru/docs/1c/adm-1c/rmlic/</link><pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/1c/adm-1c/rmlic/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Однако на сайте используется &lt;strong&gt;Яндекс Метрика&lt;/strong&gt;. Она нужна мне для того, чтобы понимать, сколько людей посещает сайт, какие материалы читают и насколько удобно пользоваться сайтом.&lt;/p&gt;</description></item><item><title>Univention Corporate Server - знакомство и установка</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/domain-controllers/ucs-install/</link><pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/domain-controllers/ucs-install/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Univention Corporate Server (UCS)&lt;/strong&gt; - это сервер на базе &lt;strong&gt;Debian&lt;/strong&gt;, включающий в себя &lt;strong&gt;контроллер домена&lt;/strong&gt;, совместимый с &lt;strong&gt;Active Directory&lt;/strong&gt;. Он реализован с помощью &lt;strong&gt;Samba 4&lt;/strong&gt; и &lt;strong&gt;LDAP&lt;/strong&gt;. Управляется UCS через &lt;strong&gt;встроенный web-интерфейс&lt;/strong&gt;. На момент написания статьи последняя версия - &lt;strong&gt;UCS 5.2.7&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Основные элементы &lt;strong&gt;UCS&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;для работы контроллера домена: Kerberos, Samba 4, OpenLDAP;&lt;/li&gt;
+&lt;li&gt;для работы web-интерфейса: Apache 2;&lt;/li&gt;
+&lt;li&gt;сам web-интерфейс написан на Python 3.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="установка"&gt;Установка&lt;/h2&gt;
+&lt;p&gt;Для установки предоставляется iso образ. Чтобы &lt;a href="https://www.univention.com/products/download/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ скачать
+&lt;/a&gt;
+ его, придётся заполнить анкету (указать свой email).&lt;/p&gt;</description></item><item><title>Менеджер лицензий 1С Предприятия 8.5.4</title><link>https://blog.sysadminium.ru/docs/1c/adm-1c/rmlic/</link><pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/1c/adm-1c/rmlic/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
 &lt;p&gt;Раньше для защиты программных продуктов 1С использовала две технологии:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Программные лицензии&lt;/strong&gt; - это лицензии в виде файлов, которые привязываются к оборудованию компьютера или к аппаратному ключу.&lt;/li&gt;
