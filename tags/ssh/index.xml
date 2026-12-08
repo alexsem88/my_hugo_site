@@ -1,4 +1,23 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ssh on Sysadminium</title><link>https://blog.sysadminium.ru/tags/ssh/</link><description>Recent content in Ssh on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Thu, 26 Feb 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/ssh/index.xml" rel="self" type="application/rss+xml"/><item><title>Монтирование SSHFS</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/mount-sshfs/</link><pubDate>Thu, 26 Feb 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/mount-sshfs/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ssh on Sysadminium</title><link>https://blog.sysadminium.ru/tags/ssh/</link><description>Recent content in Ssh on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/ssh/index.xml" rel="self" type="application/rss+xml"/><item><title>Работа с Linux-сервером по SSH</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/linux-using_ssh/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/linux-using_ssh/</guid><description>&lt;h2 id="подготовка-к-подключению"&gt;Подготовка к подключению&lt;/h2&gt;
+&lt;p&gt;Примеры в статье выполнены на Debian 13, в Ubuntu всё то же самое.&lt;/p&gt;
+&lt;p&gt;Подключаемся мы по сети, поэтому нужно знать IP-адрес сервера. Посмотреть его можно командой:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ip addr
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Пример вывода:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;1: lo: &amp;lt;LOOPBACK,UP,LOWER_UP&amp;gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet 127.0.0.1/8 scope host lo
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft forever preferred_lft forever
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet6 ::1/128 scope host noprefixroute
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft forever preferred_lft forever
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;2: eth0: &amp;lt;BROADCAST,MULTICAST,UP,LOWER_UP&amp;gt; mtu 1500 qdisc fq_codel state UP group default qlen 1000
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; link/ether bc:24:11:7c:ec:91 brd ff:ff:ff:ff:ff:ff
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; altname enp0s18
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; altname enxbc24117cec91
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet 192.168.0.15/24 metric 100 brd 192.168.0.255 scope global dynamic eth0
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft 75891sec preferred_lft 75891sec
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet6 fe80::be24:11ff:fe7c:ec91/64 scope link proto kernel_ll
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft forever preferred_lft forever
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Нас интересует строка &lt;code&gt;inet&lt;/code&gt; у интерфейса &lt;code&gt;eth0&lt;/code&gt; — &lt;code&gt;192.168.0.15/24&lt;/code&gt;. Адрес &lt;code&gt;127.0.0.1&lt;/code&gt; относится к петлевому интерфейсу &lt;code&gt;lo&lt;/code&gt; и для подключения не подходит.&lt;/p&gt;</description></item><item><title>Монтирование SSHFS</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/mount-sshfs/</link><pubDate>Thu, 26 Feb 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/mount-sshfs/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
 &lt;p&gt;Получить доступ к файлам Linux по сети можно с помощью монтирования сетевых файловых систем. Есть следующие сетевые файловые системы: &lt;strong&gt;NFS&lt;/strong&gt;, &lt;strong&gt;SMB (CIFS)&lt;/strong&gt;, &lt;strong&gt;SSHFS&lt;/strong&gt;. В этой статье будем изучать монтирование &lt;strong&gt;SSHFS&lt;/strong&gt;. Из названия ясно что эта сетевая файловая система работает поверх &lt;strong&gt;SSH&lt;/strong&gt;. Как следствие, для монтирования можно использовать логин и пароль пользователя или ssh-ключи.&lt;/p&gt;
 &lt;p&gt;&lt;img src="Pasted_image_20260730091600.png" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Монтирование ко всем перечисленным сетевым файловым системам можно выполнять по 3-ём разным сценариям:&lt;/p&gt;
@@ -39,26 +58,7 @@ window.yaContextCb.push(() =&gt; {
 &lt;p&gt;Чтобы отключиться от удаленного роутера используйте команду:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;:quit
 &lt;/code&gt;&lt;/pre&gt;&lt;h2 id="выполнение-команд-и-скриптов"&gt;Выполнение команд и скриптов&lt;/h2&gt;
-&lt;p&gt;Для того чтобы подключиться к удалённому Mikrotik, выполнить команду и отключиться от него, можно использовать такую конструкцию: : &lt;strong&gt;/system ssh user= &lt;strong&gt;&amp;lt;пользователь&amp;gt;&lt;/strong&gt; address= &lt;strong&gt;&amp;lt;ip-адрес&amp;gt;&lt;/strong&gt; command=»&amp;lt;команда&amp;gt;»&lt;/strong&gt;. Например так:&lt;/p&gt;</description></item><item><title>Работа с сервером используя ssh</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/linux-using_ssh/</link><pubDate>Tue, 06 Apr 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/linux-using_ssh/</guid><description>&lt;h2 id="подготовка-к-подключению"&gt;Подготовка к подключению&lt;/h2&gt;
-&lt;p&gt;Подключаемся мы по сети, для этого нам нужно знать ip адрес нашего сервера. Посмотреть его можно с помощью команды:&lt;/p&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;# ip addr show
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Перед подключением убедимся, что на вашем сервере установлен и работает SSH сервер. Сделаем это с помощью пакетного менеджера dpkg:&lt;/p&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;# dpkg -s openssh-server | grep Status
-Status: install ok installed
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Если у вас он не установлен, то установите его:&lt;/p&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;# apt install openssh-server
-&lt;/code&gt;&lt;/pre&gt;
-&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
-&lt;script&gt;
-window.yaContextCb.push(() =&gt; {
- Ya.Context.AdvManager.render({
- "blockId": "R-A-19820658-1",
- "renderTo": "yandex_rtb_R-A-19820658-1"
- })
-})
-&lt;/script&gt;
-
-&lt;p&gt;Проверим что служба сервера запущена:&lt;/p&gt;</description></item><item><title>SSH Port forwarding</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/ssh_port_forwarding/</link><pubDate>Mon, 01 Mar 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/ssh_port_forwarding/</guid><description>&lt;h2 id="особенности"&gt;Особенности&lt;/h2&gt;
+&lt;p&gt;Для того чтобы подключиться к удалённому Mikrotik, выполнить команду и отключиться от него, можно использовать такую конструкцию: : &lt;strong&gt;/system ssh user= &lt;strong&gt;&amp;lt;пользователь&amp;gt;&lt;/strong&gt; address= &lt;strong&gt;&amp;lt;ip-адрес&amp;gt;&lt;/strong&gt; command=»&amp;lt;команда&amp;gt;»&lt;/strong&gt;. Например так:&lt;/p&gt;</description></item><item><title>SSH Port forwarding</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/ssh_port_forwarding/</link><pubDate>Mon, 01 Mar 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/ssh_port_forwarding/</guid><description>&lt;h2 id="особенности"&gt;Особенности&lt;/h2&gt;
 &lt;p&gt;Типичным сценарием использования SSH Port forwarding является доступ к внутренним ресурсам компании, которые находятся за NAT, без использования проброса портов на шлюзе и без использования VPN. Например:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;доступ к серверу удалённых рабочих столов (RDP);&lt;/li&gt;

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Sysadminium</title><link>https://blog.sysadminium.ru/</link><description>Recent content on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/index.xml" rel="self" type="application/rss+xml"/><item><title>О блоге</title><link>https://blog.sysadminium.ru/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/about/</guid><description>&lt;p&gt;&lt;strong&gt;Привет! Меня зовут Александр&lt;/strong&gt;. Я практикующий системный администратор с опытом более 10 лет (начал карьеру в 2013 году). А с 2014 года я плотно работаю с Linux, MikroTik и 1С.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Sysadminium</title><link>https://blog.sysadminium.ru/</link><description>Recent content on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/index.xml" rel="self" type="application/rss+xml"/><item><title>О блоге</title><link>https://blog.sysadminium.ru/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/about/</guid><description>&lt;p&gt;&lt;strong&gt;Привет! Меня зовут Александр&lt;/strong&gt;. Я практикующий системный администратор с опытом более 10 лет (начал карьеру в 2013 году). А с 2014 года я плотно работаю с Linux, MikroTik и 1С.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Как появился этот блог?&lt;/strong&gt; Всё началось с личных заметок. Чтобы не забыть полезные команды, настройки и решения задач, я начал всё записывать. Позже я создал канал во &lt;a href="https://vk.com/linux_windows_net"
  
  target="_blank" rel="noopener noreferrer"&gt;
@@ -12,7 +12,26 @@
 &lt;li&gt;регистрации и личных кабинетов;&lt;/li&gt;
 &lt;li&gt;собственной базы данных с информацией о посетителях.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Однако на сайте используется &lt;strong&gt;Яндекс Метрика&lt;/strong&gt;. Она нужна мне для того, чтобы понимать, сколько людей посещает сайт, какие материалы читают и насколько удобно пользоваться сайтом.&lt;/p&gt;</description></item><item><title>Univention Corporate Server - преобразование резервного контроллера в основной</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/domain-controllers/ucs-backup-to-primary/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/domain-controllers/ucs-backup-to-primary/</guid><description>&lt;h2 id="преобразование-резервного-контроллера-bdn-в-основной-pdn"&gt;Преобразование резервного контроллера (BDN) в основной (PDN)&lt;/h2&gt;
+&lt;p&gt;Однако на сайте используется &lt;strong&gt;Яндекс Метрика&lt;/strong&gt;. Она нужна мне для того, чтобы понимать, сколько людей посещает сайт, какие материалы читают и насколько удобно пользоваться сайтом.&lt;/p&gt;</description></item><item><title>Работа с Linux-сервером по SSH</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/linux-using_ssh/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/linux-using_ssh/</guid><description>&lt;h2 id="подготовка-к-подключению"&gt;Подготовка к подключению&lt;/h2&gt;
+&lt;p&gt;Примеры в статье выполнены на Debian 13, в Ubuntu всё то же самое.&lt;/p&gt;
+&lt;p&gt;Подключаемся мы по сети, поэтому нужно знать IP-адрес сервера. Посмотреть его можно командой:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ip addr
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Пример вывода:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;1: lo: &amp;lt;LOOPBACK,UP,LOWER_UP&amp;gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet 127.0.0.1/8 scope host lo
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft forever preferred_lft forever
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet6 ::1/128 scope host noprefixroute
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft forever preferred_lft forever
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;2: eth0: &amp;lt;BROADCAST,MULTICAST,UP,LOWER_UP&amp;gt; mtu 1500 qdisc fq_codel state UP group default qlen 1000
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; link/ether bc:24:11:7c:ec:91 brd ff:ff:ff:ff:ff:ff
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; altname enp0s18
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; altname enxbc24117cec91
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet 192.168.0.15/24 metric 100 brd 192.168.0.255 scope global dynamic eth0
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft 75891sec preferred_lft 75891sec
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet6 fe80::be24:11ff:fe7c:ec91/64 scope link proto kernel_ll
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft forever preferred_lft forever
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Нас интересует строка &lt;code&gt;inet&lt;/code&gt; у интерфейса &lt;code&gt;eth0&lt;/code&gt; — &lt;code&gt;192.168.0.15/24&lt;/code&gt;. Адрес &lt;code&gt;127.0.0.1&lt;/code&gt; относится к петлевому интерфейсу &lt;code&gt;lo&lt;/code&gt; и для подключения не подходит.&lt;/p&gt;</description></item><item><title>Univention Corporate Server - преобразование резервного контроллера в основной</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/domain-controllers/ucs-backup-to-primary/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/domain-controllers/ucs-backup-to-primary/</guid><description>&lt;h2 id="преобразование-резервного-контроллера-bdn-в-основной-pdn"&gt;Преобразование резервного контроллера (BDN) в основной (PDN)&lt;/h2&gt;
 &lt;p&gt;В терминологии &lt;strong&gt;Univention Corporate Server (UCS)&lt;/strong&gt;:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;PDN&lt;/strong&gt; (&lt;em&gt;Primary Directory Node&lt;/em&gt; / «основной узел каталога») - это &lt;strong&gt;основной контроллер домена&lt;/strong&gt;. На нём работает, в частности, приложение &lt;strong&gt;Active Directory-compatible Domain Controller&lt;/strong&gt; (Samba 4, совместимость с Active Directory). Именно PDN является источником каталога для домена.&lt;/li&gt;
@@ -4185,26 +4204,7 @@ window.yaContextCb.push(() =&gt; {
 })
 &lt;/script&gt;
 
-&lt;p&gt;При этом могут использоваться разные физические диски или разделы на дисках. Схематически это можно представить таким образом:&lt;/p&gt;</description></item><item><title>Работа с сервером используя ssh</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/linux-using_ssh/</link><pubDate>Tue, 06 Apr 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/linux-using_ssh/</guid><description>&lt;h2 id="подготовка-к-подключению"&gt;Подготовка к подключению&lt;/h2&gt;
-&lt;p&gt;Подключаемся мы по сети, для этого нам нужно знать ip адрес нашего сервера. Посмотреть его можно с помощью команды:&lt;/p&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;# ip addr show
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Перед подключением убедимся, что на вашем сервере установлен и работает SSH сервер. Сделаем это с помощью пакетного менеджера dpkg:&lt;/p&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;# dpkg -s openssh-server | grep Status
-Status: install ok installed
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Если у вас он не установлен, то установите его:&lt;/p&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;# apt install openssh-server
-&lt;/code&gt;&lt;/pre&gt;
-&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
-&lt;script&gt;
-window.yaContextCb.push(() =&gt; {
- Ya.Context.AdvManager.render({
- "blockId": "R-A-19820658-1",
- "renderTo": "yandex_rtb_R-A-19820658-1"
- })
-})
-&lt;/script&gt;
-
-&lt;p&gt;Проверим что служба сервера запущена:&lt;/p&gt;</description></item><item><title>Сервер hasplm для клиентских ключей 1С</title><link>https://blog.sysadminium.ru/docs/1c/adm-1c/hasp_lm-usb_redirector-ubuntu/</link><pubDate>Fri, 26 Mar 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/1c/adm-1c/hasp_lm-usb_redirector-ubuntu/</guid><description>&lt;p&gt;Чтобы 1С увидела ваш многопользовательский usb ключ в одной сети с вами должен находится сервер лицензирования hasplm.&lt;/p&gt;
+&lt;p&gt;При этом могут использоваться разные физические диски или разделы на дисках. Схематически это можно представить таким образом:&lt;/p&gt;</description></item><item><title>Сервер hasplm для клиентских ключей 1С</title><link>https://blog.sysadminium.ru/docs/1c/adm-1c/hasp_lm-usb_redirector-ubuntu/</link><pubDate>Fri, 26 Mar 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/1c/adm-1c/hasp_lm-usb_redirector-ubuntu/</guid><description>&lt;p&gt;Чтобы 1С увидела ваш многопользовательский usb ключ в одной сети с вами должен находится сервер лицензирования hasplm.&lt;/p&gt;
 &lt;p&gt;Зачем может понадобится пробрасывать usb ключ по сети? Ну допустим у вас сервер 1С или сервер лицензирования в датацентре, а ключ в датацентр вы везти не хотите. Или, например, у вас несколько виртуальных серверов лицензирования, которые могут перемещаться по разным хостам в рамках одного кластера виртуализации и нужно обеспечить перемещение ключей 1С вслед за виртуальными машинами.&lt;/p&gt;</description></item><item><title>Bash скрипт получения числа открытых файлов пользователя</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/bash-script-openfiles/</link><pubDate>Fri, 12 Mar 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/bash-script-openfiles/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
 &lt;p&gt;Узнать сколько открытых файлов у определённого пользователя бывает необходимо для отладки службы, работающей под определённым пользователем.&lt;/p&gt;
 &lt;p&gt;В качестве параметра скрипту необходимо передать &lt;strong&gt;имя&lt;/strong&gt; или &lt;strong&gt;uid&lt;/strong&gt; пользователя. Скрипт будем использовать следующими способами:&lt;/p&gt;
