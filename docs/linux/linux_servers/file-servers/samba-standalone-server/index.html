@@ -11,7 +11,7 @@ Software Freedom Conservancy
   sudo chmod 777 /srv/share
 </code></pre><p>В моём случае установилась <strong>samba</strong> версии <strong>4.22.8</strong>, узнать версию можно с помощью следующей команды:</p><pre tabindex=0><code>smbstatus -V
 </code></pre><p>Добавляем одноимённого пользователя в samba (для сетевого доступа):</p><pre tabindex=0><code>sudo smbpasswd -a shareuser
-</code></pre><ul><li>нужно будет придумать пароль.</li></ul><p>Посмотреть, появился ли наш пользователь в samba можно так:</p><pre tabindex=0><code>sudo pdbedit -L -v shareuser
+</code></pre><ul><li>нужно будет придумать пароль.</li></ul><div id=yandex_rtb_R-A-19820658-1></div><script>window.yaContextCb.push(()=>{Ya.Context.AdvManager.render({blockId:"R-A-19820658-1",renderTo:"yandex_rtb_R-A-19820658-1"})})</script><p>Посмотреть, появился ли наш пользователь в samba можно так:</p><pre tabindex=0><code>sudo pdbedit -L -v shareuser
 </code></pre><h2 id=настройка-samba>Настройка samba</h2><p>Создадим резервную копию конфига:</p><pre tabindex=0><code>sudo mv /etc/samba/smb.conf \
   /etc/samba/smb.conf.orig
 </code></pre><p>И создадим новый конфиг:</p><pre tabindex=0><code>sudo nano /etc/samba/smb.conf

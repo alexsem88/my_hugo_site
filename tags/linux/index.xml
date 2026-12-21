@@ -847,6 +847,17 @@ System clock synchronized: yes
 &lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
 &lt;li&gt;Без опций покажет текущее время, часовой пояс, а также другую информацию связанную с синхронизацией времени. Например в примере выше видно что время успешно синхронизуется (&lt;strong&gt;System clock synchronized: yes&lt;/strong&gt;) и синхронизация настроена (&lt;strong&gt;NTP service: active&lt;/strong&gt;).&lt;/li&gt;
 &lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
 &lt;p&gt;С помощью этой же утилиты (&lt;strong&gt;timedatectl&lt;/strong&gt;) мы будем настраивать часовой пояс и следить за синхронизацией времени.&lt;/p&gt;</description></item><item><title>Региональные настройки (locale) в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/locale-linux/</link><pubDate>Tue, 12 Jul 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/locale-linux/</guid><description>&lt;h2 id="locale-в-linux"&gt;Locale в linux&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Locale&lt;/strong&gt; (локаль) — это региональные настройки операционной системы.&lt;/p&gt;
 &lt;p&gt;Каждая &lt;strong&gt;GNU/Linux&lt;/strong&gt; система поставляется с конкретными региональными настройками. Эти настройки влияют на язык:&lt;/p&gt;

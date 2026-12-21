@@ -47,7 +47,7 @@ my_group:x:1002:
 Добавляется пользователь «alex» в группу «my_group» ...
 Готово.
 </code></pre><p>В других системах может не быть команды <code>adduser</code>, и тогда нужно будет использовать команду <code>usermod</code>:</p><pre tabindex=0><code>$ sudo usermod -aG my_group alex
-</code></pre><p>Используемые опции для команды <strong>usermod</strong>:</p><ul><li><code>-a</code> — добавление к группе;</li><li><code>-G</code> — указывает, что работать будем с дополнительными группами а не с первичной.</li></ul><h2 id=удаление-пользователя-из-группы>Удаление пользователя из группы</h2><p>Для того чтобы убрать пользователя из группы <strong>на debian или ubuntu</strong> можно использовать команду <code>delgroup</code>, указав вначале пользователя, затем группу:</p><pre tabindex=0><code>$ sudo delgroup alex my_group
+</code></pre><p>Используемые опции для команды <strong>usermod</strong>:</p><ul><li><code>-a</code> — добавление к группе;</li><li><code>-G</code> — указывает, что работать будем с дополнительными группами а не с первичной.</li></ul><h2 id=удаление-пользователя-из-группы>Удаление пользователя из группы</h2><div id=yandex_rtb_R-A-19820658-2></div><script>window.yaContextCb.push(()=>{Ya.Context.AdvManager.render({blockId:"R-A-19820658-2",renderTo:"yandex_rtb_R-A-19820658-2"})})</script><p>Для того чтобы убрать пользователя из группы <strong>на debian или ubuntu</strong> можно использовать команду <code>delgroup</code>, указав вначале пользователя, затем группу:</p><pre tabindex=0><code>$ sudo delgroup alex my_group
 
 Удаляется пользователь «alex» из группы «my_group» ...
 Готово.
