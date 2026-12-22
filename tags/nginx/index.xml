@@ -1,4 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Nginx on Sysadminium</title><link>https://blog.sysadminium.ru/tags/nginx/</link><description>Recent content in Nginx on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Mon, 18 May 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/nginx/index.xml" rel="self" type="application/rss+xml"/><item><title>Установка двух экземпляров WordPress на Nginx</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/installing_two_wordpress_instances_on_nginx/</link><pubDate>Mon, 18 May 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/installing_two_wordpress_instances_on_nginx/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Nginx on Sysadminium</title><link>https://blog.sysadminium.ru/tags/nginx/</link><description>Recent content in Nginx on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/nginx/index.xml" rel="self" type="application/rss+xml"/><item><title>Установка Vikunja в Docker</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/project-management/installing-vikunja-docker/</link><pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/project-management/installing-vikunja-docker/</guid><description>&lt;h2 id="описание-vikunja"&gt;Описание Vikunja&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Vikunja&lt;/strong&gt; — это бесплатный open-source инструмент для управления задачами и проектами, который можно развернуть на собственном сервере. Он подойдёт как для личного использования, так и для организации совместной работы небольшой команды. У Vikunja простой интерфейс, но довольно широкий функционал.&lt;/p&gt;
+&lt;p&gt;У Vikunja есть облачная платная версия, но самостоятельное развёртывание полностью бесплатное. Хотя стоит заметить, что для работы некоторых функций всё таки придётся приобрести платную подпску &lt;a href="https://vikunja.io/pro/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Vikunja Pro
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Разворачивая Vikunja на своём сервере, без подписки вы получаете:&lt;/p&gt;</description></item><item><title>Установка двух экземпляров WordPress на Nginx</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/installing_two_wordpress_instances_on_nginx/</link><pubDate>Mon, 18 May 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/installing_two_wordpress_instances_on_nginx/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
 &lt;p&gt;Перед разворачиванием боевого &lt;strong&gt;WordPress&lt;/strong&gt;, хочется с ним познакомится поближе. Для этого его можно развернуть у себя на виртуалке или на физическом сервере. В этой статье я показываю, как можно установить 2 экземпляра &lt;strong&gt;WordPress&lt;/strong&gt; на одном сервере &lt;strong&gt;Debian 13&lt;/strong&gt;. Например, на первом можно изучать создание Интернет Магазина, а на втором создание Личного Блога. По аналогии вы можете создать третий и четвертый экземпляр.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;WordPress&lt;/strong&gt; для своей работы требует:&lt;/p&gt;
 &lt;ul&gt;
@@ -15,7 +23,41 @@
 &lt;li&gt;интерпретатор языка &lt;strong&gt;PHP&lt;/strong&gt;;&lt;/li&gt;
 &lt;li&gt;сервер баз данных &lt;strong&gt;MariaDB&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Все команды в статье выполняются от пользователя с правами &lt;strong&gt;sudo&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Свой центр сертификации - openssl</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/ca-tls/certificate-authority-openssl/</link><pubDate>Mon, 12 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/ca-tls/certificate-authority-openssl/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Все команды в статье выполняются от пользователя с правами &lt;strong&gt;sudo&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Установка Taiga в Docker</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/project-management/installing-taiga-docker/</link><pubDate>Wed, 08 Apr 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/project-management/installing-taiga-docker/</guid><description>&lt;h2 id="что-такое-taiga"&gt;Что такое Taiga&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Taiga&lt;/strong&gt; — это бесплатный open-source инструмент для управления проектами, разработанный специально для agile-команд. Он сочетает мощный функционал (бэклог, спринты, канбан-доски, трекер задач, wiki, отчёты) с интуитивно понятным интерфейсом.&lt;/p&gt;
+&lt;p&gt;У Taiga есть облачная платная версия, но самохостинг — полностью бесплатный. При самостоятельном развёртывании вы получаете:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Полный контроль над данными и инфраструктурой.&lt;/li&gt;
+&lt;li&gt;Все функции без ограничений платных тарифов.&lt;/li&gt;
+&lt;li&gt;Возможность кастомизации под процессы вашей команды.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Сайты:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://taiga.io/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ официальный сайт
+&lt;/a&gt;
+;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://community.taiga.io/t/taiga-30min-setup/170"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ официальная инструкция по разворачиванию на своём сервере
+&lt;/a&gt;
+.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;После настройки сервера вы сможете:&lt;/p&gt;</description></item><item><title>Свой центр сертификации - openssl</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/ca-tls/certificate-authority-openssl/</link><pubDate>Mon, 12 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/ca-tls/certificate-authority-openssl/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
 &lt;p&gt;Причины использовать само-подписанные ssl-сертификаты:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;При работе с тестовыми веб-серверами.&lt;/strong&gt; Когда вам требуется протокол https. Удобно иметь свой центр сертификации и для каждого тестового сайта выпускать сертификаты.&lt;/li&gt;

@@ -1,4 +1,46 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Openssl on Sysadminium</title><link>https://blog.sysadminium.ru/tags/openssl/</link><description>Recent content in Openssl on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Thu, 12 Mar 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/openssl/index.xml" rel="self" type="application/rss+xml"/><item><title>Openssl - проверка SSL сертификата сайта из консоли Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/check-ssl-certificate-from-linux/</link><pubDate>Thu, 12 Mar 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/check-ssl-certificate-from-linux/</guid><description>&lt;h2 id="проверка-даты-окончания-сертификата"&gt;Проверка даты окончания сертификата&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Openssl on Sysadminium</title><link>https://blog.sysadminium.ru/tags/openssl/</link><description>Recent content in Openssl on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/openssl/index.xml" rel="self" type="application/rss+xml"/><item><title>Установка Vikunja в Docker</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/project-management/installing-vikunja-docker/</link><pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/project-management/installing-vikunja-docker/</guid><description>&lt;h2 id="описание-vikunja"&gt;Описание Vikunja&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Vikunja&lt;/strong&gt; — это бесплатный open-source инструмент для управления задачами и проектами, который можно развернуть на собственном сервере. Он подойдёт как для личного использования, так и для организации совместной работы небольшой команды. У Vikunja простой интерфейс, но довольно широкий функционал.&lt;/p&gt;
+&lt;p&gt;У Vikunja есть облачная платная версия, но самостоятельное развёртывание полностью бесплатное. Хотя стоит заметить, что для работы некоторых функций всё таки придётся приобрести платную подпску &lt;a href="https://vikunja.io/pro/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Vikunja Pro
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Разворачивая Vikunja на своём сервере, без подписки вы получаете:&lt;/p&gt;</description></item><item><title>Установка Taiga в Docker</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/project-management/installing-taiga-docker/</link><pubDate>Wed, 08 Apr 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/project-management/installing-taiga-docker/</guid><description>&lt;h2 id="что-такое-taiga"&gt;Что такое Taiga&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Taiga&lt;/strong&gt; — это бесплатный open-source инструмент для управления проектами, разработанный специально для agile-команд. Он сочетает мощный функционал (бэклог, спринты, канбан-доски, трекер задач, wiki, отчёты) с интуитивно понятным интерфейсом.&lt;/p&gt;
+&lt;p&gt;У Taiga есть облачная платная версия, но самохостинг — полностью бесплатный. При самостоятельном развёртывании вы получаете:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Полный контроль над данными и инфраструктурой.&lt;/li&gt;
+&lt;li&gt;Все функции без ограничений платных тарифов.&lt;/li&gt;
+&lt;li&gt;Возможность кастомизации под процессы вашей команды.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Сайты:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://taiga.io/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ официальный сайт
+&lt;/a&gt;
+;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://community.taiga.io/t/taiga-30min-setup/170"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ официальная инструкция по разворачиванию на своём сервере
+&lt;/a&gt;
+.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;После настройки сервера вы сможете:&lt;/p&gt;</description></item><item><title>Openssl - проверка SSL сертификата сайта из консоли Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/check-ssl-certificate-from-linux/</link><pubDate>Thu, 12 Mar 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/check-ssl-certificate-from-linux/</guid><description>&lt;h2 id="проверка-даты-окончания-сертификата"&gt;Проверка даты окончания сертификата&lt;/h2&gt;
 &lt;p&gt;Самое простое, что вы можете проверить, это дату окончания сертификата. Делается это с помощью утилиты &lt;strong&gt;openssl&lt;/strong&gt;. Вот так можно проверить дату окончания сертификата:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;# echo | openssl s_client -connect example.com:443 \
  -servername example.com 2&amp;gt;/dev/null | \
