@@ -1,1 +1,294 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Программирование on Sysadminium</title><link>https://blog.sysadminium.ru/docs/programming/</link><description>Recent content in Программирование on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><atom:link href="https://blog.sysadminium.ru/docs/programming/index.xml" rel="self" type="application/rss+xml"/></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Программирование на Python on Sysadminium</title><link>https://blog.sysadminium.ru/docs/programming/</link><description>Recent content in Программирование на Python on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Sat, 21 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/programming/index.xml" rel="self" type="application/rss+xml"/><item><title>Python 3. Многопоточность</title><link>https://blog.sysadminium.ru/docs/programming/python3-threading/</link><pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-threading/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Когда мы запускаем обычную (однопоточную) программу, создаётся один процесс, внутри которого работает один поток. Именно поток выполняет полезную работу на процессоре. В одном процессе может работать сразу несколько потоков, и они могут выполняться на разных ядрах процессора одновременно. Включив в Python коде многопоточность, мы можем распараллелить некоторые задачи, но не все из-за ограничений &lt;strong&gt;GIL&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;В Python 3.14 появилась официальная поддержка сборки интерпретатора без GIL. О ней мы поговорим в конце статьи, а сначала разберёмся, как всё работает в обычной сборке. Статья написана для Python 3.14 и стандартного интерпретатора &lt;strong&gt;CPython&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Python 3. Исключения</title><link>https://blog.sysadminium.ru/docs/programming/python3-exceptions/</link><pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-exceptions/</guid><description>&lt;h2 id="исключения-exceptions"&gt;Исключения (exceptions)&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Исключение в программировании&lt;/strong&gt; — это нетипичная ситуация (ошибка), которая возникает во время работы программы и, если с ней ничего не сделать, приводит к аварийному завершению. При этом Python не просто &amp;ldquo;падает&amp;rdquo;, а пишет сообщение о том, где и какая ошибка произошла.&lt;/p&gt;
+&lt;p&gt;Исключения можно обрабатывать. Например, можно заставить программу сообщить пользователю о проблеме и продолжить работу, а не завершаться.&lt;/p&gt;
+&lt;p&gt;Для примеров я использую Python 3.14, но всё, что описано в статье, работает и в более старых версиях (начиная с 3.8). Отличается только оформление сообщений об ошибках.&lt;/p&gt;</description></item><item><title>Python 3. Классы и ООП</title><link>https://blog.sysadminium.ru/docs/programming/python3-classes/</link><pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-classes/</guid><description>&lt;h2 id="классы-и-объекты-в-python-3"&gt;Классы и объекты в Python 3&lt;/h2&gt;
+&lt;p&gt;На &lt;strong&gt;Python 3&lt;/strong&gt; можно писать код в стиле &lt;strong&gt;ООП&lt;/strong&gt; (объектно-ориентированное программирование). То есть создавать свои классы и объекты (экземпляры классов), а затем использовать эти объекты для решения той или иной задачи.&lt;/p&gt;
+&lt;p&gt;Проще всего понять разницу так: &lt;strong&gt;класс&lt;/strong&gt; — это чертёж, а &lt;strong&gt;объект&lt;/strong&gt; — это конкретная вещь, сделанная по этому чертежу. По одному чертежу можно сделать сколько угодно вещей, и у каждой будут свои собственные характеристики.&lt;/p&gt;</description></item><item><title>Python 3. Модули</title><link>https://blog.sysadminium.ru/docs/programming/python3-module/</link><pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-module/</guid><description>&lt;h2 id="что-такое-модули-в-python"&gt;Что такое модули в Python&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Модулем в Python 3&lt;/strong&gt; является любой файл с кодом, то есть файл с расширением &lt;code&gt;.py&lt;/code&gt;. Имя модуля — это имя файла без расширения. Модули можно импортировать в другие модули, это решает следующие задачи:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Модуль можно использовать многократно. Например, вы можете написать свой модуль, который будете применять для написания других программ. Или вы можете использовать чужие модули Python, чтобы не реализовывать функциональность, которую уже реализовали другие программисты.&lt;/li&gt;
+&lt;li&gt;Благодаря модулям можно разбить одну большую программу на несколько частей (модулей). И работать с ними по отдельности.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260729141803.png" alt=""&gt;&lt;/p&gt;</description></item><item><title>Python 3. Функции</title><link>https://blog.sysadminium.ru/docs/programming/python3-functions/</link><pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-functions/</guid><description>&lt;h2 id="функции-в-python-3"&gt;Функции в Python 3&lt;/h2&gt;
+&lt;p&gt;Функции нужны для того, чтобы описать некоторую функциональность один раз. А затем использовать её столько раз, сколько нужно. При этом не придётся копировать один и тот же участок кода по нескольку раз, а если в нём что-то понадобится поправить, то менять его нужно будет только в одном месте.&lt;/p&gt;
+&lt;p&gt;Функции в Python создаются с помощью оператора &lt;code&gt;def&lt;/code&gt;, после которого идут название функции, круглые скобки и двоеточие. Ниже, с отступом, описывается то, что должна делать функция. Этот блок называют &lt;strong&gt;телом функции&lt;/strong&gt;. Но сама по себе функция не выполняется, её нужно &lt;strong&gt;вызвать&lt;/strong&gt;. Для этого пишем имя функции и круглые скобки.&lt;/p&gt;</description></item><item><title>Python 3. Циклы и условия</title><link>https://blog.sysadminium.ru/docs/programming/python3-loops-conditions/</link><pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-loops-conditions/</guid><description>&lt;h2 id="условия"&gt;Условия&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Линейное выполнение кода&lt;/strong&gt; — это когда интерпретатор выполняет код последовательно, строчка за строчкой. Но программируя, можно задавать некоторые условия, и в зависимости от этих условий интерпретатор начнёт выполнять одни или другие строчки кода.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260727145326.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;В примере выше, при нелинейном выполнении кода, если условие выполняется, то мы выполняем &lt;strong&gt;шаг 3&lt;/strong&gt;, а если не выполняется, то &lt;strong&gt;шаг 2&lt;/strong&gt;. А затем, в любом случае выполняем &lt;strong&gt;шаг 4&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h3 id="использование-условного-оператора-if"&gt;Использование условного оператора if&lt;/h3&gt;
+&lt;p&gt;Для того, чтобы использовать условия в коде &lt;strong&gt;Python&lt;/strong&gt;, существует условный оператор — &lt;code&gt;if&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Python 3. Арифметические операции</title><link>https://blog.sysadminium.ru/docs/programming/python3-arithmetic-operations/</link><pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-arithmetic-operations/</guid><description>&lt;h2 id="числовые-типы-данных"&gt;Числовые типы данных&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Python 3&lt;/strong&gt; позволяет создавать три разных типа числовых объектов:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;int&lt;/strong&gt; — целое, положительное или отрицательное число. В Python нет ограничений на размер целых чисел, то есть они могут быть очень большими (ограничена только память компьютера). Пример целого числа — 5.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;float&lt;/strong&gt; — число с плавающей точкой (дробное число). Оно занимает в памяти фиксированный размер, поэтому у него есть ограничения: по максимальному значению и по точности. Пример такого числа — 1.5.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;complex&lt;/strong&gt; — комплексное число. Про них можете почитать отдельно, например в &lt;a href="http://www.mathprofi.ru/kompleksnye_chisla_dlya_chainikov.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ этой статье
+&lt;/a&gt;
+. Пример комплексного числа — 2 + 2j.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Чтобы узнать тип объекта, используется функция &lt;code&gt;type()&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Python 3. Работа с файлами</title><link>https://blog.sysadminium.ru/docs/programming/python-3-files/</link><pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python-3-files/</guid><description>&lt;h2 id="что-такое-файлы-в-python"&gt;Что такое файлы в Python&lt;/h2&gt;
+&lt;p&gt;В Python &lt;strong&gt;файл&lt;/strong&gt; — это объект, через который программа читает данные с диска или записывает их на диск. Строки, списки, числа и словари живут в оперативной памяти и пропадают после завершения программы. Чтобы данные сохранились, их нужно записать в файл.&lt;/p&gt;
+&lt;p&gt;Создать &lt;strong&gt;объект файла&lt;/strong&gt; можно с помощью встроенной функции &lt;code&gt;open()&lt;/code&gt;. У этого объекта есть &lt;strong&gt;методы&lt;/strong&gt; для работы с содержимым: одни &lt;strong&gt;записывают&lt;/strong&gt; данные в файл, другие &lt;strong&gt;читают&lt;/strong&gt; их из него.&lt;/p&gt;</description></item><item><title>Python 3. Кортежи</title><link>https://blog.sysadminium.ru/docs/programming/python3-tuples/</link><pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-tuples/</guid><description>&lt;h2 id="свойства-индексация-и-срезы"&gt;Свойства, индексация и срезы&lt;/h2&gt;
+&lt;p&gt;Я уже писал про &lt;a href="https://blog.sysadminium.ru/docs/programming/sequences-sets/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ последовательности и множества
+&lt;/a&gt;
+ в Python 3. &lt;strong&gt;Кортеж&lt;/strong&gt; (&lt;code&gt;tuple&lt;/code&gt;) — это упорядоченная неизменяемая последовательность объектов. Простыми словами, это почти то же самое, что &lt;a href="https://blog.sysadminium.ru/docs/programming/python3-lists/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ список
+&lt;/a&gt;
+, только после создания его нельзя изменить: нельзя добавить, удалить или заменить элемент. Если нужен другой набор значений, создаётся новый кортеж.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;&lt;strong&gt;Кортежи&lt;/strong&gt; в Python 3 записываются в круглых скобках, например так:&lt;/p&gt;</description></item><item><title>Python 3. Множества</title><link>https://blog.sysadminium.ru/docs/programming/python3-set/</link><pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-set/</guid><description>&lt;h2 id="свойства-множеств"&gt;Свойства множеств&lt;/h2&gt;
+&lt;p&gt;Я уже писал про &lt;a href="https://blog.sysadminium.ru/docs/programming/sequences-sets/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ последовательности и множества
+&lt;/a&gt;
+ в Python 3. &lt;strong&gt;Множество&lt;/strong&gt; (&lt;code&gt;set&lt;/code&gt;) — это неупорядоченная совокупность уникальных объектов. Это значит, что:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;в множестве не может быть дубликатов;&lt;/li&gt;
+&lt;li&gt;у элементов нет порядка и индексов;&lt;/li&gt;
+&lt;li&gt;множество можно изменять: добавлять в него объекты и удалять их.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Создать множество можно с помощью фигурных скобок. От словаря оно отличается тем, что внутри перечисляются только значения, без ключей. Ниже показано, как создать множество и получить его тип и длину:&lt;/p&gt;</description></item><item><title>Python 3. Списки</title><link>https://blog.sysadminium.ru/docs/programming/python3-lists/</link><pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-lists/</guid><description>&lt;h2 id="свойства-индексация-и-срезы-списков"&gt;Свойства, индексация и срезы списков&lt;/h2&gt;
+&lt;p&gt;Я уже писал про &lt;a href="https://blog.sysadminium.ru/docs/programming/sequences-sets/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ последовательности и множества
+&lt;/a&gt;
+ в Python 3. &lt;strong&gt;Список&lt;/strong&gt; (&lt;code&gt;list&lt;/code&gt;) — это &lt;strong&gt;изменяемая упорядоченная последовательность объектов&lt;/strong&gt;. Давайте разберём это определение по частям:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;изменяемая&lt;/strong&gt; — после создания список можно менять: добавлять, удалять и заменять элементы;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;упорядоченная&lt;/strong&gt; — элементы хранятся в том порядке, в котором мы их добавили, и у каждого есть свой номер (индекс);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;последовательность объектов&lt;/strong&gt; — в списке можно хранить объекты любых типов, причём в одном списке могут лежать объекты разных типов.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Списки в Python 3 записываются в квадратных скобках, элементы разделяются запятыми. Пустой список можно создать двумя способами: квадратными скобками или функцией &lt;code&gt;list()&lt;/code&gt;. Функция &lt;code&gt;list()&lt;/code&gt; ещё умеет превращать другие последовательности в список.&lt;/p&gt;</description></item><item><title>Python 3. Строки</title><link>https://blog.sysadminium.ru/docs/programming/python3-strings/</link><pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-strings/</guid><description>&lt;h2 id="свойства-строк"&gt;Свойства строк&lt;/h2&gt;
+&lt;p&gt;Я уже писал про &lt;a href="https://blog.sysadminium.ru/docs/programming/sequences-sets/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ последовательности и множества
+&lt;/a&gt;
+ в Python 3. &lt;strong&gt;Строка&lt;/strong&gt; — это &lt;strong&gt;неизменяемая последовательность символов&lt;/strong&gt;, которая используется для хранения текстовой информации.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Строки в Python 3 записываются в одинарных или двойных кавычках. Строка объект класса &lt;strong&gt;str&lt;/strong&gt;, и у этого объекта есть идентификатор (&lt;strong&gt;id&lt;/strong&gt;). Ещё одним свойством строки является её длина.&lt;/p&gt;
+&lt;p&gt;Код:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;my_str &lt;span style="color:#f92672"&gt;=&lt;/span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;Привет, мир!&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;print(type(my_str))
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;print(id(my_str))
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;print(len(my_str))
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Исполнение:&lt;/p&gt;</description></item><item><title>Python 3. Последовательности и множества</title><link>https://blog.sysadminium.ru/docs/programming/sequences-sets/</link><pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/sequences-sets/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Обычно в переменной мы храним одно значение: число или строку. Но очень часто нужно хранить сразу много значений: список серверов, набор пользователей, настройки программы. Для этого в Python 3 есть типы данных, которые умеют хранить в себе несколько объектов.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;В этой статье поговорим о пяти таких типах:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Строки&lt;/strong&gt; (&lt;code&gt;str&lt;/code&gt;) — неизменяемые последовательности символов. Изменить строку нельзя, можно только создать новую. Символы в строке пронумерованы слева направо, нумерация начинается с нуля. Обычно строки используют для хранения текста.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Списки&lt;/strong&gt; (&lt;code&gt;list&lt;/code&gt;) — изменяемые последовательности объектов. В одном списке можно хранить объекты разных типов, например числа и строки одновременно. Списки допускают вложенность: внутри списка может лежать другой список. Объекты в списке нумеруются так же, как символы в строке.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Кортежи&lt;/strong&gt; (&lt;code&gt;tuple&lt;/code&gt;) — неизменяемые последовательности объектов. Это что-то среднее между строкой и списком: как и список, кортеж хранит любые объекты, но как и строку, его нельзя изменить. Если нужен «изменённый» кортеж, то создаётся новый.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Словари&lt;/strong&gt; (&lt;code&gt;dict&lt;/code&gt;) — объекты, в которых данные хранятся парами «ключ — значение». Значение достаём не по номеру, а по ключу. Словари тоже допускают вложенность. Начиная с Python 3.7 словари запоминают порядок, в котором в них добавляли элементы.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Множества&lt;/strong&gt; (&lt;code&gt;set&lt;/code&gt;) — изменяемые коллекции объектов без дубликатов и без порядка. Мы можем хранить в множестве разные объекты, но они не пронумерованы, и два одинаковых объекта в множестве не хранятся. Зато поиск в множестве выполняется очень быстро, даже если оно большое.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Небольшое уточнение по терминам. Строго говоря, &lt;strong&gt;последовательности&lt;/strong&gt; (sequences) в Python — это строки, списки и кортежи (а ещё &lt;code&gt;range&lt;/code&gt; и &lt;code&gt;bytes&lt;/code&gt;, но о них в другой раз). Их объединяет то, что элементы идут друг за другом и у каждого есть номер. &lt;strong&gt;Словарь&lt;/strong&gt; относится к другой категории — это отображение (mapping), а &lt;strong&gt;множество&lt;/strong&gt; — отдельный тип коллекции. Но все они хранят много объектов сразу, поэтому рассматривать их удобно вместе.&lt;/p&gt;</description></item><item><title>Установка Python 3 на Windows</title><link>https://blog.sysadminium.ru/docs/programming/installing-python-windows/</link><pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/installing-python-windows/</guid><description>&lt;h2 id="установка"&gt;Установка&lt;/h2&gt;
+&lt;p&gt;Для выполнения кода на языке Python 3 нужен интерпретатор. В системах Linux он обычно предустановлен, так как часть системных утилит написана на этом языке. Например:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;в Debian 13 — Python 3.13,&lt;/li&gt;
+&lt;li&gt;в Ubuntu 26.04 — Python 3.14.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Узнать версию Python 3 на Linux можно так:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ python3 --version
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Python 3.13.5
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Кстати, я уже писал про &lt;a href="https://blog.sysadminium.ru/docs/programming/python-interpreter/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ интерпретатор Python
+&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>Вывод текста на консоль - функция print()</title><link>https://blog.sysadminium.ru/docs/programming/python_3-print/</link><pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python_3-print/</guid><description>&lt;h2 id="первая-программа"&gt;Первая программа&lt;/h2&gt;
+&lt;p&gt;Я выполнял примеры на &lt;strong&gt;Linux Mint 22.3&lt;/strong&gt;, но этот код работает и на Windows. Примеры проверены на &lt;strong&gt;Python 3.11&lt;/strong&gt;, &lt;strong&gt;3.12&lt;/strong&gt;, &lt;strong&gt;3.14&lt;/strong&gt; и должны работать на любой современной версии &lt;strong&gt;Python 3&lt;/strong&gt;. Проверить свою версию Python можно так:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;python3 --version &lt;span style="color:#75715e"&gt;# на Linux&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;py --version &lt;span style="color:#75715e"&gt;# на Windows&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;По традиции первая программа должна выводить на экран консоли фразу «Hello, World!». Мы не будем отходить от традиции. Вот код этой программы:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;print(&lt;span style="color:#e6db74"&gt;&amp;#34;Hello, World!&amp;#34;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Функция &lt;strong&gt;print()&lt;/strong&gt; — это встроенная функция, то есть она заранее определена в самом языке и её не нужно подключать. В &lt;strong&gt;Python 3&lt;/strong&gt; вы можете создавать и собственные функции, но об этом поговорим в отдельной статье.&lt;/p&gt;</description></item><item><title>Интерпретатор Python</title><link>https://blog.sysadminium.ru/docs/programming/python-interpreter/</link><pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python-interpreter/</guid><description>&lt;h2 id="компилируемые-и-интерпретируемые-языки-программирования"&gt;Компилируемые и интерпретируемые языки программирования&lt;/h2&gt;
+&lt;p&gt;Языки программирования высокого уровня ближе к человеческому языку, чем к машинному. А процессор понимает только &lt;strong&gt;машинный код&lt;/strong&gt;. Поэтому программу, написанную на таком языке, нужно перевести в машинный код. Такими переводчиками стали &lt;strong&gt;компиляторы&lt;/strong&gt; и &lt;strong&gt;интерпретаторы&lt;/strong&gt;. Исторически все высокоуровневые языки делят на &lt;strong&gt;компилируемые&lt;/strong&gt; и &lt;strong&gt;интерпретируемые&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Если язык &lt;strong&gt;компилируемый&lt;/strong&gt;, например &lt;strong&gt;C&lt;/strong&gt;, то написав код программы, вы вначале &lt;strong&gt;компилируете&lt;/strong&gt; его, то есть целиком переводите в машинный код. В результате получается бинарный файл, который можно выполнять. Такие файлы &lt;strong&gt;платформозависимы&lt;/strong&gt;: для другой операционной системы или другого типа процессора код нужно компилировать заново. Зато работают они очень быстро, ведь в них уже записан машинный код, который процессор выполняет напрямую.&lt;/p&gt;</description></item><item><title>Python 3. Словари</title><link>https://blog.sysadminium.ru/docs/programming/python3-dictionaries/</link><pubDate>Tue, 10 Mar 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-dictionaries/</guid><description>&lt;h2 id="свойства-словарей"&gt;Свойства словарей&lt;/h2&gt;
+&lt;p&gt;Я уже писал про &lt;a href="https://blog.sysadminium.ru/docs/programming/sequences-sets/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ последовательности и множества
+&lt;/a&gt;
+ в &lt;strong&gt;Python 3&lt;/strong&gt;. &lt;strong&gt;Словарь&lt;/strong&gt; — это одно из множеств в Python, то есть словарь хранит множество значений. Словарь действительно похож на обычный словарь:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;в словаре: &lt;strong&gt;слово → значение&lt;/strong&gt;,&lt;/li&gt;
+&lt;li&gt;в Python: &lt;strong&gt;ключ → значение&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Стоит запомнить что словарь — это &lt;strong&gt;не упорядоченное множество объектов&lt;/strong&gt;, то есть элементы словаря не индексируются и по индексу к ним не обратиться. Срезы словарей тоже не получится сделать. Хотя стоит упомянуть, что начиная с &lt;strong&gt;Python 3.7&lt;/strong&gt; словари сохраняют порядок добавления элементов. Однако при написании алгоритмов обычно не стоит полагаться на порядок словаря.&lt;/p&gt;</description></item><item><title>Установка разных версий Python 3 на Linux</title><link>https://blog.sysadminium.ru/docs/programming/installing-different-versions-python-3-linux/</link><pubDate>Fri, 19 Jan 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/installing-different-versions-python-3-linux/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Бывает так, что приходится поддерживать старый проект, например написанный на какой-нибудь из старых версий Python 3. При этом хочется использовать современную операционную систему. На Windows довольно легко установить несколько разных версий Python 3, но дистрибутивы Linux обычно в своих репозиториях хранят одну версию Python 3. Например, репозитории для Debian:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Debian Bookworm (12) — Python 3.11;&lt;/li&gt;
+&lt;li&gt;Debian Bullseye (11) — Python 3.9;&lt;/li&gt;
+&lt;li&gt;Debian Buster (10) — Python 3.7;&lt;/li&gt;
+&lt;li&gt;Debian Stretch (9) — Python 3.5, и так далее.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Но Python 3 можно установить не только из репозиториев, его можно скомпилировать из исходных кодов.&lt;/p&gt;</description></item><item><title>Python 3. Параметры командной строки (argparse)</title><link>https://blog.sysadminium.ru/docs/programming/python3-argparse/</link><pubDate>Fri, 22 Sep 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-argparse/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Модуль &lt;strong&gt;argparse&lt;/strong&gt; позволяем вашему приложению, написанному на &lt;strong&gt;Python 3&lt;/strong&gt;, обрабатывать переданные аргументы командной строки. При этом мы можем использовать позиционные параметры, именные параметры и флаги.&lt;/p&gt;
+&lt;h2 id="позиционные-параметры"&gt;Позиционные параметры&lt;/h2&gt;
+&lt;p&gt;Допустим нам нужно запускать приложение &lt;strong&gt;hello.py&lt;/strong&gt; таким образом: &lt;strong&gt;hello.py 3 5&lt;/strong&gt;. А в ответ будем получать: &lt;strong&gt;8&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Вот код такой программы, он достаточно откомментирован чтобы разобраться самостоятельно:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# Импортируем модуль argparse
+import argparse
+
+# Создаём объект parser, который будет отвечать за аргументы командной строки
+parser = argparse.ArgumentParser()
+
+# Создаём два позиционных аргумента (то есть первый аргумент попадёт в &amp;#34;a&amp;#34;, а второй в &amp;#34;b&amp;#34;)
+# При создании аргументов можем указать тип данных (type), который хотим принять и подсказку (help)
+parser.add_argument(&amp;#34;a&amp;#34;, type=int, help=&amp;#34;Первый аргумент&amp;#34;)
+parser.add_argument(&amp;#34;b&amp;#34;, type=int, help=&amp;#34;Второй аргумент&amp;#34;)
+
+# Создаём объект args. Он будет содержать все принятые агрументы
+args = parser.parse_args()
+
+# Создаём функцию, которая складывает два переданных ей числа и выводит их сумму
+def f(a, b):
+ print(a + b)
+
+# Выполняем функцию. Передаём ей принятые из командной строки аргументы
+f(args.a, args.b)
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Вот как работает наша программа:&lt;/p&gt;</description></item><item><title>Python 3. Многопроцессорность</title><link>https://blog.sysadminium.ru/docs/programming/python3-multiprocessing/</link><pubDate>Fri, 08 Sep 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-multiprocessing/</guid><description>&lt;h2 id="многопроцессорность-в-python-3"&gt;Многопроцессорность в Python 3&lt;/h2&gt;
+&lt;p&gt;Процесс — это своеобразный контейнер в рамках которого выполняется код запущенной программы. Этот контейнер содержит какое-то количество оперативной памяти. В одном процессе должен работать как минимум один поток. Или потоков может быть несколько. Про многопоточность на Python 3 я писал:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://blog.sysadminium.ru/docs/programming/python3-threading/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Python 3. Многопоточность
+&lt;/a&gt;
+ &lt;/li&gt;
+&lt;li&gt;&lt;a href="https://blog.sysadminium.ru/docs/programming/python3-thread-synchronization/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Python 3. Синхронизация потоков
+&lt;/a&gt;
+.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Но одно приложение может работать сразу в нескольких процессах. В каждом из этих процессах будет работать один или несколько потоков. Многопроцессорность в Python 3 обеспечивается модулем &lt;strong&gt;multiprocessing&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Python 3. Синхронизация потоков</title><link>https://blog.sysadminium.ru/docs/programming/python3-thread-synchronization/</link><pubDate>Thu, 07 Sep 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/programming/python3-thread-synchronization/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Синхронизация потоков Python 3 нужна в разных случаях, например:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Потоки должны ожидать какого-то события, и в случае его наступления выполнять работу дальше.&lt;/li&gt;
+&lt;li&gt;Один поток должен подождать разблокировки объекта, так как с ним уже работает другой поток. При этом разблокировка будет выполняться по како-му то событию.&lt;/li&gt;
+&lt;li&gt;Приложение должно дождаться работы нескольких потоков и только потом продолжить выполнение кода.&lt;/li&gt;
+&lt;li&gt;Может быть запущено большое количество потоков, но выполняться они должны параллельно по нескольку штук.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Синхронизация потоков в Python 3 обеспечивается благодаря классам модуля &lt;strong&gt;threading&lt;/strong&gt;: &lt;strong&gt;Event&lt;/strong&gt;, &lt;strong&gt;Condition&lt;/strong&gt;, &lt;strong&gt;Barrier&lt;/strong&gt;, &lt;strong&gt;Semaphore&lt;/strong&gt;.&lt;/p&gt;</description></item></channel></rss>

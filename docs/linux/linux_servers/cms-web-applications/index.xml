@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>CMS и Веб-приложения on Sysadminium</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/</link><description>Recent content in CMS и Веб-приложения on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Wed, 16 Sep 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/index.xml" rel="self" type="application/rss+xml"/><item><title>Знакомство с Hugo</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/getting-to-know-hugo/</link><pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/getting-to-know-hugo/</guid><description>&lt;h2 id="что-такое-hugo"&gt;Что такое Hugo&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Hugo&lt;/strong&gt; — статический генератор сайтов, написанный на Go. Он превращает Markdown-файлы в готовый HTML-сайт. Вы пишете контент в текстовых файлах (&lt;code&gt;.md&lt;/code&gt;), а Hugo генерирует из них готовый сайт.&lt;/p&gt;
+&lt;p&gt;Многие знакомы с динамическими сайтами, например на &lt;strong&gt;WordPress&lt;/strong&gt;. Там сайт обычно работает так:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Пользователь открывает страницу.&lt;/li&gt;
+&lt;li&gt;Сервер запускает PHP или другой код.&lt;/li&gt;
+&lt;li&gt;Код обращается к базе данных.&lt;/li&gt;
+&lt;li&gt;Из базы достаются статьи, настройки, комментарии.&lt;/li&gt;
+&lt;li&gt;Сервер собирает HTML-страницу и отдаёт её браузеру.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;У статического сайта подход другой. Страницы заранее собираются в готовые HTML-файлы. Когда пользователь открывает сайт, сервер просто отдаёт уже готовый файл. То есть:&lt;/p&gt;</description></item><item><title>Установка двух экземпляров WordPress на Nginx</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/installing_two_wordpress_instances_on_nginx/</link><pubDate>Mon, 18 May 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/installing_two_wordpress_instances_on_nginx/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Перед разворачиванием боевого &lt;strong&gt;WordPress&lt;/strong&gt;, хочется с ним познакомится поближе. Для этого его можно развернуть у себя на виртуалке или на физическом сервере. В этой статье я показываю, как можно установить 2 экземпляра &lt;strong&gt;WordPress&lt;/strong&gt; на одном сервере &lt;strong&gt;Debian 13&lt;/strong&gt;. Например, на первом можно изучать создание Интернет Магазина, а на втором создание Личного Блога. По аналогии вы можете создать третий и четвертый экземпляр.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;WordPress&lt;/strong&gt; для своей работы требует:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;веб сервер (&lt;strong&gt;Apache 2&lt;/strong&gt; или &lt;strong&gt;Nginx&lt;/strong&gt;), в этой статье мы будем использовать &lt;strong&gt;Nginx&lt;/strong&gt;;
+&lt;ul&gt;
+&lt;li&gt;дли использования &lt;strong&gt;Apache 2&lt;/strong&gt; у меня есть отдельная &lt;a href="https://blog.sysadminium.ru/docs/web/installing_two_wordpress_instances_on_apache/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ статья
+&lt;/a&gt;
+;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;интерпретатор языка &lt;strong&gt;PHP&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;сервер баз данных &lt;strong&gt;MariaDB&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Все команды в статье выполняются от пользователя с правами &lt;strong&gt;sudo&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Установка двух экземпляров WordPress на Apache 2</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/installing_two_wordpress_instances_on_apache/</link><pubDate>Fri, 15 May 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/installing_two_wordpress_instances_on_apache/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Перед разворачиванием боевого &lt;strong&gt;WordPress&lt;/strong&gt;, хочется с ним познакомится поближе. Для этого его можно развернуть у себя на виртуалке или на физическом сервере. В этой статье я показываю, как можно установить 2 экземпляра &lt;strong&gt;WordPress&lt;/strong&gt; на одном сервере &lt;strong&gt;Debian 13&lt;/strong&gt;. Например, на первом можно изучать создание Интернет Магазина, а на втором создание Личного Блога. По аналогии вы можете создать третий и четвертый экземпляр.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;WordPress&lt;/strong&gt; для своей работы требует:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;веб сервер (&lt;strong&gt;Apache 2&lt;/strong&gt; или &lt;strong&gt;Nginx&lt;/strong&gt;), в этой статье мы будем использовать &lt;strong&gt;Apache 2&lt;/strong&gt;;
+&lt;ul&gt;
+&lt;li&gt;дли использования &lt;strong&gt;Nginx&lt;/strong&gt; у меня есть отдельная &lt;a href="https://blog.sysadminium.ru/docs/web/installing_two_wordpress_instances_on_nginx/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ статья
+&lt;/a&gt;
+;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;интерпретатор языка &lt;strong&gt;PHP&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;сервер баз данных &lt;strong&gt;MariaDB&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Все команды в статье выполняются от пользователя с правами &lt;strong&gt;sudo&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Перенести сайт на WordPress на локальный сервер</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/transfer-wordpress-site-to-local-server/</link><pubDate>Wed, 10 Jan 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/cms-web-applications/transfer-wordpress-site-to-local-server/</guid><description>&lt;h2 id="цель-переноса"&gt;Цель переноса&lt;/h2&gt;
+&lt;p&gt;В моём случае цель переноса — это проверка резервной копии. Если удастся восстановить в минимально-работающем состоянии сайт на локальном сервере, значит резервные копии сайта на хостинге консистентные. И после их загрузки на локальный компьютер можно не беспокоится что если что-то случиться с хостингом, то ваш сайт пропадёт.&lt;/p&gt;
+&lt;p&gt;Здесь я не рассматриваю полный перенос сайта, то есть сайт на локальном сервере это просто копия для личного использования. Я не настраиваю https, не даю доступ к сайту из вне, сайт остаётся доступным только для моей локальной сети.&lt;/p&gt;</description></item></channel></rss>

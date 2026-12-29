@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Zabbix on Sysadminium</title><link>https://blog.sysadminium.ru/tags/zabbix/</link><description>Recent content in Zabbix on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Mon, 10 Mar 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/zabbix/index.xml" rel="self" type="application/rss+xml"/><item><title>Обнаружение дисков в Zabbix и просмотр по ним температуры</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-detecting-disks-viewing-temperatures/</link><pubDate>Mon, 10 Mar 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-detecting-disks-viewing-temperatures/</guid><description>&lt;h2 id="предварительная-настройка"&gt;Предварительная настройка&lt;/h2&gt;
+&lt;p&gt;Я всё проделываю на &lt;strong&gt;Debian 10&lt;/strong&gt;, на &lt;strong&gt;Debian 11&lt;/strong&gt; всё должно работать также, но сам не проверял. Сейчас на &lt;strong&gt;Debian 12&lt;/strong&gt; нет утилиты &lt;strong&gt;hddtemp&lt;/strong&gt;, поэтому придётся изменить скрипты, но если вы поймёте метод, то сможете сделать это самостоятельно. Получать температуру с дисков будем с помощью утилит &lt;strong&gt;hddtemp&lt;/strong&gt; и &lt;strong&gt;nvme&lt;/strong&gt;, также нам понадобится утилита &lt;strong&gt;sudo&lt;/strong&gt;, установим эти пакеты:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# apt install -y hddtemp nvme-cli sudo
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Дадим возможность &lt;strong&gt;пользователю zabbix&lt;/strong&gt; использовать эти утилиты под &lt;strong&gt;sudo&lt;/strong&gt; без запроса пароля:&lt;/p&gt;</description></item><item><title>Zabbix — пользовательские параметры агента</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-agent-user-parameters/</link><pubDate>Tue, 01 Oct 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-agent-user-parameters/</guid><description>&lt;h2 id="создание-скриптов"&gt;Создание скриптов&lt;/h2&gt;
+&lt;p&gt;Пользовательские параметры очень часто используются, чтобы выполнить какой-нибудь самописный скрипт и результат передать на сервер мониторинга. Я для примера возьму самые простые скрипты. Первый будет с помощью ping проверять доступность узла, а второй с помощью curl доступность сайта. У вас могут быть более сложные скрипты, например проверка файловых систем, точек монтирования, баз данных, или ещё чего-нибудь, что вы хотите мониторить.&lt;/p&gt;
+&lt;p&gt;Первый скрипт будет проверять доступность узла с помощью ping.&lt;/p&gt;</description></item><item><title>Zabbix — правила обнаружения</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-discovery-rules/</link><pubDate>Fri, 19 Jul 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-discovery-rules/</guid><description>&lt;h2 id="ищем-сетевые-устройства"&gt;Ищем сетевые устройства&lt;/h2&gt;
+&lt;p&gt;Допустим мы хотим мониторить все сетевые интерфейсы на сервере, но мы не знаем сколько их и как они называются. Для такой задачи хорошо подходят &lt;strong&gt;правила обнаружения в Zabbix&lt;/strong&gt;.&lt;/p&gt;
+&lt;h3 id="создаём-правило-обнаружения"&gt;Создаём правило обнаружения&lt;/h3&gt;
+&lt;p&gt;Чтобы создать такое правило обнаружения, перейдём по меню &lt;strong&gt;«Настройки / Узлы сети»&lt;/strong&gt;. Там находим необходимый узел и нажимаем на &lt;strong&gt;«Обнаружение»&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260410174637.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Дальше нажимаем на кнопку &lt;strong&gt;«Создать правило обнаружения»&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260410174701.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;В появившемся окне вводим информацию:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260410174718.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Здесь стоит обратить внимание на ключ &lt;strong&gt;net.if.discovery&lt;/strong&gt;. Это ключ Zabbix агента, который обнаружит на сервере все сетевые интерфейсы. &lt;strong&gt;Интервал обновления&lt;/strong&gt; можем задать побольше, ведь у нас не часто будут появляться и пропадать новые интерфейсы. Также здесь нужно указать &lt;strong&gt;период сохранения потерянных ресурсов&lt;/strong&gt;, например интерфейса больше такого нет, сколько по нему нужно хранить информацию.&lt;/p&gt;</description></item><item><title>Zabbix — конфигурация zabbix агента</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-agent-configuration/</link><pubDate>Thu, 27 Jun 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-agent-configuration/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;В этой статье я опишу общие параметры и параметры для пассивных проверок, которые можно настроить под свои потребности. Я не буду описывать параметры для активных проверок, кроме некоторых. А также здесь не будут описаны параметры связанные с шифрованием соединений между Zabbix агентами и Серверами, про это я напишу отдельную статью.&lt;/p&gt;
+&lt;p&gt;Как вы уже знаете, Zabbix агент настраивается с помощью конфигурационных файлов. Основной конфиг находится здесь:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;/etc/zabbix/zabbix_agentd.conf&lt;/code&gt; — для Linux.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;C:\Program Files\Zabbix Agent\zabbix_agentd.conf&lt;/code&gt; — для Windows.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Дополнительно вы можете свои конфиги класть в эти каталоги:&lt;/p&gt;</description></item><item><title>Zabbix — отправка уведомлений на email</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-sending-notifications-by-email/</link><pubDate>Fri, 21 Jun 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-sending-notifications-by-email/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Сами по себе триггеры бесполезны, поэтому сервер Zabbix позволяет в момент срабатывания триггера выполнять какие-то действия. В этой статье мы разберём такое действие, как отправка уведомлений на email.&lt;/p&gt;
+&lt;p&gt;Чтобы настроить отправку уведомлений на email в случае срабатывания триггера, в Zabbix нужно сделать три вещи:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Настроить способ оповещения по email. То есть указать Zabbix, через какой почтовый сервер слать письма и как на нём авторизоваться. Дополнительно нужно создать шаблоны писем.&lt;/li&gt;
+&lt;li&gt;Указать вашему пользователю Zabbix email для оповещений. Именно туда будут приходить оповещения. Кроме этого для пользователя можно указать: о каких по важности событиях вас уведомлять, и в какие промежутки времени это делать.&lt;/li&gt;
+&lt;li&gt;Настроить действия триггеров. То есть, создать действие, которое будет происходить при срабатывании триггера. Здесь мы можем указать каким пользователям и с помощью какого канала связи посылать оповещения.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="настройка-способа-оповещения-email-html"&gt;Настройка способа оповещения Email (HTML)&lt;/h2&gt;
+&lt;p&gt;Для начала нужно настроить способ оповещения — &lt;strong&gt;Email (HTML)&lt;/strong&gt;. Для этого переходим по меню: &lt;strong&gt;«Администрирование / Способы оповещений / Email (HTML)»&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Zabbix — триггеры</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-triggers/</link><pubDate>Fri, 24 May 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-triggers/</guid><description>&lt;h2 id="что-такое-триггеры"&gt;Что такое триггеры&lt;/h2&gt;
+&lt;p&gt;Zabbix позволяет собирать некоторые метрики с наблюдаемых хостов, эти метрики называются &lt;strong&gt;элементами данных&lt;/strong&gt;. &lt;strong&gt;Триггеры&lt;/strong&gt; нужны чтобы получить информацию о том, что какая-та метрика вышла за рамки.&lt;/p&gt;
+&lt;p&gt;Например, мы собираем данные о потребляемой памяти, а точнее, раз в 30 секунд получаем процент занятой памяти на сервере. Для этого мы в Zabbix добавили этот сервер как узел сети, и на этот узел добавили элемент данных.&lt;/p&gt;
+&lt;p&gt;Затем, мы хотим получать оповещение, если уже используется 80% всей памяти. Для этого мы на элемент данных вешаем &lt;strong&gt;триггер&lt;/strong&gt; — это такая функция, проверяющая значение элемента данных. И если это значение попадает в некий диапазон триггера, то триггер срабатывает.&lt;/p&gt;</description></item><item><title>Zabbix — элементы данных агента</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-item-keys/</link><pubDate>Wed, 08 May 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-item-keys/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Я уже рассказывал про то как установить Zabbix агента на Linux или Windows и как начать мониторинг за хостом — &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-hosts/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+. В этой статье я расскажу про некоторые элементы данных (метрики), которые предоставляет Zabbix агент. Всего таких метрик в 6 версии Zabbix более 80, их описание вы можете посмотреть в &lt;a href="https://www.zabbix.com/documentation/6.0/ru/manual/config/items/itemtypes/zabbix_agent"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ официальной документации
+&lt;/a&gt;
+. Здесь я покажу лишь некоторые из элементов, в качестве примеров. А дальше, используя документацию, вы сможете подключить те элементы, которые нужны именно вам.&lt;/p&gt;</description></item><item><title>Zabbix — узлы сети</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-hosts/</link><pubDate>Wed, 24 Apr 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-hosts/</guid><description>&lt;h2 id="установка-zabbix-агента"&gt;Установка Zabbix агента&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-description-and-installation/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Здесь
+&lt;/a&gt;
+ я уже писал про установку сервера Zabbix на Debian 12. А в этой статье начнём понемногу работать с Zabbix. Прежде чем подключать узлы сети к серверу Zabbix, нужно на эти узлы установить Zabbix агент.&lt;/p&gt;
+&lt;h3 id="установка-на-linux"&gt;Установка на Linux&lt;/h3&gt;
+&lt;p&gt;Я покажу как установить Zabbix агент на примере Debian 12. Установим агент:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install -y zabbix-agent
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Настроим его, указав адрес сервера Zabbix:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo nano /etc/zabbix/zabbix_agentd.conf
+Server=192.168.0.25
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;И перезапустим службу агента:&lt;/p&gt;</description></item><item><title>Zabbix — описание и установка</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-description-and-installation/</link><pubDate>Thu, 18 Apr 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/zabbix-description-and-installation/</guid><description>&lt;h2 id="о-приложении"&gt;О приложении&lt;/h2&gt;
+&lt;p&gt;Сервер &lt;strong&gt;Zabbix&lt;/strong&gt; — это сервер мониторинга. Он умеет:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;собирать метрики с различных устройств (роутеры, телефоны, принтеры, компьютеры, сервера и подобное);&lt;/li&gt;
+&lt;li&gt;обнаруживать проблемы, проблемой считается превышение метрики каких-то порогов;&lt;/li&gt;
+&lt;li&gt;высылать уведомления если появляются проблемы на наблюдаемом устройстве;&lt;/li&gt;
+&lt;li&gt;визуализировать данные, то есть рисовать графики, составлять комплексные экраны.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Zabbix&lt;/strong&gt; — это веб приложение, оно написано на &lt;strong&gt;PHP&lt;/strong&gt; и ему нужен web-сервер и база данных. В качестве web-сервера вы можете использовать &lt;strong&gt;Apache&lt;/strong&gt; или &lt;strong&gt;Nginx&lt;/strong&gt;. А в качестве СУБД — &lt;strong&gt;MySQL&lt;/strong&gt; или &lt;strong&gt;PostgreSQL&lt;/strong&gt;. В этой статье я буду использовать &lt;strong&gt;Nginx&lt;/strong&gt; и &lt;strong&gt;MySQL&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Мониторинг MikroTik с помощью Zabbix</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/monitoring-mikrotik-zabbix/</link><pubDate>Fri, 30 Dec 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/monitoring-log-collectors/monitoring-mikrotik-zabbix/</guid><description>&lt;h2 id="настройка-mikrotik"&gt;Настройка MikroTik&lt;/h2&gt;
+&lt;h3 id="настройка-snmp"&gt;Настройка SNMP&lt;/h3&gt;
+&lt;p&gt;Открываем &lt;strong&gt;IP / SNMP&lt;/strong&gt; и включаем его. Записываем контактную информацию в поля: &lt;strong&gt;Сontact info&lt;/strong&gt; и &lt;strong&gt;Location&lt;/strong&gt; (это просто текст, здесь вы может написать произвольную информацию). Затем изменяем &lt;strong&gt;Trap Version&lt;/strong&gt; на &lt;strong&gt;2&lt;/strong&gt;. Удаляем &lt;strong&gt;Trap Generator&lt;/strong&gt; (поле должно быть пустым, для этого нужно нажать на стрелочку вверх).&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260709164942.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;В этом же окне нажимаем кнопку &lt;strong&gt;Communities&lt;/strong&gt;. И в открывшемся окне настраиваем &lt;strong&gt;Public SNMP Communites&lt;/strong&gt;. А в поле &lt;strong&gt;addresses&lt;/strong&gt; впишем ip-адрес сервера &lt;strong&gt;Zabbix&lt;/strong&gt;.&lt;/p&gt;</description></item></channel></rss>

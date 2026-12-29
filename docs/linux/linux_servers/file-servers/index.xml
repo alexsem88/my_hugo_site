@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Файловые сервера on Sysadminium</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/</link><description>Recent content in Файловые сервера on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Fri, 20 Mar 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/index.xml" rel="self" type="application/rss+xml"/><item><title>Установка и настройка FTPS сервера — vsftpd</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/ftps-server/</link><pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/ftps-server/</guid><description>&lt;h2 id="реализуемая-схема"&gt;Реализуемая схема&lt;/h2&gt;
+&lt;p&gt;В этой статье я покажу процесс подготовки FTPS сервера на Linux, при этом каждый пользователь будет видеть только свой каталог.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260728105358.png" alt=""&gt;&lt;/p&gt;
+&lt;h2 id="установка-и-настройка-ftp-сервера"&gt;Установка и настройка FTP сервера&lt;/h2&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Я буду использовать &lt;strong&gt;Very&lt;/strong&gt; &lt;strong&gt;Secure&lt;/strong&gt; &lt;strong&gt;FTP&lt;/strong&gt; &lt;strong&gt;Daemon&lt;/strong&gt; (&lt;strong&gt;vsftpd&lt;/strong&gt;), устанавливаем пакет:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;sudo apt update &amp;amp;&amp;amp; \
+ sudo apt install vsftpd
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Перед настройками сервера, сделаем резервную копию конфига:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;sudo mv /etc/vsftpd.conf \
+ /etc/vsftpd.conf.orig
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Отредактируем конфиг:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;sudo nano /etc/vsftpd.conf
+
+# connection
+listen=YES
+listen_ipv6=NO
+pasv_enable=YES
+pasv_min_port=40000
+pasv_max_port=50000
+idle_session_timeout=600
+data_connection_timeout=120
+
+# authorization
+anonymous_enable=NO
+local_enable=YES
+pam_service_name=vsftpd
+userlist_enable=YES
+userlist_file=/etc/vsftpd.userlist
+userlist_deny=NO
+
+# chroot
+write_enable=YES
+local_umask=077
+chroot_local_user=YES
+user_sub_token=$USER
+local_root=/home/$USER/files
+allow_writeable_chroot=YES
+
+# logging
+xferlog_enable=YES
+xferlog_std_format=YES
+xferlog_file=/var/log/vsftpd.log
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;После настройки перезапустим службу:&lt;/p&gt;</description></item><item><title>NFS на Linux</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nfs-linux/</link><pubDate>Thu, 19 Mar 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nfs-linux/</guid><description>&lt;h2 id="что-такое-nfs"&gt;Что такое NFS&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;NFS&lt;/strong&gt; &lt;em&gt;(Network File System)&lt;/em&gt; — это сетевая файловая система с открытым исходным кодом для Linux, реализующая одноимённый протокол. Она позволяет Linux-серверу предоставлять общий доступ к файлам и директориям для клиентов по сети. Наиболее часто используется в среде Linux и Unix-подобных систем, тогда как для подключения из Windows требуется установка отдельного NFS-клиента. Продукт распространяется под лицензией &lt;strong&gt;GPL&lt;/strong&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;На серверной стороне устанавливается пакет — &lt;strong&gt;nfs-kernel-server&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Для монтирования, на клиентской стороне устанавливается — &lt;strong&gt;nfs-common&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;NFS&lt;/strong&gt; чаще всего используют для организации общего доступа к файлам &lt;strong&gt;в однородных Linux-средах&lt;/strong&gt;, где важны высокая &lt;strong&gt;производительность&lt;/strong&gt;, прозрачность прав доступа (UID/GID) и интеграция на уровне ядра. В отличие от &lt;strong&gt;Samba&lt;/strong&gt;, &lt;strong&gt;NFS&lt;/strong&gt; не предоставляет встроенных механизмов аутентификации пользователей и гибкого маппинга прав. NFS полагается на совпадение идентификаторов пользователей (UID/GID) на клиенте и сервере. Поэтому &lt;strong&gt;Samba&lt;/strong&gt; остаётся предпочтительным выбором &lt;strong&gt;для гетерогенных сетей&lt;/strong&gt; с клиентами &lt;strong&gt;Windows&lt;/strong&gt; &lt;a href="https://sysadminium.ru/samba-standalone-server/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Samba – отдельный файловый сервер
+&lt;/a&gt;
+, интеграции с &lt;strong&gt;Active Directory&lt;/strong&gt; &lt;a href="https://sysadminium.ru/samba-into-a-domain/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Ввод Samba в домен
+&lt;/a&gt;
+ и сценариев, где требуется тонкая настройка доступа через конфигурацию шары.&lt;/p&gt;</description></item><item><title>Samba – отдельный файловый сервер</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/samba-standalone-server/</link><pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/samba-standalone-server/</guid><description>&lt;h2 id="что-такое-samba"&gt;Что такое samba&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Samba&lt;/strong&gt; — это пакет программ с открытым исходным кодом для &lt;strong&gt;Linux&lt;/strong&gt;, реализующий протокол &lt;strong&gt;SMB/CIFS&lt;/strong&gt;. Он позволяет &lt;strong&gt;Linux-серверу&lt;/strong&gt; создавать &lt;strong&gt;общие папки&lt;/strong&gt; и &lt;strong&gt;принтеры&lt;/strong&gt; для клиентов &lt;strong&gt;Windows&lt;/strong&gt;, &lt;strong&gt;Linux&lt;/strong&gt;, &lt;strong&gt;macOS&lt;/strong&gt; и других ОС. Проект выпущен под лицензией &lt;strong&gt;GPL&lt;/strong&gt; и является участником организации &lt;a href="https://ru.wikipedia.org/wiki/Software_Freedom_Conservancy"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Software Freedom Conservancy
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Помимо автономного сервера &lt;strong&gt;Samba&lt;/strong&gt; может выполнять функции &lt;strong&gt;контроллера домена&lt;/strong&gt; или интегрироваться в существующий домен &lt;strong&gt;Active Directory&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Для работы с &lt;strong&gt;Samba&lt;/strong&gt; на стороне клиента понадобятся:&lt;/p&gt;</description></item><item><title>Ввод Samba в домен</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/samba-into-a-domain/</link><pubDate>Thu, 11 Jul 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/samba-into-a-domain/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Для ввода сервера Samba в домен Active Directory мы будем использовать дистрибутив &lt;strong&gt;Debian 12&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;А вот и начальные данные:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;samba-test-ad&lt;/strong&gt; / &lt;strong&gt;192.168.0.8&lt;/strong&gt; — имя и ip-адрес samba сервера;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;srv-dc.test-domain.com&lt;/strong&gt; / &lt;strong&gt;192.168.0.18&lt;/strong&gt; — имя и ip-адрес контроллера домена;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;test-domain.com&lt;/strong&gt; — имя домена.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="настройка-сети"&gt;Настройка сети&lt;/h2&gt;
+&lt;p&gt;Для того чтобы настроить сеть, отредактируем файлы &lt;code&gt;/etc/network/interfaces&lt;/code&gt; и &lt;code&gt;/etc/resolv.conf&lt;/code&gt;.&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo nano /etc/network/interfaces
+source /etc/network/interfaces.d/*
+auto lo
+iface lo inet loopback
+allow-hotplug ens18
+iface ens18 inet static
+ address 192.168.0.8/24
+ gateway 192.168.0.1
+
+$ sudo nano /etc/resolv.conf
+domain test-domain.com
+search test-domain.com
+nameserver 192.168.0.18
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;В файле &lt;code&gt;/etc/network/interfaces&lt;/code&gt; мы настроили ip-адрес для сетевого интерфейса &lt;strong&gt;ens18&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;А в &lt;code&gt;/etc/resolv.conf&lt;/code&gt; указали ip-адрес dns-сервера (он же и контроллер домена). А также, здесь указали имя домена и имя поискового домена.&lt;/li&gt;
+&lt;li&gt;Поисковый домен указывает возможный суффикс для DNS адресов, то есть &lt;strong&gt;pc1&lt;/strong&gt; станет &lt;strong&gt;pc1.test-domain.com&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="проверка-настройки-dns"&gt;Проверка настройки DNS&lt;/h2&gt;
+&lt;p&gt;Во-первых, проверим резолв домена и контроллера домена:&lt;/p&gt;</description></item><item><title>Unison — работа с профилями и службами SystemD</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/unison-with-systemd-and-profiles/</link><pubDate>Thu, 13 Jun 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/unison-with-systemd-and-profiles/</guid><description>&lt;h2 id="что-такое-профиль-для-unison"&gt;Что такое профиль для Unison&lt;/h2&gt;
+&lt;p&gt;Я уже писал про сервер синхронизации файлов &lt;strong&gt;Unison&lt;/strong&gt; — &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/unison-dating/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+. Там же я описал установку и примеры использования этого решения. А в этой статье я покажу как можно использовать профили. Вы можете подготовить несколько профилей и запускать синхронизацию то с одним, то с другим профилем. Например, в первом профиле у вас синхронизация идет с одним компьютером, а во втором — с другим. Или в один профиль предназначен для синхронизации одного каталога, а другой для другого каталога. То есть работа с профилями облегчает использование Unison.&lt;/p&gt;</description></item><item><title>Unison — знакомство</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/unison-dating/</link><pubDate>Thu, 30 May 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/unison-dating/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Инструмент &lt;strong&gt;Unison&lt;/strong&gt; базируется на &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/rsync/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Rsync
+&lt;/a&gt;
+, и предназначен для синхронизации двух каталогов на одном компьютере, либо на разных компьютерах по сети. В отличии от &lt;strong&gt;Rsync&lt;/strong&gt; в &lt;strong&gt;Unison&lt;/strong&gt; двухсторонняя синхронизация, то есть вы исправляете файлы на разных компьютерах и это приводит к синхронизации.&lt;/p&gt;
+&lt;p&gt;Скачать пакет для &lt;strong&gt;Ubuntu&lt;/strong&gt; можно от сюда: &lt;a href="https://github.com/bcpierce00/unison/releases"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ https://github.com/bcpierce00/unison/releases
+&lt;/a&gt;
+. Он должен подойти и для &lt;strong&gt;Linux Mint&lt;/strong&gt; и для &lt;strong&gt;Debian&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Синхронизация возможна по сети, то-есть на одной машине запускается серверный процесс Unison, а на другой клиентский. Серверный процесс слушает определённый TCP порт, а клиентский к нему подключается. А также, можно настроить синхронизацию поверх SSH. Предварительно нужно настроить клиент, чтобы он мог подключаться по SSH к серверу без пароля, с использованием ssh ключей — об этом я писал &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/ssh-keys-on-linux/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+. Мне кажется использовать ssh ключи предпочтительнее, так как здесь есть хоть какая-та авторизация.&lt;/p&gt;</description></item><item><title>NextCloud — интеграция с Collabora</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-integration-with-collabora/</link><pubDate>Thu, 21 Mar 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-integration-with-collabora/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Я уже писал про установку облачного файлового сервера &lt;strong&gt;NextCloud&lt;/strong&gt; — &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-description-installation/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+.  А &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-integration-with-onlyoffice/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+ я писал про интеграцию с &lt;strong&gt;OnlyOffice&lt;/strong&gt;. &lt;strong&gt;Collabora&lt;/strong&gt; это тоже сервер документов, но он использует другой формат файлов в отличии от &lt;strong&gt;OnlyOffice&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;OnlyOffice&lt;/strong&gt; — docx (документ), xlsx (таблица), pptx (презентация);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Collabora&lt;/strong&gt; — odt (документ), ods (таблица), odp (презентация).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Официальная страница &lt;strong&gt;Collabora&lt;/strong&gt; — доступна &lt;a href="https://www.collaboraoffice.com/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Официальные инструкции:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.collaboraoffice.com/code/linux-packages/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ https://www.collaboraoffice.com/code/linux-packages/
+&lt;/a&gt;
+ — инструкция по установке на свой сервер;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/CollaboraOnline/online/blob/master/etc/nginx/coolwsd.conf"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ https://github.com/CollaboraOnline/online/blob/master/etc/nginx/coolwsd.conf
+&lt;/a&gt;
+ — конфиг для прокси сервера на &lt;strong&gt;nginx&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Collabora&lt;/strong&gt; считается предпочтительным и основным сервером документов для &lt;strong&gt;NextCloud&lt;/strong&gt;, так говорят сами разработчики &lt;strong&gt;NextCloud&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>NextCloud — полнотекстовый поиск</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-full-text-search/</link><pubDate>Fri, 01 Mar 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-full-text-search/</guid><description>&lt;h2 id="установка-дополнительных-пакетов"&gt;Установка дополнительных пакетов&lt;/h2&gt;
+&lt;p&gt;Для работы полнотекстового поиска необходимо использовать &lt;strong&gt;Elasticsearch&lt;/strong&gt;, а он в свою очередь использует &lt;strong&gt;Java&lt;/strong&gt;. Поэтому для начала установим Java:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# apt install openjdk-11-jre
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Так как официальный репозиторий Elasticsearch не доступен на территории россии, то добавляем зеркало репозитория от Yandex. Я использую 7 версию Elasticsearch. Для установки выполним следующее:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# nano /etc/apt/sources.list.d/elastic.list
+deb [trusted=yes] https://mirror.yandex.ru/mirrors/elastic/7/ stable main
+
+# apt install elasticsearch
+
+# systemctl daemon-reload
+# systemctl enable elasticsearch
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Перед запуском нужно ограничить elasticsearch в памяти, для этого отредактируем конфиг &lt;strong&gt;/etc/elasticsearch/jvm.options&lt;/strong&gt;. В этом примере я указал лимит в 2 GB:&lt;/p&gt;</description></item><item><title>NextCloud — интеграция с OnlyOffice</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-integration-with-onlyoffice/</link><pubDate>Thu, 25 Jan 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-integration-with-onlyoffice/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Я уже писал про установку облачного файлового сервера &lt;strong&gt;NextCloud&lt;/strong&gt; — &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-description-installation/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+. В этой статье я покажу как установить на этот же сервер &lt;strong&gt;Onlyoffice&lt;/strong&gt; (сервер редактирования документов).&lt;/p&gt;
+&lt;p&gt;Официальный сайт Onlyoffice — доступен &lt;a href="https://www.onlyoffice.com/ru/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Официальные инструкции:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://helpcenter.onlyoffice.com/installation/docs-developer-install-centos.aspx"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Установка OnlyOffice документ сервера на CentOS, RHEL и производных
+&lt;/a&gt;
+;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://helpcenter.onlyoffice.com/installation/docs-developer-install-ubuntu.aspx"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Установка OnlyOffice документ сервера на Debian, Ubuntu и производных
+&lt;/a&gt;
+;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://helpcenter.onlyoffice.com/installation/docs-community-https-linux.aspx"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Переключение работы OnlyOffice на протокол HTTPS
+&lt;/a&gt;
+.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Перед чтением этой инструкции нужно понять некоторые вещи:&lt;/p&gt;</description></item><item><title>NextCloud — синхронизация LDAP (AD)</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-ldap-ad/</link><pubDate>Tue, 12 Dec 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-ldap-ad/</guid><description>&lt;h2 id="о-синхронизации"&gt;О синхронизации&lt;/h2&gt;
+&lt;p&gt;Я уже писал про сервер NextCloud — &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-description-and-installation/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Вы можете синхронизировать ваш сервер документов NextCloud с LDAP (AD). При этом можно:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;выбрать группу и пользователи только этой группы получат доступ на сервер NextCloud;&lt;/li&gt;
+&lt;li&gt;выбрать группы, которые будут доступны в NextCloud. Это позволит, например, сделать какую-то доменную группу в качестве админской для NextCloud;&lt;/li&gt;
+&lt;li&gt;синхронизировать вместе с пользователем дополнительную информацию о нём, например его email.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Вот официальная справочная информация по интеграции NextCloud с LDAP AD — &lt;a href="https://docs.nextcloud.com/server/stable/admin_manual/configuration_user/user_auth_ldap.html?highlight=ldap"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ ссылка
+&lt;/a&gt;
+. Если что-то не получается по моей статье, то можете обратиться к этой справке.&lt;/p&gt;</description></item><item><title>NextCloud — описание и установка</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-description-installation/</link><pubDate>Fri, 08 Dec 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/file-servers/nextcloud-description-installation/</guid><description>&lt;h2 id="о-приложении"&gt;О приложении&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Nextcloud&lt;/strong&gt; может использоваться как файловый сервер с доступом к файлам через браузер. То есть его можно сравнить с &lt;strong&gt;Яндекс Диск&lt;/strong&gt; или &lt;strong&gt;Google Диск&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Основные ресурсы проекта:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://nextcloud.com/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Официальная страница проекта
+&lt;/a&gt;
+;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/nextcloud/server"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Репозиторий на github
+&lt;/a&gt;
+;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.nextcloud.com/server/stable/admin_manual/index.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Руководство администратора
+&lt;/a&gt;
+.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Nextcloud&lt;/strong&gt; был создан в 2016 году &lt;a href="https://karlitschek.de/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Фрэнком Карлитчеком
+&lt;/a&gt;
+. Это немецкая компания, но поскольку это решение является опенсорсным то место базирования не имеет особого значения.&lt;/p&gt;</description></item></channel></rss>

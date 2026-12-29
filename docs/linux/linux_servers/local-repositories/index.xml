@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Локальные репозитории on Sysadminium</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/local-repositories/</link><description>Recent content in Локальные репозитории on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Wed, 13 Aug 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/linux/linux_servers/local-repositories/index.xml" rel="self" type="application/rss+xml"/><item><title>Создание локального зеркала репозиториев с помощью Aptly</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/local-repositories/local_mirror_repo_using_aptly/</link><pubDate>Wed, 13 Aug 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/local-repositories/local_mirror_repo_using_aptly/</guid><description>&lt;h2 id="установка-aptly"&gt;Установка Aptly&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Aptly&lt;/strong&gt; — это инструмент, который позволяет создавать клоны известных Linux-репозиториев.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Официальный сайт: &lt;a href="https://www.aptly.info/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ https://www.aptly.info/
+&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;HigHub: &lt;a href="https://github.com/aptly-dev/aptly"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ https://github.com/aptly-dev/aptly
+&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;На &lt;strong&gt;Debian 12&lt;/strong&gt; его можно установить из стандартного репозитория, но лучше использовать официальный репозиторий Aptly для получения более новой версии:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;sudo apt update &amp;amp;&amp;amp; sudo apt install aptly
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Будет установлена версия: 1.5.0.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Для подключения репозитория Aptly и установки более свежей версии выполните следующие команды:&lt;/p&gt;</description></item><item><title>Локальное зеркало Linux репозитория (apt-mirror)</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/local-repositories/local_mirror_linux_repository-apt_mirror/</link><pubDate>Fri, 08 Aug 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/local-repositories/local_mirror_linux_repository-apt_mirror/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Иногда бывает полезно сделать своё зеркало различных Linux репозиториев. Оно будет синхронизироваться с официальными репозиториями, а уже локальные сервера будут получать обновления с нашего сервера.&lt;/p&gt;
+&lt;p&gt;Например, это можно сделать, если у этих серверов нет возможности выйти в интернет, а обновлять их нужно.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260820150555.png" alt=""&gt;&lt;/p&gt;
+&lt;h2 id="создание-зеркала-репозиториев"&gt;Создание зеркала репозиториев&lt;/h2&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Устанавливаем пакет:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# apt install apt-mirror
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Это решение написано на языке &lt;strong&gt;perl&lt;/strong&gt;. Посмотреть расположение самого скрипта можно с помощью следующей команды:&lt;/p&gt;</description></item><item><title>Кеширующее зеркало репозитория для python — DevPi</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/local-repositories/devpi-python-pypi-mirror/</link><pubDate>Wed, 20 Apr 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/local-repositories/devpi-python-pypi-mirror/</guid><description>&lt;h2 id="теория"&gt;Теория&lt;/h2&gt;
+&lt;p&gt;Когда вам нужно установить дополнительный модуль для &lt;strong&gt;python&lt;/strong&gt;, вы обычно выполняете команду &lt;code&gt;pip install &amp;lt;имя модуля&amp;gt;&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;pip&lt;/strong&gt; — это установщик пакетов для python. Он их скачивает из определённого репозитория и устанавливает.&lt;/p&gt;
+&lt;p&gt;Репозитории для &lt;strong&gt;python&lt;/strong&gt; называют &lt;strong&gt;индексами&lt;/strong&gt; и по умолчанию &lt;strong&gt;pip&lt;/strong&gt; использует индекс &lt;strong&gt;&lt;a href="https://pypi.org/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ PyPI
+&lt;/a&gt;
+&lt;/strong&gt; (&lt;strong&gt;Py&lt;/strong&gt;thon &lt;strong&gt;P&lt;/strong&gt;ackage &lt;strong&gt;I&lt;/strong&gt;ndex). Но для &lt;strong&gt;pip&lt;/strong&gt; можно указать и другой индекс.&lt;/p&gt;
+&lt;p&gt;В этой статье мы познакомимся с инструментом &lt;strong&gt;DevPI&lt;/strong&gt; (&lt;a href="https://github.com/devpi/devpi"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ github
+&lt;/a&gt;
+), который позволяет создать свой индекс (&lt;strong&gt;root/pypi&lt;/strong&gt;), который синхронизован с индексом &lt;strong&gt;PyPI&lt;/strong&gt;. Документация по этому инструменту доступна &lt;a href="https://devpi.net/docs/devpi/devpi/stable/%2Bd/index.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+.&lt;/p&gt;</description></item></channel></rss>

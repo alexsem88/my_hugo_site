@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Proxmox on Sysadminium</title><link>https://blog.sysadminium.ru/tags/proxmox/</link><description>Recent content in Proxmox on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Thu, 05 Mar 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/proxmox/index.xml" rel="self" type="application/rss+xml"/><item><title>Proxmox VE — Создание шаблона VM и использование Cloud-Init</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/pve-template-and-cloud-init/</link><pubDate>Thu, 05 Mar 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/pve-template-and-cloud-init/</guid><description>&lt;h2 id="что-такое-cloud-init"&gt;Что такое Cloud-init&lt;/h2&gt;
+&lt;p&gt;Для тех, кто не знаком с гипервизором &lt;strong&gt;Proxmox VE&lt;/strong&gt;, можете почитать статью: &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/installing-proxmox-ve-zfs/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Proxmox VE — знакомство и установка на ZFS
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Cloud-Init&lt;/strong&gt; — это распространённый способ первоначальной настройки виртуальных машин. Часто используется в облаках, но &lt;strong&gt;Proxmox VE&lt;/strong&gt; тоже поддерживает этот способ, при чём «из коробки». &lt;strong&gt;Cloud-Init&lt;/strong&gt; — разработан &lt;strong&gt;Canonical&lt;/strong&gt; и написан на &lt;strong&gt;Python&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Эту систему можно сравнить с &lt;strong&gt;Terraform&lt;/strong&gt; или &lt;strong&gt;Ansible&lt;/strong&gt;, хотя эти системы разного назначения и часто используются вместе а не заменяют друг друга.&lt;/p&gt;</description></item><item><title>Расширение диска VM (Linux) на Proxmox VE 8</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/extend-disk-vm-linux-on-pve/</link><pubDate>Wed, 11 Feb 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/extend-disk-vm-linux-on-pve/</guid><description>&lt;h2 id="описание-задачи"&gt;Описание задачи&lt;/h2&gt;
+&lt;p&gt;Допустим нам не хватает места для хранения файлов в виртуальной машине. &lt;strong&gt;Proxmox VE 8 и 9&lt;/strong&gt; легко даёт расширить диск виртуальной машины, особенно если в качестве хранилища используется &lt;strong&gt;ZFS&lt;/strong&gt;. Но просто расширить диск виртуальной машины мало, нужно ещё внутри расширить файловую систему. О том как это делается читайте в этой статье.&lt;/p&gt;
+&lt;h2 id="расширение-ext4"&gt;Расширение Ext4&lt;/h2&gt;
+&lt;p&gt;В первом случае у нас система установлена на 1 раздел и использует файловую систему &lt;strong&gt;ext4&lt;/strong&gt;. Это самый простой случай для расширения дискового пространства.&lt;/p&gt;</description></item><item><title>Создание и управление виртуальной машиной Proxmox VE из консоли</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/create-and-manage-pve-virtual-machine-console/</link><pubDate>Wed, 04 Feb 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/create-and-manage-pve-virtual-machine-console/</guid><description>&lt;h2 id="создание-и-удаление-виртуальной-машины"&gt;Создание и удаление виртуальной машины&lt;/h2&gt;
+&lt;p&gt;Если вы ещё не знакомы с системой виртуализации &lt;strong&gt;Proxmox VE&lt;/strong&gt;, то можете вначале прочесть другую мою статью — &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/installing-proxmox-ve-zfs/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Proxmox VE — знакомство и установка на ZFS
+&lt;/a&gt;
+. А в этой статье я покажу как можно поработать с виртуальными машинами из консоли. Это может понадобиться при написании скриптов или для создания какой-либо другой автоматизации.&lt;/p&gt;
+&lt;p&gt;Для создания виртуальной машины используется команда &lt;code&gt;qm create &amp;lt;vmid&amp;gt;&lt;/code&gt;, после чего необходимо передать параметры виртуальной машины. Например, так:&lt;/p&gt;</description></item><item><title>Proxmox VE — создание VM для Windows 11</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/proxmox-ve-for-windows-11/</link><pubDate>Tue, 09 Sep 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/proxmox-ve-for-windows-11/</guid><description>&lt;h2 id="скачивание-образов"&gt;Скачивание образов&lt;/h2&gt;
+&lt;p&gt;Кстати, процесс установки самого сервера &lt;strong&gt;Proxmox VE 9&lt;/strong&gt; я описывал в статье — &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/installing-proxmox-ve-zfs/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Proxmox VE — знакомство и установка на ZFS
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Скачать официальный ISO-образ &lt;strong&gt;Windows 11&lt;/strong&gt; с сайта &lt;strong&gt;Microsoft&lt;/strong&gt; из России пока невозможно. Однако можно воспользоваться ознакомительной версией, которую можно бесплатно использовать для тестирования &lt;strong&gt;в течение 90 дней&lt;/strong&gt;. Скачать её можно по ссылке — &lt;a href="https://www.microsoft.com/ru-ru/evalcenter/evaluate-windows-11-enterprise"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ https://www.microsoft.com/ru-ru/evalcenter/evaluate-windows-11-enterprise
+&lt;/a&gt;
+. Для загрузки вам придётся заполнить анкету.&lt;/p&gt;
+&lt;p&gt;Кроме этого нам понадобится ISO-образ с &lt;strong&gt;VirtIO драйверами&lt;/strong&gt; для Windows 11. Эти драйверы позволяют операционной системе корректно работать на виртуальной машине в &lt;strong&gt;Proxmox VE&lt;/strong&gt;. Подробнее о них можно прочитать здесь — &lt;a href="https://pve.proxmox.com/wiki/Windows_VirtIO_Drivers"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Windows VirtIO Drivers
+&lt;/a&gt;
+. Там же доступны для скачивания последняя стабильная и самая новая версия пакета. Драйверы обычно достаточно стабильны, поэтому можно смело пробовать использовать самую свежую версию.&lt;/p&gt;</description></item><item><title>Proxmox VE — настройка сети</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/proxmox-ve-network/</link><pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/proxmox-ve-network/</guid><description>&lt;h2 id="как-выглядит-сеть-после-установки-proxmox-ve"&gt;Как выглядит сеть после установки Proxmox VE&lt;/h2&gt;
+&lt;p&gt;Если вы уже установили &lt;strong&gt;Proxmox VE&lt;/strong&gt; (напомню, процесс установки я описывал в статье &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/installing-proxmox-ve-zfs/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Proxmox VE — знакомство и установка на ZFS
+&lt;/a&gt;
+), при первом входе в веб-интерфейс вы увидите стандартную сетевую конфигурацию:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Физический интерфейс&lt;/strong&gt; &lt;code&gt;enp1s0&lt;/code&gt; — подключён к вашей локальной сети.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Виртуальный бридж&lt;/strong&gt; &lt;code&gt;vmbr0&lt;/code&gt; — связан с &lt;code&gt;enp1s0&lt;/code&gt; и используется для подключения виртуальных машин.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260805142743.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Эта схема построена на &lt;strong&gt;Linux Bridge&lt;/strong&gt; — решении, которое подходит для большинства сценариев.&lt;/p&gt;</description></item><item><title>Proxmox VE — замена системного диска в зеркале ZFS</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/replace-disk-zfs-mirror-proxmox/</link><pubDate>Sat, 21 Dec 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/replace-disk-zfs-mirror-proxmox/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Я уже писал статью про установку сервера &lt;strong&gt;Proxmox VE&lt;/strong&gt; на зеркало &lt;strong&gt;ZFS&lt;/strong&gt; &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/installing-proxmox-ve-zfs/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Установка Proxmox VE на ZFS
+&lt;/a&gt;
+, а в этой статье опишу как происходит замена диска, если это потребуется. После установки &lt;strong&gt;Proxmox VE&lt;/strong&gt; на зеркало &lt;strong&gt;ZFS&lt;/strong&gt;, в web-интерфейсе вы увидите такую схему разметки диска:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260806165637.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Оба диска: &lt;strong&gt;sda&lt;/strong&gt; и &lt;strong&gt;sdb&lt;/strong&gt; имеют по 3 раздела:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;1 Раздел (BIOS boot). Это раздел mbr для загрузки с BIOS Legacy.&lt;/li&gt;
+&lt;li&gt;2 Раздел (EFI). Это раздел для загрузки с EFI.&lt;/li&gt;
+&lt;li&gt;3 Раздел (ZFS). Этот раздел с файловой системой ZFS находится в ZFS пуле (в зеркале).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Давайте откроем терминал, и получим информацию по ZFS пулу, и разметкам дисков.&lt;/p&gt;</description></item><item><title>Proxmox VE - знакомство и установка на ZFS</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/installing-proxmox-ve-zfs/</link><pubDate>Wed, 28 Aug 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/installing-proxmox-ve-zfs/</guid><description>&lt;h2 id="знакомство-с-продуктом"&gt;Знакомство с продуктом&lt;/h2&gt;
+&lt;h3 id="что-такое-proxmox-ve"&gt;Что такое Proxmox VE&lt;/h3&gt;
+&lt;p&gt;Для начала я хотел бы вас познакомить с самим продуктом &lt;strong&gt;Proxmox VE&lt;/strong&gt; (&lt;em&gt;Virtual Environment&lt;/em&gt;). Это гипервизор (сервер виртуализации) с открытым исходным кодом, который позволяет создавать виртуальные машины (&lt;a href="https://ru.wikipedia.org/wiki/QEMU"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ QEMU
+&lt;/a&gt;
+ + &lt;a href="https://ru.wikipedia.org/wiki/KVM"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ KVM
+&lt;/a&gt;
+) и контейнеры (&lt;a href="https://ru.wikipedia.org/wiki/LXC"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ LXC
+&lt;/a&gt;
+).&lt;/p&gt;
+&lt;p&gt;Помимо создания виртуальных машин и контейнеров Proxmox VE позволяет использовать различные локальные и сетевые хранилища, такие как:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;LVM и ZFS;&lt;/li&gt;
+&lt;li&gt;NFS и CIFS;&lt;/li&gt;
+&lt;li&gt;GlasterFS;&lt;/li&gt;
+&lt;li&gt;iSCSI;&lt;/li&gt;
+&lt;li&gt;CephFS;&lt;/li&gt;
+&lt;li&gt;RBD.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Для настройки виртуальной сети вы можете использовать &lt;strong&gt;Linux Bridge&lt;/strong&gt; или &lt;strong&gt;OVS Bridge&lt;/strong&gt;. Также вы можете создавать бонды разных типов (объединение нескольких физических интерфейсов в один логический), использовать VLAN и многое другое. Про настройку сети я пиал в статье — &lt;a href="https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/proxmox-ve-network/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Proxmox VE — настройка сети
+&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>Файловая система PVE pmxcfs</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/pmxcfs/</link><pubDate>Fri, 29 Dec 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/pmxcfs/</guid><description>&lt;h2 id="особенности-pmxcfs"&gt;Особенности pmxcfs&lt;/h2&gt;
+&lt;p&gt;Файловая система кластера Proxmox — &lt;strong&gt;pmxcfs&lt;/strong&gt;. Эта файловая система управляется базой данных, и используется для хранения почти всех конфигурационных файлов Proxmox VE. Она реплицируется на все узлы кластера в режиме реального времени.&lt;/p&gt;
+&lt;p&gt;И хотя файловая система хранит все данные в базе данных на диске, её копия находится в оперативной памяти. Это накладывает некоторые ограничения на её максимальный размер, который в настоящее время составляет 128 МБ. Этого пока вполне достаточно, например это позволяет хранить несколько тысяч виртуальных машин в вашем кластере Proxmox VE.&lt;/p&gt;</description></item><item><title>SPICE в Proxmox VE</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/proxmox-spice/</link><pubDate>Wed, 15 Nov 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/proxmox-spice/</guid><description>&lt;h2 id="что-такое-spice"&gt;Что такое SPICE&lt;/h2&gt;
+&lt;p&gt;Проект &lt;strong&gt;SPICE&lt;/strong&gt; это решение с открытым исходным кодом для удаленного доступа к виртуальным машинам простым способом, чтобы вы могли воспроизводить видео, записывать аудио, совместно использовать USB-устройства и папки без каких-либо сложностей.&lt;/p&gt;
+&lt;p&gt;SPICE можно разделить на 4 различных компонента:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Протокол&lt;/strong&gt; — это спецификация взаимодействия трех других компонентов.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Клиент&lt;/strong&gt;, такой как &lt;strong&gt;remote-viewer&lt;/strong&gt;, отвечает за отправку данных на виртуальную машину и получение данных от неё. То есть клиент помогает взаимодействовать с виртуальной машиной.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Сервер&lt;/strong&gt; — это библиотека, используемая гипервизором для использования виртуальной машины. Такая библиотека уже встроена в гипервизор Proxmox VE.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Гостевая сторона&lt;/strong&gt; — это программное обеспечение, которое должно быть запущено на виртуальной машине, чтобы сделать &lt;strong&gt;SPICE&lt;/strong&gt; полностью функциональным. Например: драйвер &lt;strong&gt;QXL&lt;/strong&gt; и &lt;strong&gt;SPICE VDAgent&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260804091619.png" alt=""&gt;&lt;/p&gt;</description></item><item><title>Proxmoxer. Работа с Proxmox API используя Python</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/proxmoxer-proxmox-api-python/</link><pubDate>Wed, 02 Feb 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/virtualization-containers/proxmoxer-proxmox-api-python/</guid><description>&lt;h2 id="подготовка-к-работе"&gt;Подготовка к работе&lt;/h2&gt;
+&lt;p&gt;Для того чтобы подключиться к своему &lt;strong&gt;Proxmox VE&lt;/strong&gt; кластеру, я на нём же создаю специальный контейнер для управления. Использую я &lt;strong&gt;Devuan&lt;/strong&gt;, чтобы он занимал как можно меньше памяти. Кластер &lt;strong&gt;Proxmox VE&lt;/strong&gt; у меня версии 6.4.&lt;/p&gt;
+&lt;p&gt;О том, что такое &lt;strong&gt;Proxmox VE&lt;/strong&gt; и как его установить, я писал в этой &lt;a href="https://sysadminium.ru/installing-proxmox-ve-zfs/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ статье
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Создание самого контейнера на Proxmox VE я описывать не буду. Просто выберите шаблон для контейнера &lt;strong&gt;devuan-3.0-standard_3.0_amd64.tar.gz&lt;/strong&gt;. Систему Devuan и её установку я описывал в &lt;a href="https://sysadminium.ru/installing_devuan_3_beowulf/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ этой статье
+&lt;/a&gt;
+.&lt;/p&gt;</description></item></channel></rss>

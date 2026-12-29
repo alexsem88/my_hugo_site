@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Файловые системы on Sysadminium</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/</link><description>Recent content in Файловые системы on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Thu, 09 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/index.xml" rel="self" type="application/rss+xml"/><item><title>Настраиваемые лимиты в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/linux-limits/</link><pubDate>Thu, 09 Jul 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/linux-limits/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;В Linux ограничения можно задавать на нескольких уровнях. Одни лимиты действуют для всей системы, другие — для пользователей или отдельных служб SystemD. В этой статье мы рассмотрим три конфига для разных подсистем Linux, с помощью которых можно задать некоторые ограничения для системы, для процессов, для пользователя или служб:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Лимиты, накладываемые ядром - &lt;code&gt;sysctl.conf&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Лимиты, накладываемые подсистемой PAM - &lt;code&gt;limits.conf&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Лимиты, накладываемые системой инициализации SystemD - &lt;code&gt;system.conf&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Несмотря на похожее назначение, эти механизмы работают независимо друг от друга и применяются на разных этапах работы системы.&lt;/p&gt;</description></item><item><title>ZFS датасеты (dataset)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/zfs-dataset/</link><pubDate>Thu, 07 Mar 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/zfs-dataset/</guid><description>&lt;h2 id="основы"&gt;Основы&lt;/h2&gt;
+&lt;p&gt;Я уже писал про ZFS в статье &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/zfs-zpool/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ ZFS и пулы ZFS (Zpool)
+&lt;/a&gt;
+. В той статье я описал основы ZFS и создание ZFS пулов. А в этой познакомимся поближе с датасетами.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ZFS датасеты&lt;/strong&gt; ещё называют &lt;strong&gt;разделами&lt;/strong&gt;, и это действительно разделы с файловой системой ZFS. Разбивать zpool на разделы можно по нескольким причинам:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Во-первых, каждый раздел можно настроить по своему, указав для раздела необходимые свойства (property). Ниже, в этой статье, разберём некоторые свойства датасетов.&lt;/li&gt;
+&lt;li&gt;Во-вторых, снапшоты создаются на раздел. Мы можем создать несколько разделов, что даст нам возможность снапшотить и откатывать их состояния по отдельности.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Если вы создали &lt;strong&gt;zpool&lt;/strong&gt;, то у вас вместе с ним создаётся &lt;strong&gt;корневой dataset&lt;/strong&gt;. Посмотреть созданные zpool можно с помощью команды &lt;strong&gt;zfs list&lt;/strong&gt;, а посмотреть созданные разделы можно с помощью команды &lt;strong&gt;zfs list&lt;/strong&gt;:&lt;/p&gt;</description></item><item><title>ZFS и пулы ZFS (Zpool)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/zfs-zpool/</link><pubDate>Fri, 16 Feb 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/zfs-zpool/</guid><description>&lt;h2 id="термины"&gt;Термины&lt;/h2&gt;
+&lt;p&gt;Перед тем как приступить к созданию пулов (массивов) ZFS, нужно изучить некоторые понятия. Пул ZFS (&lt;strong&gt;zpool&lt;/strong&gt;) состоит из виртуальных устройств (&lt;strong&gt;vdev&lt;/strong&gt;). Vdev-ом могут быть: одиночный диск или массив дисков (mirror, raidz, raidz2, raidz3). И Vdev могут быть разными типами:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Storage vdev&lt;/strong&gt; — служит для хранения данных, может быть одиночным диском или массивом.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cache vdev&lt;/strong&gt; — служит для ускорения произвольного чтения. Если в вашем пуле медленные Storage vdev, то желательно добавить в него Cache vdev на базе быстрого диска. Cache vdev может быть только одиночным диском и не может быть массивом. Но вы можете сделать его из нескольких дисков, как stripe массив.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Log vdev (Zill)&lt;/strong&gt; — предоставляет возможность вести синхронную запись на отдельное устройство. ZFS синхронную запись ведёт через специальный журнал, который называется &lt;strong&gt;ZILL&lt;/strong&gt;. Вот этот ZILL можно вынести на отдельные диски. Если не создавать отдельный Vdev для ZILL, то синхронная запись будет вестись на Storage vdev но всё равно через &lt;strong&gt;ZILL&lt;/strong&gt;. То есть Log vdev немного облегчает работу &lt;strong&gt;Storage vdev&lt;/strong&gt;, снимая с него нагрузку ZILL.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Special vdev&lt;/strong&gt; — представляет возможность выделить отдельный Vdev, на базе быстрого диска. На этот Vdev будут сохраняться метаданные и маленькие файлы.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Например у вас 6 HDD и 6 SSD, тогда вы сможете собрать следующий Zpoll:&lt;/p&gt;</description></item><item><title>Лимиты на inotify</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/inotify-limits/</link><pubDate>Thu, 10 Nov 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/inotify-limits/</guid><description>&lt;h2 id="подсистемаinotify"&gt;Подсистема inotify&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Подсистема inotify&lt;/strong&gt; — позволяет получать уведомления о событиях, связанных с файлами и каталогами файловой системы. То есть, если нам нужно следить за изменениями в каком-то каталоге, мы создаем &lt;strong&gt;экземпляр (instances)&lt;/strong&gt; &lt;strong&gt;inotify&lt;/strong&gt; в ядре и начинаем следить за каталог. В случае если какой-нибудь файл в этом каталоге изменится или удалится, то мы получим уведомление.&lt;/p&gt;
+&lt;p&gt;Всё это мы проделываем не вручную. Это проделывают приложения, которые умеют использовать &lt;strong&gt;inotify&lt;/strong&gt;. Но иногда, приложение хочет создать новые экземпляр &lt;strong&gt;inotify&lt;/strong&gt;, но упирается в лимит. Поэтому иногда нужно лимиты inotify поднимать.&lt;/p&gt;</description></item><item><title>Ссылки в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/links-in-linux/</link><pubDate>Wed, 12 Jan 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/links-in-linux/</guid><description>&lt;h2 id="теория"&gt;Теория&lt;/h2&gt;
+&lt;p&gt;Для начала вспомним про хранение файлов. Файлы и каталоги на жестком диске хранятся в виде набора блоков. Информация о файле (метаданные), например время создания файла, хранится в индексном дескрипторе — &lt;strong&gt;inode&lt;/strong&gt;. &lt;strong&gt;Номер inode&lt;/strong&gt; является уникальным на файловой системе и связывается с определенным набором блоков. А &lt;strong&gt;имя файла&lt;/strong&gt; это всего лишь понятное для человека наименование которое относится к определенному &lt;strong&gt;inode&lt;/strong&gt;. А &lt;strong&gt;каталог&lt;/strong&gt; — это тоже файл, но особого типа, в котором содержится список имен файлов или других каталогов и указатели на &lt;strong&gt;inode&lt;/strong&gt; для этих файлов. Об этом подробнее я писал - &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/file-types-linux/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>Типы файлов в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/file-types-linux/</link><pubDate>Wed, 29 Dec 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/file-types-linux/</guid><description>&lt;h2 id="файлы-и-их-индексные-дескрипторы-inode"&gt;Файлы и их индексные дескрипторы (inode)&lt;/h2&gt;
+&lt;p&gt;Каждый файл содержит какие-то данные, но где храниться информация о самом файле? Такую информацию называют &lt;strong&gt;метаданными&lt;/strong&gt;. Метаданные хранятся в &lt;strong&gt;файловых дескрипторах&lt;/strong&gt;, которые называют &lt;strong&gt;inod&lt;/strong&gt;. Разные типы файловых систем работают с метаданными по разному, например &lt;strong&gt;ext4&lt;/strong&gt; выделяет некоторое место в начале раздела для хранения индексных дескрипторов. У каждого индексного дескриптора есть свой уникальный номер.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260622155353.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Индексный дескриптор хранит следующую информацию:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;свой номер;&lt;/li&gt;
+&lt;li&gt;тип файла;&lt;/li&gt;
+&lt;li&gt;владельца файла и права доступа к нему;&lt;/li&gt;
+&lt;li&gt;время:
+&lt;ul&gt;
+&lt;li&gt;создания файла (&lt;strong&gt;crtime&lt;/strong&gt;);&lt;/li&gt;
+&lt;li&gt;доступа к файлу, его ещё называют временем касания (&lt;strong&gt;atime&lt;/strong&gt;);&lt;/li&gt;
+&lt;li&gt;последнего изменения файла (&lt;strong&gt;mtime&lt;/strong&gt;);&lt;/li&gt;
+&lt;li&gt;последнего изменения метаданных файла (например изменили права доступа к файлу) (&lt;strong&gt;ctime&lt;/strong&gt;:);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;физическое расположение блоков данных на диске.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Чтобы увидеть номера индексных дескрипторов к команде &lt;code&gt;ls&lt;/code&gt; добавляют опцию &lt;code&gt;-i&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Файловые системы поддерживаемые Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/fajlovye_sistemy_podderzhivaemye_linux/</link><pubDate>Tue, 11 May 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/fajlovye_sistemy_podderzhivaemye_linux/</guid><description>&lt;h2 id="что-такое-файловая-система"&gt;Что такое файловая система&lt;/h2&gt;
+&lt;p&gt;Полезные данные, такие как файлы и каталоги, напрямую на диск не записываются. Между разделом диска и файлами существует прослойка в виде &lt;strong&gt;файловой системы&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Файловая система&lt;/strong&gt; — это средство, которое определяет различные правила работы с файлами, например:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;как данные будут располагаться на диске;&lt;/li&gt;
+&lt;li&gt;как будет происходить запись, поиск, чтение или удаление файлов;&lt;/li&gt;
+&lt;li&gt;какие метаданные будут использоваться;&lt;/li&gt;
+&lt;li&gt;как обезопасить файлы от порчи (например при некорректном выключении компьютера);&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;&lt;strong&gt;Метаданные&lt;/strong&gt; — это данные о данных, например файл содержит какие-то данные, а метаданные это:&lt;/p&gt;</description></item><item><title>Единое дерево каталогов (стандарт FHS)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/linux-filesystem-hierarchy/</link><pubDate>Tue, 06 Apr 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/linux-filesystem-hierarchy/</guid><description>&lt;h2 id="единое-дерево-каталогов"&gt;Единое дерево каталогов&lt;/h2&gt;
+&lt;p&gt;В дистрибутивах Linux нет привычных для пользователя Windows дисков, например диск &lt;code&gt;C:\&lt;/code&gt; или &lt;code&gt;D:\&lt;/code&gt;. Вместо этого в Linux существует единое дерево каталогов с корневым каталогом &lt;code&gt;/&lt;/code&gt;, который называют &amp;ldquo;root (&lt;em&gt;корень&lt;/em&gt;)&amp;rdquo;. Получается примерно такая древовидная структура каталогов:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;/
+/каталог_1
+/каталог_1/подкаталог_1
+/каталог_1/подкаталог_2
+/каталог_1/подкаталог_2/подкаталог_1
+/каталог_1/подкаталог_3
+/каталог_2
+/каталог_2/подкаталог_1
+/каталог_2/подкаталог_2
+/каталог_2/подкаталог_3/подкаталог_1/подкаталог_1
+/каталог_2/подкаталог_3/подкаталог_1
+/каталог_3
+/каталог_3/подкаталог_1
+/каталог_3/подкаталог_2
+/каталог_3/подкаталог_3
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;При этом могут использоваться разные физические диски или разделы на дисках. Схематически это можно представить таким образом:&lt;/p&gt;</description></item></channel></rss>

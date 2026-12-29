@@ -1,9 +1,97 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Администрирование Windows on Sysadminium</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/</link><description>Recent content in Администрирование Windows on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Mon, 23 Oct 2023 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/windows/adm_windows/index.xml" rel="self" type="application/rss+xml"/><item><title>Windows Server 2019. Установка</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/windows-server-install/</link><pubDate>Mon, 23 Oct 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/windows-server-install/</guid><description>&lt;h2 id="процесс-установки"&gt;Процесс установки&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;Windows Server 2019&lt;/strong&gt; — это платный продукт, поэтому его следует купить или использовать пробную версию, которую можно скачать перейдя по &lt;a href="https://www.microsoft.com/ru-ru/evalcenter/evaluate-windows-server-2019"&gt;ссылке&lt;/a&gt;.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Администрирование Windows on Sysadminium</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/</link><description>Recent content in Администрирование Windows on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Fri, 13 Dec 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/windows/adm_windows/index.xml" rel="self" type="application/rss+xml"/><item><title>Анализ дампов синих экранов Windows используя WinDBG</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/analysis-bsod-dumps-using-windbg/</link><pubDate>Fri, 13 Dec 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/analysis-bsod-dumps-using-windbg/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Синий экран смерти &lt;em&gt;(Blue Screen of Death — BSoD)&lt;/em&gt; — это название критического сбоя в операционных системах Windows. Он появляется когда в ядре или драйвере возникает неустранимая ошибка. Единственным возможным действием после появления синего экрана является перезагрузка. Поэтому по умолчанию, перезагрузка происходит автоматически сразу после появления синего экрана.&lt;/p&gt;
+&lt;p&gt;Но просто так перезагрузить компьютер и работать дальше может обычный пользователь. IT специалисту необходимо проанализировать ситуацию и понять причину возникновения сбоя. А также желательно обезопасить себя заранее возможностью восстановить работу системы в случае невозможности загрузиться после сбоя.&lt;/p&gt;</description></item><item><title>Минимальные права для интеграции с LDAP</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/ldap-minimal-permission/</link><pubDate>Mon, 27 Nov 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/ldap-minimal-permission/</guid><description>&lt;p&gt;Долго думал в какую рубрику положить данную статью. Вроде все приложения, которые я интегрировал с AD были на Linux. И контроллер домена чаще всего у меня это Linux (Zentyal). Но всё-же контроллер домена для большинства это Windows. Ну и так как описанное действие нужно выполнять из под Windows (создание групповых политик), то поместил данную статью в раздел — Windows.&lt;/p&gt;
+&lt;h2 id="примеры-приложений-с-интеграцией-ldap"&gt;Примеры приложений с интеграцией LDAP&lt;/h2&gt;
+&lt;p&gt;Многие корпоративные приложения умеют интегрироваться в AD с помощью синхронизации LDAP, например:&lt;/p&gt;</description></item><item><title>Windows Server 2019. Установка</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/windows-server-install/</link><pubDate>Mon, 23 Oct 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/windows-server-install/</guid><description>&lt;h2 id="процесс-установки"&gt;Процесс установки&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Windows Server 2019&lt;/strong&gt; — это платный продукт, поэтому его следует купить или использовать пробную версию, которую можно скачать перейдя по &lt;a href="https://www.microsoft.com/ru-ru/evalcenter/evaluate-windows-server-2019"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ ссылке
+&lt;/a&gt;
+.&lt;/p&gt;
 &lt;p&gt;Вначале вам, как обычно, нужно загрузиться используя установочный образ. После начала установки начнется загрузка файлов, а затем вы увидите экран выбора языка. Выбираем ваш язык и нажимаем кнопку &lt;strong&gt;&amp;ldquo;Далее&amp;rdquo;&lt;/strong&gt;:&lt;/p&gt;
 &lt;p&gt;&lt;img src="Pasted_image_20260429174127.png" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Следующим шагом нажимаем кнопку &lt;strong&gt;&amp;ldquo;Установить&amp;rdquo;&lt;/strong&gt;:&lt;/p&gt;
 &lt;p&gt;&lt;img src="Pasted_image_20260429174147.png" alt=""&gt;&lt;/p&gt;
-&lt;p&gt;Дальше нужно выбрать архитектуру сервера и уровень вашей лицензии. Если, как у мена, вы видите пункты с возможностями рабочего стола то без этих возможностей — это версия без графического окружения:&lt;/p&gt;</description></item><item><title>Настройка сети Windows Server 2019</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/nastrojka_seti_windows_server/</link><pubDate>Wed, 21 Apr 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/nastrojka_seti_windows_server/</guid><description>&lt;h2 id="настройка-сети-на-windows-server-2019"&gt;Настройка сети на Windows Server 2019&lt;/h2&gt;
-&lt;p&gt;Ранее я уже писал о том &lt;a href="https://blog.sysadminium.ru/docs/windows/adm_windows/windows-server-install/"&gt;как установить Windows Server 2019&lt;/a&gt;. После установки обычно первым делом устанавливают вне необходимые драйвера, которые зависят от используемого железа или способа виртуализации. А вторым шагом настраивают сеть.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Дальше нужно выбрать архитектуру сервера и уровень вашей лицензии. Если, как у мена, вы видите пункты с возможностями рабочего стола то без этих возможностей — это версия без графического окружения:&lt;/p&gt;</description></item><item><title>Кто открыл файл в общей папке Windows</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/who-opened-file-windows/</link><pubDate>Tue, 03 Oct 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/who-opened-file-windows/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Часто системные администраторы создают общие папки на Windows серверах, или компьютерах пользователей. Иногда это делают сами пользователи. Но иногда, при работе пользователей, может произойти следующая ситуация, когда один из пользователей не может открыть файл для его редактирования, так как уже другой пользователь редактирует этот файл. При этом пользователю показывается следующее предупреждение:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260803161404.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Как видно на скриншоте выше, пользователю даётся выбор:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Открыть файл только для чтения. Файл открывается, но редактировать его не получится.&lt;/li&gt;
+&lt;li&gt;Создать локальную копию и внести изменения позже. В этом случае есть риск потерять данные, которые вводит другой пользователь.&lt;/li&gt;
+&lt;li&gt;Уведомить, когда исходная копия станет доступной. При этом файл открывается только для чтения, но как только другой пользователь закроет файл, то этот пользователь получит уведомление, о том что можно начинать редактировать файл.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Что-бы найти того, кто открыл этот файл, и редактирует его, мы можем использовать консоль оснасток &lt;strong&gt;mmc.exe&lt;/strong&gt; на вашей Windows системе. Если вы не знаете что такое &lt;strong&gt;mmc&lt;/strong&gt; — то вот сылка на &lt;a href="https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BD%D1%81%D0%BE%D0%BB%D1%8C_%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_Microsoft"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ wikipedia
+&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>Утилита Psping</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/psping/</link><pubDate>Wed, 27 Sep 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/psping/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Для того чтобы использовать эту утилиту, необходимо скачать пакет &lt;strong&gt;PsTools&lt;/strong&gt; &lt;a href="https://learn.microsoft.com/en-us/sysinternals/downloads/pstools"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ от сюда
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Когда вы пингуете какой-то узел, и используете при этом стандартную утилиту &lt;strong&gt;ping&lt;/strong&gt; на операционной системе Windows, то используется протокол &lt;strong&gt;ICMP&lt;/strong&gt;. Источник отправляет запрос вида &lt;strong&gt;ICMP echo request&lt;/strong&gt;. А получатель отвечает (если ему не запрещено) &lt;strong&gt;ICMP echo reply&lt;/strong&gt;. Время между отправкой запросом и поучением ответа считается временем пинга.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;А разбираемая нами утилита &lt;strong&gt;PsPing&lt;/strong&gt; реализует пинг но для TCP порта. Например пропингуем хост &lt;strong&gt;yandex.ru&lt;/strong&gt; по &lt;strong&gt;443&lt;/strong&gt; порту:&lt;/p&gt;</description></item><item><title>Узнаём причину перезагрузки Windows</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/reason-restart-windows/</link><pubDate>Fri, 14 Apr 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/reason-restart-windows/</guid><description>&lt;h2 id="журнал-событий-windows"&gt;Журнал событий Windows&lt;/h2&gt;
+&lt;p&gt;Для того чтобы открыть оснастку &lt;strong&gt;«Просмотр событий»&lt;/strong&gt;, в меню «&lt;strong&gt;Пуск&lt;/strong&gt;» найдите приложение: &lt;strong&gt;«Просмотр событий»&lt;/strong&gt;, и запустите его. После чего откройте журнал &lt;strong&gt;«Журналы Windows / Система»&lt;/strong&gt; и отфильтруйте выбранный журнал. Чтобы отфильтровать журнал в меню &lt;strong&gt;«Действия»&lt;/strong&gt; выберите &lt;strong&gt;«Фильтр текущего журнала»&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260727143236.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;В открывшемся окне, в поле &lt;strong&gt;«Все коды событий»&lt;/strong&gt; впишите следующие коды: &lt;strong&gt;41,1074,1076,6005,6006,6008,6009,6013&lt;/strong&gt;. Ниже я напишу что они означают.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260727143320.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;После нажатия на OK, журнал сократится и вы будите видеть только те события, которые связаны с перезагрузкой или выключением компьютера.&lt;/p&gt;</description></item><item><title>Бесплатные утилиты для Windows</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/free-utilities-windows/</link><pubDate>Tue, 21 Feb 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/free-utilities-windows/</guid><description>&lt;h2 id="анализ-ошибок"&gt;Анализ ошибок&lt;/h2&gt;
+&lt;h3 id="bluescreenview"&gt;BlueScreenView&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;BlueScreenView&lt;/strong&gt; — это бесплатная утилита от NirSoft. Показывает список всех файлов дампа памяти, созданных при BSOD. Предоставляет информацию о коде ошибки, драйверах или модулях, которые могли вызвать сбой.&lt;/p&gt;
+&lt;p&gt;Внешний вид:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260710130759.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Скачать можно здесь &lt;a href="https://www.nirsoft.net/utils/blue_screen_view.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ nirsoft.net
+&lt;/a&gt;
+.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="исследование-работы-сети"&gt;Исследование работы сети&lt;/h2&gt;
+&lt;h3 id="advanced-ip-scanner"&gt;Advanced IP Scanner &lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Advanced IP Scanner&lt;/strong&gt; – это простая в использовании утилита для анализа локальных сетей.&lt;/p&gt;
+&lt;p&gt;Внешний вид:&lt;/p&gt;</description></item><item><title>Настройка сети Windows Server 2019</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/nastrojka_seti_windows_server/</link><pubDate>Wed, 21 Apr 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/nastrojka_seti_windows_server/</guid><description>&lt;h2 id="настройка-сети-на-windows-server-2019"&gt;Настройка сети на Windows Server 2019&lt;/h2&gt;
+&lt;p&gt;Ранее я уже писал о том &lt;a href="https://blog.sysadminium.ru/docs/windows/adm_windows/windows-server-install/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ как установить Windows Server 2019
+&lt;/a&gt;
+. После установки обычно первым делом устанавливают вне необходимые драйвера, которые зависят от используемого железа или способа виртуализации. А вторым шагом настраивают сеть.&lt;/p&gt;
 &lt;p&gt;На сервере обычно используется статический IP адрес. Но, по умолчанию, после установки системы сетевые интерфейсы пытаются получить IP адреса по &lt;strong&gt;dhcp&lt;/strong&gt;. Сейчас я покажу как установить статический IP адрес на сетевой интерфейс вашего Windows сервера.&lt;/p&gt;</description></item></channel></rss>

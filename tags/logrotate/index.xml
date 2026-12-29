@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Logrotate on Sysadminium</title><link>https://blog.sysadminium.ru/tags/logrotate/</link><description>Recent content in Logrotate on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/logrotate/index.xml" rel="self" type="application/rss+xml"/><item><title>Мониторинг потребления памяти 1С на Debian</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/monitoring_1c_memory_debian/</link><pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/monitoring_1c_memory_debian/</guid><description>&lt;h2 id="описание-скрипта"&gt;Описание скрипта&lt;/h2&gt;
+&lt;p&gt;Для наблюдения за потреблением памяти сервером 1С на Debian 12 я настроил небольшой Bash-скрипт, которым хочу поделиться с вами. Он собирает статистику по памяти службы 1С и процессам &lt;code&gt;rphost&lt;/code&gt;, записывает результаты в CSV-файл и автоматически ротирует журнал.&lt;/p&gt;
+&lt;p&gt;Мониторинг позволяет отслеживать рост потребления RAM и SWAP, количество процессов &lt;code&gt;rphost&lt;/code&gt; и события ограничения памяти cgroup. В процессе настройки были созданы три файла:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Скрипт сбора статистики - &lt;code&gt;/usr/local/sbin/1c-memory-monitor.sh&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Расписание запуска скрипта - &lt;code&gt;/etc/cron.d/1c-memory-monitor&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Настройки ротации CSV - &lt;code&gt;/etc/logrotate.d/1c-memory-monitor&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Файл с результатами измерений - &lt;code&gt;/var/log/1c-memory-monitor.csv&lt;/code&gt;&lt;/p&gt;</description></item></channel></rss>

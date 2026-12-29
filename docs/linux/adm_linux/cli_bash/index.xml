@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>CLI / Bash on Sysadminium</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/</link><description>Recent content in CLI / Bash on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/index.xml" rel="self" type="application/rss+xml"/><item><title>Мониторинг потребления памяти 1С на Debian</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/monitoring_1c_memory_debian/</link><pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/monitoring_1c_memory_debian/</guid><description>&lt;h2 id="описание-скрипта"&gt;Описание скрипта&lt;/h2&gt;
+&lt;p&gt;Для наблюдения за потреблением памяти сервером 1С на Debian 12 я настроил небольшой Bash-скрипт, которым хочу поделиться с вами. Он собирает статистику по памяти службы 1С и процессам &lt;code&gt;rphost&lt;/code&gt;, записывает результаты в CSV-файл и автоматически ротирует журнал.&lt;/p&gt;
+&lt;p&gt;Мониторинг позволяет отслеживать рост потребления RAM и SWAP, количество процессов &lt;code&gt;rphost&lt;/code&gt; и события ограничения памяти cgroup. В процессе настройки были созданы три файла:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Скрипт сбора статистики - &lt;code&gt;/usr/local/sbin/1c-memory-monitor.sh&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Расписание запуска скрипта - &lt;code&gt;/etc/cron.d/1c-memory-monitor&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Настройки ротации CSV - &lt;code&gt;/etc/logrotate.d/1c-memory-monitor&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Файл с результатами измерений - &lt;code&gt;/var/log/1c-memory-monitor.csv&lt;/code&gt;&lt;/p&gt;</description></item><item><title>Шаблоны файлов и скриптов в Bash - метод heredoc</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/bash-heredoc/</link><pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/bash-heredoc/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Heredoc&lt;/strong&gt; &lt;em&gt;(Here Documents)&lt;/em&gt; - это встроенный механизм командных оболочек (bash, sh, zsh), позволяющий передавать команде многострочный текст прямо из терминала, не создавая для этого временный файл. Проще говоря, это способ сказать оболочке: &amp;ldquo;Всё, что я напишу до слова-метки, воспринимай как единый стандартный ввод &lt;strong&gt;(stdin)&lt;/strong&gt; для программы&amp;rdquo;. Метка должна быть написана на последней строчке с начала строки.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Базовый синтаксис:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;команда &amp;lt;&amp;lt; EOF
+строка 1
+строка 2
+строка 3
+EOF
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;EOF&lt;/strong&gt; &lt;em&gt;(End Of File)&lt;/em&gt; - это просто популярное имя метки, вместо &lt;code&gt;EOF&lt;/code&gt; можно использовать любые другие слова (END, BLOCK, SCRIPT и т.п.).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Пример:&lt;/p&gt;</description></item><item><title>Обработка строк на bash циклами while и for</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/processing-strings-with-while-and-for-loops/</link><pubDate>Tue, 05 Aug 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/processing-strings-with-while-and-for-loops/</guid><description>&lt;h2 id="цикл-while"&gt;Цикл while&lt;/h2&gt;
+&lt;p&gt;Синтаксис:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;&amp;lt;команда возвращающая строки&amp;gt; | while read line
+ do
+ &amp;lt;команда обрабатывающая строки&amp;gt; $line
+ done
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Пример 1. Получаем список пользователей в системе:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;#!/bin/bash
+cat /etc/passwd | cut -f 1 -d &amp;#34;:&amp;#34; | while read line
+ do
+ echo &amp;#34;В системе есть пользователь - $line&amp;#34;
+ done
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Пример 2. Выводим список процессов текущего пользователя:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;#!/bin/bash
+ps -u $USER -o pid | grep -v PID | while read line
+ do
+ ps -p $line -o pid,comm,rss -h
+ done
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Особенности:&lt;/p&gt;</description></item><item><title>Скрипт блокировки сеанса в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/linux-session-lock-script/</link><pubDate>Fri, 17 Jan 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/linux-session-lock-script/</guid><description>&lt;h2 id="скрипт"&gt;Скрипт&lt;/h2&gt;
+&lt;p&gt;Данный скрипт должен работать на всех системах Linux c системой инициализации &lt;strong&gt;SystemD&lt;/strong&gt;, так как для блокировки сеанса используется команда
+&lt;code&gt;loginctl lock-session&lt;/code&gt;. Также в скрипте используется команда &lt;code&gt;notify-send&lt;/code&gt;, она является частью пакета &lt;strong&gt;libnotify&lt;/strong&gt; и использует сервис уведомлений &lt;strong&gt;D-Bus&lt;/strong&gt;. Она работает в большинстве популярных окружений рабочего стола, таких как:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;GNOME&lt;/li&gt;
+&lt;li&gt;KDE Plasma&lt;/li&gt;
+&lt;li&gt;XFCE&lt;/li&gt;
+&lt;li&gt;Cinnamon&lt;/li&gt;
+&lt;li&gt;MATE&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Но не работает в небольших графических окружения (i3, Openbox, AwesomeWM).&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Для начала представляю вам весь скрипт целиком. Он хорошо прокомментирован и, возможно, вы поймете его работу сразу. А для тех, кто только учится писать скрипты, ниже я опишу его подробнее.&lt;/p&gt;</description></item><item><title>Изменение строки в конфиге с помощью sed</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/changing-line-in-config-using-sed/</link><pubDate>Fri, 22 Nov 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/changing-line-in-config-using-sed/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Когда требуется поправить какой-нибудь конфиг, мы можем сделать это с помощью какого-нибудь редактора, например &lt;strong&gt;nano&lt;/strong&gt;. Но иногда хочется чтобы конфиг менялся по команде, например из скрипта, или из подготовленной инструкции. Это возможно сделать с помощью утилиты &lt;strong&gt;sed&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Утилита &lt;strong&gt;sed&lt;/strong&gt; позволяет производить фильтрацию, поиск, замену, вставку и удаление строк или частей текста в файлах или потоках данных. Вот несколько примеров её работы.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Редактирование строк с помощью регулярных выражений, но без редактирования самого файла. Замена производится с помощью команды &lt;code&gt;s&lt;/code&gt;, мы говорим что и на что меняем.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# sed &amp;#39;s/old/new/&amp;#39; file.txt 
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Предыдущая команда не редактирует файл. Внесение изменений непосредственно в файл производится с помощью опции &lt;code&gt;-i&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# sed -i &amp;#39;s/old/new/&amp;#39; file.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Поиск и удаление определённых строк, подпадающих под шаблон выполняется с помощью команды &lt;code&gt;d&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# sed &amp;#39;/pattern/d&amp;#39; file.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Добавление строки после строки, попадающей под шаблон (pattern) выполняется с помощью команды &lt;code&gt;a&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# sed &amp;#39;/pattern/a\New line&amp;#39; file.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Также есть возможность выполнять несколько команд через опцию &lt;code&gt;-e&lt;/code&gt;. Например заменим строки (&lt;code&gt;s&lt;/code&gt;) и удалим строки (&lt;code&gt;d&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;sed -e &amp;#39;s/foo/bar/&amp;#39; -e &amp;#39;/baz/d&amp;#39; file.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Нашей задачей будет поиск и изменение строки в конфиге, то есть значения определённого параметра, с помощью утилиты &lt;strong&gt;sed&lt;/strong&gt;. Делается это примерно так:&lt;/p&gt;</description></item><item><title>Отправка email из консоли linux через Yandex</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/email-from-linux-console-via-yandex/</link><pubDate>Wed, 25 Sep 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/email-from-linux-console-via-yandex/</guid><description>&lt;h2 id="создание-пароля-приложений-yandex"&gt;Создание пароля приложений Yandex&lt;/h2&gt;
+&lt;p&gt;Чтобы появилась возможность отправлять email из консоли linux через yandex-почту, вначале нужно создать пароль приложений. Для этого, переходим по ссылке — &lt;a href="https://id.yandex.ru/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ https://id.yandex.ru/
+&lt;/a&gt;
+, идём в пункт меню &lt;strong&gt;«Безопасность»&lt;/strong&gt;. И, в самом низу, находим пункт &lt;strong&gt;«Пароли приложений»&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260818095030.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Необходимо создать пароль для почты, то есть выбираем пункт &lt;strong&gt;«Почта (IMAP, POP3, SMTP)»&lt;/strong&gt;. При создании придумываем только название для пароля. Сам же пароль сгенерируется самостоятельно, и вы должны этот пароль куда-нибудь записать. В последующем вы не сможете здесь его посмотреть, а сможете лишь удалить его и сделать новый.&lt;/p&gt;</description></item><item><title>Получение информации о железе в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/information-about-hardware/</link><pubDate>Wed, 16 Nov 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/information-about-hardware/</guid><description>&lt;h2 id="информация-о-центральном-процессоре"&gt;Информация о центральном процессоре&lt;/h2&gt;
+&lt;h3 id="файл-proccpuinfo"&gt;Файл /proc/cpuinfo&lt;/h3&gt;
+&lt;p&gt;Посмотреть информацию о центральном процессоре можно в файле &lt;strong&gt;/proc/cpuinfo&lt;/strong&gt;, например:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# cat /proc/cpuinfo 
+
+*** Вывод обрезан ***
+
+processor : 7
+vendor_id : GenuineIntel
+cpu family : 6
+model : 58
+model name : Intel(R) Xeon(R) CPU E3-1245 V2 @ 3.40GHz
+stepping : 9
+microcode : 0x12
+cpu MHz : 3044.420
+cache size : 8192 KB
+physical id : 0
+siblings : 8
+core id : 3
+cpu cores : 4
+apicid : 7
+initial apicid : 7
+fpu : yes
+fpu_exception : yes
+cpuid level : 13
+wp : yes
+flags : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm cpuid_fault epb pti tpr_shadow vnmi flexpriority ept vpid fsgsbase smep erms xsaveopt dtherm ida arat pln pts
+bugs : cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs itlb_multihit srbds
+bogomips : 6799.95
+clflush size : 64
+cache_alignment : 64
+address sizes : 36 bits physical, 48 bits virtual
+power management:
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Видим информацию по каждому ядру - у меня их 8, отсчет начинается с нуля, последнее (&lt;code&gt;processor : 7&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Модель процессора (&lt;code&gt;model name : Intel(R) Xeon(R) CPU E3-1245 V2 @ 3.40GHz&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h3 id="утилита-lscpu"&gt;Утилита lscpu&lt;/h3&gt;
+&lt;p&gt;Также вы можете использовать утилиту &lt;strong&gt;lscpu&lt;/strong&gt;, которая получает информацию из уже рассмотренного файла &lt;code&gt;/proc/cpuinfo&lt;/code&gt; и файловой системы &lt;strong&gt;sysfs&lt;/strong&gt;. Эта команда выводит информацию об архитектуре ЦП, например:&lt;/p&gt;</description></item><item><title>Объединение команд в одной строке</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/combining-commands-one-line/</link><pubDate>Wed, 14 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/combining-commands-one-line/</guid><description>&lt;h2 id="результат-выполнения-команды"&gt;Результат выполнения команды&lt;/h2&gt;
+&lt;p&gt;При выполнении команды запускается процесс, он получает какие-то данные из &lt;strong&gt;stdin&lt;/strong&gt;, что-то делает и выводит результат в &lt;strong&gt;stdout,&lt;/strong&gt; а если что-то пошло не так, то выводит ошибку в &lt;strong&gt;stderr&lt;/strong&gt;. Об этом я писал в &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/redirecting-io-streams/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ этой статье
+&lt;/a&gt;
+.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Но при выполнении команды происходит кое-что ещё. Когда команда выполняется то результат её выполнения записывается в особую переменную — &lt;code&gt;?&lt;/code&gt;. Результат выполнения может быть:&lt;/p&gt;</description></item><item><title>Перенаправление потоков ввода вывода</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/redirecting-io-streams/</link><pubDate>Tue, 13 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/redirecting-io-streams/</guid><description>&lt;h2 id="стандартные-потоки"&gt;Стандартные потоки&lt;/h2&gt;
+&lt;p&gt;Когда вы выполняете какую-нибудь команду и это действие выводит что-то на экран терминала. То этот вывод может идти по разным потокам:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;вывод информации &lt;strong&gt;(stdout)&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;вывод ошибок &lt;strong&gt;(stderr)&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Оба эти потока, по умолчанию, привязаны к терминалу, поэтому весь вывод вы видите на экране терминала. Например, попробуем найти что-нибудь в каталоге &lt;strong&gt;/home&lt;/strong&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ find /home/ -name alex
+find: ‘/home/dima’: Отказано в доступе
+find: ‘/home/lena’: Отказано в доступе
+/home/alex
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Вывод этой команды попал на экран терминала, при этом ошибки шли через &lt;strong&gt;stderr&lt;/strong&gt; а нормальный вывод через &lt;strong&gt;stdout&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Кроме этого существует стандартный поток ввода &lt;strong&gt;(stdin)&lt;/strong&gt;. Он также привязан к терминалу, но к клавиатуре терминала. Получается, когда мы вводим что-нибудь в окне терминала, то мы используем &lt;strong&gt;(stdin)&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Команды SystemD</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/commands-systemd/</link><pubDate>Wed, 31 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/commands-systemd/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;В прошлых статьях по &lt;strong&gt;SystemD&lt;/strong&gt; я рассказывал про юниты разных типов, а именно &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ службы
+&lt;/a&gt;
+, &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-target/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ таргеты
+&lt;/a&gt;
+ и &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-timer/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ таймеры
+&lt;/a&gt;
+. А в этой пробегусь по утилитам, которые входят в систему &lt;strong&gt;SystemD&lt;/strong&gt;, рассмотрим следующие команды:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;systemctl&lt;/code&gt; — управляет юнитами, запускает их, останавливает, показывает конфигурацию и делает многое другое,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;systemd-analyze&lt;/code&gt; — показывает необходимое для загрузки время,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;timedatectl&lt;/code&gt; — управляет временем на компьютере,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;hostnamectl&lt;/code&gt; — управляет именем компьютера,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;localectl&lt;/code&gt; — управляет региональными настройками, &lt;/li&gt;
+&lt;li&gt;&lt;code&gt;loginctl&lt;/code&gt; — управляет сессиями и пользователями,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;journalctl&lt;/code&gt; — позволяет просматривать системный жунрал.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="команда-systemctl"&gt;Команда systemctl&lt;/h2&gt;
+&lt;p&gt;Напомню основные подкоманды для &lt;code&gt;systemctl&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Генерация пароля в терминале Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/generate-password-linux-terminal/</link><pubDate>Thu, 04 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/generate-password-linux-terminal/</guid><description>&lt;h2 id="используем-devurandom"&gt;Используем /dev/urandom&lt;/h2&gt;
+&lt;p&gt;При чтении устройство &lt;strong&gt;/dev/urandom&lt;/strong&gt; возвращает бесконечный набор случайных байтов. Этот вывод можно отфильтровать с помощью утилиты &lt;strong&gt;tr&lt;/strong&gt;. Затем, вывод передать команде &lt;strong&gt;xargs&lt;/strong&gt; которая, по умолчанию выполняет команду &lt;strong&gt;echo&lt;/strong&gt; и ей передается всё, что было прочитано из стандартного ввода. А с помощью утилиты &lt;strong&gt;head&lt;/strong&gt; можно указать необходимое количество символов в пароле.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;То есть сгенерировать пароль в Linux поможет следующая команда:&lt;/p&gt;</description></item><item><title>Дата, время и часовой пояс в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/date-time-linux/</link><pubDate>Wed, 20 Jul 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/date-time-linux/</guid><description>&lt;h2 id="текущее-время-в-системе-linux"&gt;Текущее время в системе Linux&lt;/h2&gt;
+&lt;p&gt;Чтобы посмотреть текущее время на сервере linux воспользуйтесь командой &lt;strong&gt;date&lt;/strong&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ date
+Ср 13 июл 2022 13:40:27 UTC
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;В выводе мы видим не только дату и время, но также и часовой пояс. Сейчас вместо часового пояса используется UTC.&lt;/p&gt;
+&lt;p&gt;Также можно использовать другую команду — &lt;strong&gt;timedatectl&lt;/strong&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ timedatectl
+ Local time: Ср 2022-07-20 07:56:41 UTC
+ Universal time: Ср 2022-07-20 07:56:41 UTC
+ RTC time: Ср 2022-07-20 07:56:41
+ Time zone: UTC (UTC, +0000)
+System clock synchronized: yes
+ NTP service: active
+ RTC in local TZ: no
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Без опций покажет текущее время, часовой пояс, а также другую информацию связанную с синхронизацией времени. Например в примере выше видно что время успешно синхронизуется (&lt;strong&gt;System clock synchronized: yes&lt;/strong&gt;) и синхронизация настроена (&lt;strong&gt;NTP service: active&lt;/strong&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;С помощью этой же утилиты (&lt;strong&gt;timedatectl&lt;/strong&gt;) мы будем настраивать часовой пояс и следить за синхронизацией времени.&lt;/p&gt;</description></item><item><title>Региональные настройки (locale) в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/locale-linux/</link><pubDate>Tue, 12 Jul 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/locale-linux/</guid><description>&lt;h2 id="locale-в-linux"&gt;Locale в linux&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Locale&lt;/strong&gt; (локаль) — это региональные настройки операционной системы.&lt;/p&gt;
+&lt;p&gt;Каждая &lt;strong&gt;GNU/Linux&lt;/strong&gt; система поставляется с конкретными региональными настройками. Эти настройки влияют на язык:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;интерфейса,&lt;/li&gt;
+&lt;li&gt;сообщений об ошибках;&lt;/li&gt;
+&lt;li&gt;справочной информации;&lt;/li&gt;
+&lt;li&gt;вывода консольных утилит.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Но &lt;strong&gt;locale&lt;/strong&gt; влияет не только на язык. Дополнительно это влияет на формат чисел, даты и времени, денежной валюты и другого.&lt;/p&gt;
+&lt;h2 id="определение-текущей-locale-в-системе"&gt;Определение текущей locale в системе&lt;/h2&gt;
+&lt;p&gt;Во-первых давайте определим с какими региональными настройками вы работаете в данный момент. Другими словами, какая locale сейчас используется в вашей linux системе. Для этого нужно выполнить команду &lt;strong&gt;locale&lt;/strong&gt; без дополнительных параметров:&lt;/p&gt;</description></item><item><title>Перемещение копирование и удаление файлов</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/moving-copying-deleting-files/</link><pubDate>Tue, 21 Dec 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/moving-copying-deleting-files/</guid><description>&lt;h2 id="создание-файлов-и-каталогов"&gt;Создание файлов и каталогов&lt;/h2&gt;
+&lt;p&gt;Создадим 1 файл, и 2 каталога. Для создания файла используем уже знакомую команду &lt;code&gt;touch&lt;/code&gt;, для создания каталога нужно использовать команду &lt;code&gt;mkdir&lt;/code&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ mkdir dir1
+$ mkdir dir2
+$ touch file1.txt
+
+$ ls -l
+итого 8
+drwxr-xr-x 2 alex alex 4096 дек 21 12:55 dir1
+drwxr-xr-x 2 alex alex 4096 дек 21 12:55 dir2
+-rw-r--r-- 1 alex alex 0 дек 21 12:55 file1.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Если нужно сделать некий путь из каталогов, то есть создать каталог, в нем еще один каталог и так далее, то для команды &lt;code&gt;mkdir&lt;/code&gt; нужно использовать опцию &lt;code&gt;-p&lt;/code&gt;, например:&lt;/p&gt;</description></item><item><title>Создание редактирование и чтение файлов</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/creating-editing-reading-files/</link><pubDate>Sat, 27 Nov 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/creating-editing-reading-files/</guid><description>&lt;h2 id="создание-файлов-и-просмотр-их-в-каталоге"&gt;Создание файлов и просмотр их в каталоге&lt;/h2&gt;
+&lt;p&gt;Все примеры я буду показывать на Debian 11, так как на Ubuntu 22.04 все выполняется аналогично. Вообще в Linux работа в терминале на любых системах практически одинакова. Поэтому создание, редактирование и чтение файлов можно продемонстрировать на любой системе.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Для создания текстового файла служит команда &lt;code&gt;touch&lt;/code&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ touch file.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;С помощью команды &lt;code&gt;ls&lt;/code&gt; можно посмотреть какие файлы есть в каталоге:&lt;/p&gt;</description></item><item><title>Перемещение по каталогам linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/peremeshchenie_po_katalogam_linux/</link><pubDate>Wed, 21 Apr 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/peremeshchenie_po_katalogam_linux/</guid><description>&lt;h2 id="текущий-или-рабочий-каталога"&gt;Текущий или рабочий каталога&lt;/h2&gt;
+&lt;p&gt;Все команды на этом уроке можно выполнять и на Ubuntu 22.04 и на Debian 11, при этом поведение будем одинаковым!&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Первым делом нужно понять в каком каталоге вы находитесь, для этого есть команда &lt;code&gt;pwd&lt;/code&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;alex@deb:~$ pwd
+/home/alex
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Из вывода ясно что вы находитесь в каталоге &lt;strong&gt;/home/alex&lt;/strong&gt;, это домашний каталог пользователя &lt;strong&gt;alex&lt;/strong&gt;. Тот каталог в котором вы находитесь называют текущим или рабочим каталогом.&lt;/p&gt;</description></item><item><title>Bash скрипт получения числа открытых файлов пользователя</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/bash-script-openfiles/</link><pubDate>Fri, 12 Mar 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/bash-script-openfiles/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Узнать сколько открытых файлов у определённого пользователя бывает необходимо для отладки службы, работающей под определённым пользователем.&lt;/p&gt;
+&lt;p&gt;В качестве параметра скрипту необходимо передать &lt;strong&gt;имя&lt;/strong&gt; или &lt;strong&gt;uid&lt;/strong&gt; пользователя. Скрипт будем использовать следующими способами:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;./openfiles.sh -h&lt;/code&gt; — показать справку;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;./openfiles.sh &amp;lt;имя_или_uid&amp;gt;&lt;/code&gt; — показать число открытых файлов linux.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="текст-скрипта"&gt;Текст скрипта&lt;/h2&gt;
+&lt;p&gt;Вот сам скрипт:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;#!/bin/bash
+
+case &amp;#34;$1&amp;#34; in
+-h)
+echo -e &amp;#34;Скрипт покажет открытые файлы для выбранного пользователя.
+Опции:
+ -h показать эту справку.
+Примеры выполнения:
+./files2.sh &amp;lt;username&amp;gt;
+./files2.sh &amp;lt;uid&amp;gt;&amp;#34;
+;;
+
+*)
+if [[ &amp;#34;$#&amp;#34; -eq 1 ]];
+then
+ id &amp;#34;$1&amp;#34; &amp;gt;/dev/null 2&amp;gt;&amp;amp;1
+ if [[ $? -ne 0 ]]; then
+ echo &amp;#39;Пользователь не найден!&amp;#39;
+ exit 1
+ fi
+ for pid in `ps -u &amp;#34;$1&amp;#34; -o pid,comm | grep -v PID | awk &amp;#39;{print $1}&amp;#39;`
+ do
+ open_files=`ls -l /proc/$pid/fd | grep &amp;#34;anon_inode&amp;#34; | wc -l`
+ echo &amp;#34;Открытых файлов для pid $pid: $open_files&amp;#34;
+ done
+else
+ echo -e &amp;#34;Забыли указать имя или id пользователя!
+Или ввели больше одного параметра.
+Для справки выполните $0 -h&amp;#34;
+fi
+;;
+
+esac
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Если скрипт получит параметр &lt;code&gt;-h&lt;/code&gt;, то с помощью &lt;code&gt;echo&lt;/code&gt; просто выведет справку.&lt;/p&gt;</description></item></channel></rss>

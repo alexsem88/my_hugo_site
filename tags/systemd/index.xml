@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Systemd on Sysadminium</title><link>https://blog.sysadminium.ru/tags/systemd/</link><description>Recent content in Systemd on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Wed, 31 Aug 2022 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/systemd/index.xml" rel="self" type="application/rss+xml"/><item><title>Команды SystemD</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/commands-systemd/</link><pubDate>Wed, 31 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/commands-systemd/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;В прошлых статьях по &lt;strong&gt;SystemD&lt;/strong&gt; я рассказывал про юниты разных типов, а именно &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ службы
+&lt;/a&gt;
+, &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-target/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ таргеты
+&lt;/a&gt;
+ и &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-timer/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ таймеры
+&lt;/a&gt;
+. А в этой пробегусь по утилитам, которые входят в систему &lt;strong&gt;SystemD&lt;/strong&gt;, рассмотрим следующие команды:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;systemctl&lt;/code&gt; — управляет юнитами, запускает их, останавливает, показывает конфигурацию и делает многое другое,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;systemd-analyze&lt;/code&gt; — показывает необходимое для загрузки время,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;timedatectl&lt;/code&gt; — управляет временем на компьютере,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;hostnamectl&lt;/code&gt; — управляет именем компьютера,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;localectl&lt;/code&gt; — управляет региональными настройками, &lt;/li&gt;
+&lt;li&gt;&lt;code&gt;loginctl&lt;/code&gt; — управляет сессиями и пользователями,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;journalctl&lt;/code&gt; — позволяет просматривать системный жунрал.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="команда-systemctl"&gt;Команда systemctl&lt;/h2&gt;
+&lt;p&gt;Напомню основные подкоманды для &lt;code&gt;systemctl&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>SystemD - Таймеры (timer)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-timer/</link><pubDate>Fri, 12 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-timer/</guid><description>&lt;h2 id="юниты-systemd-типа-timer"&gt;Юниты SystemD типа timer&lt;/h2&gt;
+&lt;p&gt;Итак, мы уже познакомились с юнитами SystemD — &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ service
+&lt;/a&gt;
+ и &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-target/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ target
+&lt;/a&gt;
+. Сейчас познакомимся с ещё одним типом юнитов — с таймерами (&lt;strong&gt;timer&lt;/strong&gt;).&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Таймеры позволяют по расписанию запускать службы. Это можно использовать как замену &lt;strong&gt;cron&lt;/strong&gt;. Чтобы лучше понять, как работают таймеры проделаем следующее:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Создадим скрипт;&lt;/li&gt;
+&lt;li&gt;Создадим сервис, который будет запускать этот скрипт;&lt;/li&gt;
+&lt;li&gt;Создадим таймер, который будет запускать сервис по определённому расписанию.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="создаём-скрипт"&gt;Создаём скрипт&lt;/h3&gt;
+&lt;p&gt;Скрипт, который я создаю (timer.sh), просто записывает текущее время в файл (date.log):&lt;/p&gt;</description></item><item><title>SystemD - Таргеты (target)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-target/</link><pubDate>Sun, 07 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-target/</guid><description>&lt;h2 id="юниты-systemd-типа-target"&gt;Юниты SystemD типа target&lt;/h2&gt;
+&lt;p&gt;Ранее, мы узнали что &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-init-system/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ система инициализации SystemD
+&lt;/a&gt;
+ состоит из юнитов. А также мы познакомились с &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ юнитом типа service
+&lt;/a&gt;
+. Теперь узнаем про другой тип юнитов SystemD — про &lt;strong&gt;target&lt;/strong&gt;. Таргеты позволяют объединить различные юниты в группу. Например, можно создать &lt;strong&gt;target&lt;/strong&gt; который будет запускать сразу несколько служб.&lt;/p&gt;
+&lt;p&gt;В отличие от сервисов, этот тип юнитов имеют только 2 блока — &lt;code&gt;[Unit]&lt;/code&gt; и &lt;code&gt;[Install]&lt;/code&gt;. Отдельного блока &lt;code&gt;[target]&lt;/code&gt; не существует.&lt;/p&gt;</description></item><item><title>SystemD — Службы (service)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/</link><pubDate>Tue, 02 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/</guid><description>&lt;h2 id="юниты-systemd-типа-service"&gt;Юниты SystemD типа service&lt;/h2&gt;
+&lt;p&gt;В &lt;strong&gt;SystemD&lt;/strong&gt; все сервисы которые можно запускать или останавливать описываются в специальных юнитах &lt;strong&gt;service&lt;/strong&gt;. Это значит, что в таких юнитах описывается вся информация, которая поможет запустить сервис (службу).&lt;/p&gt;
+&lt;p&gt;Наверно юниты SystemD следовало изучать после изучения процессов. И скорее всего в будущем я поменяю очерёдность в оглавлении. Но сейчас я постарался описать службы (юниты типа service) с минимальным объяснением процессов.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Как вам известно, юниты — это обычные файлы. В юнитах типа &lt;strong&gt;service&lt;/strong&gt; описывается способ запуска исполняемых файлов (бинарных или скриптов).&lt;/p&gt;</description></item><item><title>Система инициализации systemd</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-init-system/</link><pubDate>Wed, 27 Jul 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-init-system/</guid><description>&lt;h2 id="что-такое-система-инициализации"&gt;Что такое система инициализации&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Система инициализации&lt;/strong&gt; — это система в Linux, которая подготавливает к работе операционную систему. Система инициализации запускается ядром как первый процесс в операционной системе. И уже затем, этот первый процесс, запускает все остальные процессы. Также при выключении система инициализации занимается остановкой всех процессов.&lt;/p&gt;
+&lt;p&gt;Алгоритм загрузки операционной системы я описывал в &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/linux-boot-algorithm/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ этой статье
+&lt;/a&gt;
+.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Систем инициализации много, первой такой системой была &lt;strong&gt;SysV&lt;/strong&gt;, потом для &lt;strong&gt;Ubuntu&lt;/strong&gt; написали &lt;strong&gt;Upstart&lt;/strong&gt;. Но сейчас система инициализации &lt;a href="https://github.com/systemd/systemd"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ SystemD
+&lt;/a&gt;
+ становится системой инициализации по умолчанию во многих популярных дистрибутивах Linux. В том числе и в &lt;strong&gt;Ubuntu 22.04&lt;/strong&gt;, и в &lt;strong&gt;Debian 11&lt;/strong&gt;.&lt;/p&gt;</description></item></channel></rss>

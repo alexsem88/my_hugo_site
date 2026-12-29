@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Основы Windows on Sysadminium</title><link>https://blog.sysadminium.ru/docs/windows/basics/</link><description>Recent content in Основы Windows on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Wed, 06 Aug 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/windows/basics/index.xml" rel="self" type="application/rss+xml"/><item><title>История Windows</title><link>https://blog.sysadminium.ru/docs/windows/basics/history-windows/</link><pubDate>Wed, 06 Aug 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/history-windows/</guid><description>&lt;h2 id="первые-windows"&gt;Первые Windows&lt;/h2&gt;
+&lt;p&gt;История Windows началась с 1985 года когда вышла &lt;strong&gt;Windows 1.0&lt;/strong&gt;. Она ещё не была полноценной системой, просто «графическая надстройка» над MS-DOS, которая позволяла управлять компьютером с помощью мышки. Да, раньше это было в новинку!&lt;/p&gt;
+&lt;p&gt;Затем появились &lt;strong&gt;Windows 2.0&lt;/strong&gt; и &lt;strong&gt;Windows 3.0&lt;/strong&gt; — уже поинтереснее. Всё ещё 16-битные, но графика стала лучше, работать стало удобнее.&lt;/p&gt;
+&lt;h2 id="два-пути-развития"&gt;Два пути развития&lt;/h2&gt;
+&lt;p&gt;Затем Windows пошла по двум разным направлениям:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Windows 9x&lt;/strong&gt; — более простые, для дома (например, Windows 95 и 98);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Windows NT&lt;/strong&gt; — более надёжные и «продвинутые», в основном для бизнеса (например, Windows NT 4.0, Windows 2000).&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="windows-95--настоящий-прорыв"&gt;Windows 95 — настоящий прорыв&lt;/h2&gt;
+&lt;p&gt;В 1995 году вышла &lt;strong&gt;Windows 95&lt;/strong&gt; — первая с кнопкой «Пуск», панелью задач, иконками и «рабочим столом» как мы привыкли. Она уже умела работать в 32-битном режиме и запускать множество приложений одновременно.&lt;/p&gt;</description></item><item><title>Windows и оперативная память</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-ram/</link><pubDate>Sat, 29 Mar 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-ram/</guid><description>&lt;h2 id="виртуальная-и-физическая-память-в-ос-windows"&gt;Виртуальная и физическая память в ОС Windows&lt;/h2&gt;
+&lt;p&gt;Для каждого процесса в Windows, выделяется некоторый объём оперативной памяти. Процесс не обязательно должен использовать весь выделенный объем памяти, он может занять всего лишь часть. Этот объем памяти называется &lt;strong&gt;виртуальным адресным пространством&lt;/strong&gt; или проще &lt;strong&gt;виртуальной памятью процесса&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260819095426.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Процесс помещает все свои данные в выделенное ему &lt;strong&gt;виртуальное адресное пространство&lt;/strong&gt;, и не заботится о реальном расположении памяти. А вся &lt;strong&gt;физическая память&lt;/strong&gt; состоит из &lt;strong&gt;оперативной памяти&lt;/strong&gt; и &lt;strong&gt;файла подкачки&lt;/strong&gt; (&lt;strong&gt;swap&lt;/strong&gt;). В &lt;strong&gt;swap&lt;/strong&gt; помещаются данные если оперативной памяти начинает не хватать. Данные в &lt;strong&gt;swap&lt;/strong&gt; хранятся точно также как и в оперативной памяти.&lt;/p&gt;</description></item><item><title>Просмотр событий Windows</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-events/</link><pubDate>Wed, 17 Apr 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-events/</guid><description>&lt;h2 id="открытие-оснастки-просмотр-событий"&gt;Открытие оснастки «Просмотр событий»&lt;/h2&gt;
+&lt;p&gt;Для просмотра логов в Windows, вы можете открыть оснастку &lt;strong&gt;«Просмотр событий»&lt;/strong&gt;. Она находится в меню &lt;strong&gt;«Пуск»&lt;/strong&gt; или может быть запущена с помощью команды &lt;code&gt;eventvwr&lt;/code&gt; в командной строке.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260814092144.png" alt=""&gt;&lt;/p&gt;
+&lt;h2 id="сводная-информация"&gt;Сводная информация&lt;/h2&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;После открытия оснастки, если вы нажмёте слева на пункт &lt;strong&gt;«Просмотр событий (Локальный)»&lt;/strong&gt;, то увидите сводную информацию.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260814092156.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Здесь вы можете посмотреть:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;общее количество событий по уровням важности;&lt;/li&gt;
+&lt;li&gt;недавно просмотренные узлы, то есть какие журналы вы недавно просматривали;&lt;/li&gt;
+&lt;li&gt;сводка журнала, то есть какие журналы включены а какие выключены.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="журналы-windows"&gt;Журналы Windows&lt;/h2&gt;
+&lt;p&gt;После открытия оснастки и разворачивания пункта &lt;strong&gt;«Журналы Windows»&lt;/strong&gt; вы увидите следующие журналы:&lt;/p&gt;</description></item><item><title>AppLocker</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-applocker/</link><pubDate>Thu, 14 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-applocker/</guid><description>&lt;h2 id="теория"&gt;Теория&lt;/h2&gt;
+&lt;p&gt;Механизм &lt;strong&gt;AppLocker&lt;/strong&gt; впервые появился в &lt;strong&gt;Windows 8.1&lt;/strong&gt; и &lt;strong&gt;Windows Server 2012&lt;/strong&gt; и позволил:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;блокировать запуск приложений;&lt;/li&gt;
+&lt;li&gt;работать в режиме аудита, при этом приложения будут запускаться но в журнале будут появляться записи.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;&lt;strong&gt;AppLocker&lt;/strong&gt; позволяет блокировать запуск следующих типов файлов:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;исполняемые&lt;/strong&gt; (.exe, .com);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;установщики&lt;/strong&gt; (.msi, .msp, .mst);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;сценарии&lt;/strong&gt; (.ps1, .bat, .cmd, .vbs, .js);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;упакованные приложения&lt;/strong&gt; (.appx);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;DLL-файлы&lt;/strong&gt; (.dll, .ocx) — не включена по умолчанию.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;AppLocker&lt;/strong&gt; предоставляет простой GUI-механизм на основе правил для определения того, каким приложениям разрешено запускаться конкретными пользователями и группами. Эта технология использует два типа правил:&lt;/p&gt;</description></item><item><title>Политики ограниченного использования программ (SRP)</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-srp/</link><pubDate>Thu, 14 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-srp/</guid><description>&lt;h2 id="настройка-srp"&gt;Настройка SRP&lt;/h2&gt;
+&lt;p&gt;Механизм «&lt;strong&gt;Software Restriction Policies (SRP)&lt;/strong&gt;» доступен в локальных политиках безопасности &lt;code&gt;secpol.msc&lt;/code&gt; и может распространятся глобальными политиками в домене.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260610133031.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Чтобы создать политику, нужно нажать правой кнопкой мышки:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260610133050.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;После чего появятся правила связанные с данной технологией:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260610133059.png" alt=""&gt;&lt;/p&gt;
+&lt;h3 id="правила-связанные-с-srp"&gt;Правила связанные с SRP&lt;/h3&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Выше у нас появились три правила:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Применение&lt;/strong&gt; (Enforcement) — настраивает применение политик к программам или библиотекам и определяет применение политик только к пользователям или к администраторам в том числе:&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260610133125.png" alt=""&gt;&lt;/p&gt;</description></item><item><title>Login в Windows</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-login/</link><pubDate>Wed, 13 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-login/</guid><description>&lt;h2 id="компоненты-участвующие-в-процессе-входа"&gt;Компоненты участвующие в процессе входа&lt;/h2&gt;
+&lt;p&gt;Login в Windows начинается с процесса &lt;strong&gt;Winlogon&lt;/strong&gt;. Который координирует вход в систему, запускает первый процесс пользователя при входе в систему и обрабатывает выход из системы.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Winlogon&lt;/strong&gt; может запускать процесс &lt;strong&gt;LogonUI&lt;/strong&gt; для ввода паролей при: входе в систему, изменении паролей, блокировке и раз-блокировке компьютера.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Winlogon&lt;/strong&gt; при получении учетных данных пользователя зависит от &lt;strong&gt;поставщиков учетных записей&lt;/strong&gt;, которые являются &lt;strong&gt;com-объектами&lt;/strong&gt;. Поставщики поддерживают аутентификацию с использованием:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;пароля,&lt;/li&gt;
+&lt;li&gt;pin-кода,&lt;/li&gt;
+&lt;li&gt;смарт-карты с pin-кодом,&lt;/li&gt;
+&lt;li&gt;распознавания лица.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Могут быть установлены и сторонние поставщики, например &lt;strong&gt;считывание отпечатка пальца&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Виртуализация файловой системы и реестра</title><link>https://blog.sysadminium.ru/docs/windows/basics/virtualize_file_and_registry/</link><pubDate>Wed, 13 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/virtualize_file_and_registry/</guid><description>&lt;h2 id="теория"&gt;Теория&lt;/h2&gt;
+&lt;p&gt;При выполнении приложения оно может запускаться под разными пользователями, поэтому данные приложения для конкретного пользователя хранятся в каталоге пользователя: &lt;code&gt;C:\Users\&amp;lt;username&amp;gt;\AppData&lt;/code&gt;, а настройки в пользовательском разделе реестра &lt;code&gt;HKEY_CURRENT_USER\Software&lt;/code&gt;. Существуют приложения, которые хотят вместо этих мест хранить свои данные в каталоге &lt;code&gt;C:\Program Files&lt;/code&gt; или в разделах реестра, которые для них недоступны. Это устаревшие приложения и Windows тут идет на хитрость.&lt;/p&gt;
+&lt;p&gt;Устаревшее приложение пытается записать что нибудь в &lt;code&gt;C:\Program Files&lt;/code&gt;, при этом у приложения нет доступа на запись в этот каталог. Система это замечает и перенаправляет запись в &lt;code&gt;C:\Users\&amp;lt;username&amp;gt;\AppData&lt;/code&gt;. Если приложение пытается что-то считать из &lt;code&gt;C:\Program Files&lt;/code&gt;, то система вначале перенаправляет считывание в &lt;code&gt;C:\Users\&amp;lt;username&amp;gt;\AppData&lt;/code&gt;, а если в этом каталоге нет нужной информации, то разрешает считать данные из &lt;code&gt;C:\Program Files&lt;/code&gt;. По этому же алгоритму работа ведется и с реестром. Это называется виртуализацией файловой системы и реестра.&lt;/p&gt;</description></item><item><title>Система UAC</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-uac/</link><pubDate>Wed, 13 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-uac/</guid><description>&lt;h2 id="предназначение-uac"&gt;Предназначение UAC&lt;/h2&gt;
+&lt;p&gt;Эта система предназначена для того, чтобы позволить пользователям, работающим с правами администратора, получать привилегии администратора только по требованию. При этом на экране появляется такое предупреждение:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260610101637.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Если вы ответите положительно, то процесс запущенный этой программой получит административные &lt;a href="https://blog.sysadminium.ru/docs/windows/basics/windows-rights-and-privileges/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ привилегии
+&lt;/a&gt;
+. Обычные же процессы, работающие в сеансе администратора, не имеют таких привилегий, если система UAC не отключена.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Запрос о повышении привилегий может происходить при:&lt;/p&gt;</description></item><item><title>AppContainer</title><link>https://blog.sysadminium.ru/docs/windows/basics/appcontainer/</link><pubDate>Mon, 11 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/appcontainer/</guid><description>&lt;h2 id="процессы-appcontainers"&gt;Процессы AppContainers&lt;/h2&gt;
+&lt;p&gt;Мобильные приложения обычно распространяются из магазина приложений. Например, для системы &lt;strong&gt;Android&lt;/strong&gt; есть магазин &lt;strong&gt;Play Маркет&lt;/strong&gt;. Обычно после того, как пользователь выбирает и устанавливает какое-нибудь приложение, то ему показывают разрешения которые требуются этому приложению. Примерно тоже самое сделали в &lt;strong&gt;Windows&lt;/strong&gt;, так появились &lt;strong&gt;UWP-приложения&lt;/strong&gt; из магазина «&lt;strong&gt;Microsoft Store&lt;/strong&gt;».&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260609093412.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Это не обычные приложения, процессы которые они запускают отличаются от обычных процессов. И называются такие процессы &lt;strong&gt;AppContainers&lt;/strong&gt;. А отличаются они от обычных процессов следующим:&lt;/p&gt;</description></item><item><title>Аудит безопасности Windows</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-security-audit/</link><pubDate>Sat, 09 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-security-audit/</guid><description>&lt;h2 id="привилегии-связанные-с-аудитом"&gt;Привилегии связанные с аудитом&lt;/h2&gt;
+&lt;p&gt;С аудитом доступа связаны две привилегии:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;SeSecurityPrivilege&lt;/code&gt; — необходима для управления журналом событий безопасности и для просмотра или настройки &lt;strong&gt;SACL&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SeAuditPrivilege&lt;/code&gt; — позволяет процессам, вызывать системные службы аудита для успешного генерирования записей аудита.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="настройка-политики-аудита"&gt;Настройка политики аудита&lt;/h2&gt;
+&lt;p&gt;Настройка политики аудита осуществляется из оснастки «&lt;strong&gt;Локальная политика безопасности&lt;/strong&gt;» (&lt;code&gt;secpol.msc&lt;/code&gt;).&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260608095840.png" alt=""&gt;&lt;/p&gt;
+&lt;h2 id="схема-работы-аудита"&gt;Схема работы аудита&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;LSASS&lt;/strong&gt; отправляет сообщения &lt;strong&gt;SRM&lt;/strong&gt;, чтобы проинформировать его о политике аудита в ходе инициализации системы, а потом при изменениях политики. В свою очередь &lt;strong&gt;LSASS&lt;/strong&gt; получает события аудита от &lt;strong&gt;SRM&lt;/strong&gt;, добавляет дополнительную информацию и отправляет их регистратору событий (&lt;strong&gt;Event Logger&lt;/strong&gt;).&lt;/p&gt;</description></item><item><title>Права и привилегии пользователей</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-rights-and-privileges/</link><pubDate>Thu, 07 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-rights-and-privileges/</guid><description>&lt;h2 id="назначение-прав-и-привилегий"&gt;Назначение прав и привилегий&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Привилегии&lt;/strong&gt; — это возможность выполнять связанные с системой операции, например выключение компьютера или изменение системного времени.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Право&lt;/strong&gt; — разрешает или запрещает выполнять конкретный тип входа в систему, например локальный или вход по сети.&lt;/p&gt;
+&lt;p&gt;Для того чтобы управлять &lt;strong&gt;привилегиями и правами&lt;/strong&gt;, нужно использовать ММС-оснастку «&lt;strong&gt;Локальная политика безопасности&lt;/strong&gt;» &lt;code&gt;secpol.msc&lt;/code&gt;. В этой оснастке можно настроить и права и привилегии для пользователей или групп. Вы можете различить права от привилегий тем, что права связаны со входом в систему, а привилегии не связаны.&lt;/p&gt;</description></item><item><title>Виртуальные учетные записи</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-virtual-accounts/</link><pubDate>Tue, 05 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-virtual-accounts/</guid><description>&lt;h2 id="основы"&gt;Основы&lt;/h2&gt;
+&lt;p&gt;Без этого механизма службы запускались от имени специальных учетных записей &lt;strong&gt;Local Service&lt;/strong&gt; или &lt;strong&gt;Network Service.&lt;/strong&gt; Или могли использовать обычные локальные или доменные учетки.&lt;/p&gt;
+&lt;p&gt;Однако первое не обеспечивало полной изоляции, ведь службы запущенные от имени одной учетной записи имеют почти одинаковые права и привилегии. А создавать для каждой службы обычную локальную учетную запись тоже не правильно. Ведь для обычной учетки нужно задать пароль, периодически его менять и где-то хранить. В итоге разработали &lt;strong&gt;виртуальные учетные записи&lt;/strong&gt; и впервые внедрили в &lt;strong&gt;Windows Server 2008 R2&lt;/strong&gt; и &lt;strong&gt;Windows 7&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Дескрипторы безопасности и управление доступом</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-security-descriptors-and-access-control/</link><pubDate>Tue, 05 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-security-descriptors-and-access-control/</guid><description>&lt;h2 id="дескрипторы-безопасности"&gt;Дескрипторы безопасности&lt;/h2&gt;
+&lt;p&gt;Мы уже смотрели на механизмы которые позволяют точно идентифицировать объекты. И эти объекты, после идентификации, могут выполнять какие-то действия в системе. Если провести аналогию с реальным миром, то &lt;a href="https://blog.sysadminium.ru/docs/windows/basics/windows-sid/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ SID
+&lt;/a&gt;
+ и &lt;a href="https://blog.sysadminium.ru/docs/windows/basics/windows-integrity-level/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Уровень целостности
+&lt;/a&gt;
+ должны быть записаны в вашем паспорте (&lt;a href="https://blog.sysadminium.ru/docs/windows/basics/windows-access-token/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ маркере доступа
+&lt;/a&gt;
+). Вы пытаетесь зайти на какой-то секретный объект и охранник проверяет ваш паспорт (&lt;strong&gt;маркер доступа&lt;/strong&gt;) и свой список (&lt;strong&gt;дескриптор безопасности&lt;/strong&gt;) тех кто может заходить на этот объект. Получается, &lt;strong&gt;маркеры доступа&lt;/strong&gt; должны быть у тех, кто хочет что-то сделать. А &lt;strong&gt;дескрипторы безопасности&lt;/strong&gt; нужны тем объектам с которыми хотят что-то сделать.&lt;/p&gt;</description></item><item><title>Идентификаторы безопасности SID</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-sid/</link><pubDate>Mon, 04 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-sid/</guid><description>&lt;h2 id="идентификаторы-безопасности"&gt;Идентификаторы безопасности&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Идентификаторы безопасности&lt;/strong&gt; — это уникальные номера пользователей, групп, доменов, служб и компьютеров. То есть у тех объектов, которые могут получать доступ к другим объектам, таким как: файлы, драйверы, разделы дисков, реестр.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;SID&lt;/strong&gt; представляет собой число переменной длины, которое состоит из:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;номера версии идентификатора;&lt;/li&gt;
+&lt;li&gt;идентификатора полномочий, который показывает максимальный уровень полномочий. Для группы «&lt;strong&gt;Все&lt;/strong&gt;» равно 1. Для конкретной учетной записи или группы равно 5;&lt;/li&gt;
+&lt;li&gt;несколько чисел подчиненных полномочий;&lt;/li&gt;
+&lt;li&gt;значения &lt;strong&gt;RID&lt;/strong&gt;, которое гарантирует уникальность.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;&lt;strong&gt;SID&lt;/strong&gt; всегда начинается с &lt;strong&gt;&amp;ldquo;S&amp;rdquo;&lt;/strong&gt;, например: &lt;code&gt;S-1-5-21-1463437245-1224812800-863842198-1128&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Маркеры доступа</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-access-token/</link><pubDate>Mon, 04 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-access-token/</guid><description>&lt;h2 id="теория"&gt;Теория&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Маркер доступа&lt;/strong&gt; — это специальный объект, который описывает, какими правами обладает процесс или поток. Маркер доступа включает в себя идентификатор пользователя и его привилегии, связанные с процессом или потоком. Когда пользователь входит в систему, система аутентифицирует его, например запрашивает пароль. Если пароль верный, то система создает маркер доступа. Вследствие чего, каждый процесс, выполняемый от имени этого пользователя, имеет копию этого маркера доступа.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Маркеры доступа&lt;/strong&gt; затем используются монитором безопасности &lt;strong&gt;SRM&lt;/strong&gt; (про него было &lt;a href="https://blog.sysadminium.ru/docs/windows/basics/windows-security-components/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ написано здесь
+&lt;/a&gt;
+). Основываясь на маркерах доступа монитор решает какие объекты и к чему имеют доступ.&lt;/p&gt;</description></item><item><title>Уровни целостности</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-integrity-level/</link><pubDate>Mon, 04 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-integrity-level/</guid><description>&lt;h2 id="основы"&gt;Основы&lt;/h2&gt;
+&lt;p&gt;Допустим пользователь запустил две программы, так как они запущенны от одного и того-же пользователя, то и права у них должны быть одинаковыми. Но это не всегда так. Отличаться такие процессы могут уровнями целостности, всего их в системе шесть.&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Уровень&lt;/th&gt;
+ &lt;th&gt;Название&lt;/th&gt;
+ &lt;th&gt;Описание&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;0&lt;/td&gt;
+ &lt;td&gt;Ненадежный&lt;/td&gt;
+ &lt;td&gt;Используется процессами, запущенными группой &lt;strong&gt;Anonymous&lt;/strong&gt;. При этом блокируются большинство доступов по записи.&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;1&lt;/td&gt;
+ &lt;td&gt;Низкий (Low / AppContainers)&lt;/td&gt;
+ &lt;td&gt;На этом уровне работают &lt;strong&gt;UWP-программы&lt;/strong&gt; и &lt;strong&gt;защищенный режим Internet Explorer&lt;/strong&gt;. Блокируется доступ по записи к большинству объектов системы, таких как файлы и разделы реестра.&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;2&lt;/td&gt;
+ &lt;td&gt;Средний (Medium)&lt;/td&gt;
+ &lt;td&gt;Используется обычными приложениями, запущенными при включенной системе UAC.&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;3&lt;/td&gt;
+ &lt;td&gt;Высокий (High)&lt;/td&gt;
+ &lt;td&gt;Используется приложениями, запущенными через повышение уровня полномочий при включенной системе UAC. Или обычными приложениями при выключенной системе UAC и при наличии у пользователя прав администратора.&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;4&lt;/td&gt;
+ &lt;td&gt;Системный (System)&lt;/td&gt;
+ &lt;td&gt;На этом уровне работают службы и другие приложения системного уровня (&lt;strong&gt;Wininit&lt;/strong&gt;, &lt;strong&gt;Winlogon&lt;/strong&gt;, &lt;strong&gt;Smss&lt;/strong&gt; и т. д.);&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;5&lt;/td&gt;
+ &lt;td&gt;Защищенный (Protected)&lt;/td&gt;
+ &lt;td&gt;В настоящее время этот уровень не используется. Может устанавливаться только из режима ядра.&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Распространяется уровень целостности в соответствии со следующими правилами:&lt;/p&gt;</description></item><item><title>Системные компоненты безопасности</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-security-components/</link><pubDate>Fri, 01 Oct 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-security-components/</guid><description>&lt;h2 id="монитор-безопасности-srm"&gt;Монитор безопасности (SRM)&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://docs.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-security-reference-monitor"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ SRM (Security reference monitor)
+&lt;/a&gt;
+ находится в исполняющей системе &lt;code&gt;ntoskrnl.exe&lt;/code&gt;, это значит, что он работает в режиме ядра. Коротко говоря, этот монитор отвечает за проверку того, может ли один объект получить доступ к другому объекту.&lt;/p&gt;
+&lt;p&gt;А также этот монитор использует специальный драйвер &lt;code&gt;Ksecdd.sys&lt;/code&gt; который работает в режиме ядра. Именно он реализует систему вызовов &lt;strong&gt;ALPC&lt;/strong&gt;, которая используется для обмена между &lt;strong&gt;CRM&lt;/strong&gt; (режим ядра) и &lt;strong&gt;LSASS&lt;/strong&gt; (пользовательский режим).&lt;/p&gt;</description></item><item><title>Диспетчер электропитания</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-power-manager/</link><pubDate>Thu, 30 Sep 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-power-manager/</guid><description>&lt;h2 id="режимы-эл-питания"&gt;Режимы эл. питания&lt;/h2&gt;
+&lt;p&gt;Управлению питанием требуется аппаратная поддержка, отвечающая требованиям &lt;a href="https://ru.wikipedia.org/wiki/ACPI"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ ACPI
+&lt;/a&gt;
+ (Advansed Configuration and Power Interface). Этот стандарт определяет шесть уровней энергопотребления:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;S0&lt;/strong&gt; — максимальное;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;S1&lt;/strong&gt; — режим экономии;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;S2&lt;/strong&gt; — режим сна при котором процессор работает;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;S3&lt;/strong&gt; — режим сна при котором процессор отключается;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;S4&lt;/strong&gt; — режим гибернации. Ток подается только на кнопку включения, система может запуститься с помощью файла гибернации. При запуске используется программа &lt;strong&gt;Winresume.exe&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;S5&lt;/strong&gt; — система выключена.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Из состояний &lt;strong&gt;S1-S3&lt;/strong&gt;, в случае необходимости, система может быстро перейти в состояние &lt;strong&gt;S0&lt;/strong&gt;. Но для перехода из режима &lt;strong&gt;S4&lt;/strong&gt; на это требуется больше времени.&lt;/p&gt;</description></item><item><title>PnP диспетчер</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-pnp-dispatcher/</link><pubDate>Wed, 29 Sep 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-pnp-dispatcher/</guid><description>&lt;h2 id="pnp-диспетчер"&gt;&lt;strong&gt;PnP-диспетчер&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;PnP-диспетчер&lt;/strong&gt; является основным компонентом Windows, который позволяет распознавать подключаемое оборудование и производить с ним некоторые действия.&lt;/p&gt;
+&lt;p&gt;Поддержка технологии PnP основывается на промышленных стандартах подключаемых к шинам устройств. Например в стандарте USB заложен способ самоидентификации устройств подключенных к шине USB.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;PnP-диспетчер&lt;/strong&gt; реализует следующие возможности:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Распознает устройства подключенные при загрузке системы, а также при подключении нового оборудования и при его отключении.&lt;/li&gt;
+&lt;li&gt;Собирает об устройствах информацию и на её основе выделяет ресурсы для каждого устройства. Ресурсами могут быть: прерывания, диапазон адресов ввода / вывода, регистры ввода / вывода, ресурсы шины и так далее.&lt;/li&gt;
+&lt;li&gt;Загружает соответствующие драйвера в систему. Если драйвер есть в системе, он будет загружен. Если подходящего драйвера нет, пользователя попросят указать местоположение драйвера, для его установки.&lt;/li&gt;
+&lt;li&gt;Поддерживает сетевые устройства, например принтеры или проекторы. Для этого специальные драйверы шины распознают сеть как шину, и подключают к этой шине сетевые устройства.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Помимо того что система поддерживает PnP, сами драйверы должны поддерживать эту технологию. Если в системе будет драйвер без поддержки PnP, то он может помешать работе всей системе. Так как PnP-диспетчер занимается распределением ресурсов для оборудования и нечего не знает про не PnP-драйвер, то могут возникнуть конфликты. Кроме того, драйверы без поддержки PnP могут помешать системе перейти в спящий режим или режим гибернации.&lt;/p&gt;</description></item><item><title>Подсистема ввода вывода</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-io-subsystem/</link><pubDate>Wed, 29 Sep 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-io-subsystem/</guid><description>&lt;h2 id="компоненты-подсистемы-ввода--вывода"&gt;Компоненты подсистемы ввода / вывода&lt;/h2&gt;
+&lt;p&gt;Как вы помните, &lt;strong&gt;подсистема ввода / вывода&lt;/strong&gt; работает в &lt;strong&gt;режиме ядра&lt;/strong&gt;. В этой подсистеме работают три диспетчера, которые я опишу ниже.&lt;/p&gt;
+&lt;p&gt;Во-первых, это &lt;strong&gt;диспетчер ввода / вывода&lt;/strong&gt;. Он обеспечивает связь приложений с устройствами. То есть приложения напрямую с оборудованием не работают. Они лишь могут отправлять запросы этому диспетчеру. А уже он, в свою очередь, передает эти запросы драйверам. Такие запросы называются &lt;strong&gt;IRP&lt;/strong&gt; и они могут помещаться в специальный буфер запросов.&lt;/p&gt;</description></item><item><title>Службы Windows</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-services/</link><pubDate>Tue, 28 Sep 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-services/</guid><description>&lt;h2 id="основная-информация"&gt;Основная информация&lt;/h2&gt;
+&lt;p&gt;Из статьи &lt;a href="https://blog.sysadminium.ru/docs/windows/basics/windows-system-processes/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ &amp;ldquo;Системные процессы Windows&amp;rdquo;
+&lt;/a&gt;
+ вы должны помнить что за запуск и остановку служб отвечает системный процесс &lt;code&gt;Services.exe&lt;/code&gt; — диспетчер служб. Именно он запускает дочерние процессы &lt;code&gt;Svhost.exe&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Почти все системные службы запускаются одним и тем же исполняемым файлом — &lt;code&gt;svhost.exe&lt;/code&gt;. Но при запуске этому файлу передаются разные параметры командной строки, и для каждой службы они будут разными. Это видно на следующем изображении:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260526120006.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Параметры вызова исполняемого файла &lt;code&gt;svhost.exe&lt;/code&gt; для конкретной службы определяется значением из реестра. Ключ реестра при этом следующий — &lt;code&gt;HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\имя_службы&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Системные процессы Windows</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-system-processes/</link><pubDate>Mon, 27 Sep 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-system-processes/</guid><description>&lt;h2 id="системные-процессы"&gt;Системные процессы&lt;/h2&gt;
+&lt;h3 id="idle"&gt;Idle&lt;/h3&gt;
+&lt;p&gt;Этот процесс служит для учета времени бездействия процессора. Другими словами, пока процессор бездействует, он обслуживает потоки этого процесса.&lt;/p&gt;
+&lt;p&gt;Процесс &lt;strong&gt;Idle&lt;/strong&gt; всегда имеет идентификатор 0. Он содержит по одному потоку на каждое ядро. При этом каждый поток работает на отдельном ядре.&lt;/p&gt;
+&lt;p&gt;Так как этот процесс имеет наименьший приоритет в системе, то выполняться его потоки на процессоре будут только тогда, когда другие потоки будут бездействовать.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h3 id="system"&gt;System&lt;/h3&gt;
+&lt;p&gt;Этот процесс содержит много потоков, которые работают в режиме ядра. Он не является полноценным процессом Windows, так как для него нет исполняемого файла. Потоки в этом процессе создаются самим ядром или драйверами при запуске системы.&lt;/p&gt;</description></item><item><title>Основные системные файлы</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-system-files/</link><pubDate>Thu, 23 Sep 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-system-files/</guid><description>&lt;h2 id="системные-файлы"&gt;Системные файлы&lt;/h2&gt;
+&lt;p&gt;Весь код операционной системы располагается в нескольких бинарных файлов, которые мы рассмотрим в этой статье. Все системные файлы находятся в каталоге &lt;code&gt;%systemroot%\System32&lt;/code&gt;. Это очень важные файлы, а это значит, что без них система не сможет выполнять свои функции.&lt;/p&gt;
+&lt;p&gt;Следует помнить что удаление или порча любого из указанных файлов может повредить вашу систему!&lt;/p&gt;
+&lt;h2 id="список-файлов"&gt;Список файлов&lt;/h2&gt;
+&lt;p&gt;В самом главном файле «&lt;a href="https://ru.wikipedia.org/wiki/Ntoskrnl.exe"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Ntoskrnl.exe
+&lt;/a&gt;
+» находится &lt;strong&gt;код ядра&lt;/strong&gt; и всех компонентов &lt;strong&gt;исполнительной системы&lt;/strong&gt;. Да, ядро и исполнительная система находятся в одном файле, но логически их разделяют.&lt;/p&gt;</description></item><item><title>Драйверы Windows</title><link>https://blog.sysadminium.ru/docs/windows/basics/windows-drivers/</link><pubDate>Wed, 22 Sep 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/windows-drivers/</guid><description>&lt;h2 id="драйверы"&gt;Драйверы&lt;/h2&gt;
+&lt;p&gt;Все привыкли что драйверы это прослойка между оборудованием и операционной системой. И отчасти это верно. Но они могут и не относится к физическому устройству, например есть драйвер файловой системы.&lt;/p&gt;
+&lt;p&gt;Драйверы представляют собой файлы &lt;strong&gt;.sys&lt;/strong&gt; и обеспечивают интерфейс между &lt;strong&gt;вводом/выводом&lt;/strong&gt; и соответствующим оборудованием или модулем ядра. Драйверы в основном написаны на языке &lt;strong&gt;C&lt;/strong&gt; или &lt;strong&gt;C++&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Можно выделить следующие типы драйверов:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Драйвера физических устройств&lt;/strong&gt;. Они необходимы для работы обычных устройств. Например принтеров, сканеров и другого оборудования.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Фильтры файловой системы&lt;/strong&gt;. Необходимы, например, для создания программных RAID или шифрования дисков.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://docs.microsoft.com/ru-ru/windows/win32/fileio/network-redirectors"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Сетевые перенаправители
+&lt;/a&gt;
+&lt;/strong&gt;. Это драйверы файловой системы, которые передают запросы по сети на другую машину. В качестве клиента в сетевой операции ввода/вывода отправляет запросы на сервер и обрабатывает ответы. Как сервер получает запросы ввода/вывода и обрабатывает их. Таким образом они позволяют приложению получать доступ к ресурсам на удаленных серверах и управлять ими, как если бы они находились на локальном компьютере.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Драйвера потоков.&lt;/strong&gt; Необходимы для поддержки сетевых протоколов, например TCP/IP.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Потоковые драйвера-фильтры ядра&lt;/strong&gt;. Они могут объединятся в цепочки для обработки потоков данных. Например для записи или воспроизведения аудио и видио.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Программные драйвера.&lt;/strong&gt; Модули ядра, работающие только в режиме ядра. Например многие программы из &lt;strong&gt;&lt;a href="https://docs.microsoft.com/en-us/sysinternals/downloads/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Sysinternals
+&lt;/a&gt;
+&lt;/strong&gt; (Process Explorer, Process Monitor) устанавливают, а затем используют такие модули.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Еще можно разделить их на работающие в &lt;strong&gt;пользовательском режиме&lt;/strong&gt; и в &lt;strong&gt;режиме ядра&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Планирование потоков Windows</title><link>https://blog.sysadminium.ru/docs/windows/basics/planirovanie_potokov_windows/</link><pubDate>Fri, 30 Jul 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/planirovanie_potokov_windows/</guid><description>&lt;h2 id="планирование-потоков-в-системе"&gt;Планирование потоков в системе&lt;/h2&gt;
+&lt;p&gt;В Windows всегда выполняется хотя бы один поток с самым высоким приоритетом. Если в системе много ядер, то Windows делит все ядра на группы по 64 ядра. Каждому процессу даётся доступ к определённой группе ядер. Следовательно потоки этих процессов могут видеть только свою группу ядер.&lt;/p&gt;
+&lt;p&gt;Поток выполняется на процессоре определённое время, затем уступает место другому потоку. Кстати, максимальное время на которое поток может занять процессор называется &lt;strong&gt;квантом&lt;/strong&gt;. Причем время кванта можно настроить, выбрав короткие или длинные кванты. Как это сделать, я покажу ниже в этой статье, так что читайте дальше.&lt;/p&gt;</description></item><item><title>Процессы, потоки и задания Windows</title><link>https://blog.sysadminium.ru/docs/windows/basics/processy_windows/</link><pubDate>Thu, 01 Jul 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/basics/processy_windows/</guid><description>&lt;h2 id="процессы"&gt;Процессы&lt;/h2&gt;
+&lt;p&gt;Процесс стоит воспринимать как контейнер с набором ресурсов для выполнения программы. То есть запускаем мы программу, для неё выделяется часть ресурсов компьютера и эта программа работает с этими ресурсами.&lt;/p&gt;
+&lt;p&gt;Процессы нужны операционной системе для многозадачности, так как программы работают в своих процессах и не мешают друг другу, при этом по очереди обрабатываются процессором.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Windows процессы состоят из следующего&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Закрытое виртуальное адресное пространство, то есть выделенная для процесса часть оперативной памяти, которая называется виртуальной.&lt;/li&gt;
+&lt;li&gt;Исполняемая программа выполняя свой код, помещает его в виртуальную память.&lt;/li&gt;
+&lt;li&gt;Список открытых дескрипторов. Процесс может открывать или создавать объекты, например файлы или другие процессы. Эти объекты нумеруются, и их номера называют дескрипторами. Ссылаться на объект по дескриптору быстрее, чем по имени.&lt;/li&gt;
+&lt;li&gt;Контекст безопасности. Сюда входит пользователь процесса, группа, привилегии, сеанс и другое.&lt;/li&gt;
+&lt;li&gt;Идентификатор процесса, то есть его уникальный номер.&lt;/li&gt;
+&lt;li&gt;Программный поток (как минимум один или несколько). Чтобы процесс хоть что-то делал, в нем должен существовать программный поток. Если потока нет, значит что-то пошло не так, возможно процесс не смог корректно завершиться, или стартовать.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;У процессов есть еще очень много свойств которые вы можете посмотреть в «&lt;strong&gt;Диспетчере задач&lt;/strong&gt;» или «&lt;strong&gt;Process Explorer&lt;/strong&gt;«.&lt;/p&gt;</description></item></channel></rss>

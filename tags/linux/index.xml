@@ -1,5 +1,158 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linux on Sysadminium</title><link>https://blog.sysadminium.ru/tags/linux/</link><description>Recent content in Linux on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Wed, 16 Apr 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/linux/index.xml" rel="self" type="application/rss+xml"/><item><title>Группы пользователей в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/groups_users_in_linux/</link><pubDate>Wed, 16 Apr 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/groups_users_in_linux/</guid><description>&lt;h2 id="просмотр-списка-групп-в-системе"&gt;Просмотр списка групп в системе&lt;/h2&gt;
-&lt;p&gt;Группы объединяют пользователей в одну единицу для облегчения назначения прав доступа к файлам. Про пользователей я писал отдельную статью, если ещё не читали её, то рекомендую вначале изучить её: &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/users-in-linux/"&gt;Пользователи в Linux&lt;/a&gt;.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linux on Sysadminium</title><link>https://blog.sysadminium.ru/tags/linux/</link><description>Recent content in Linux on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/tags/linux/index.xml" rel="self" type="application/rss+xml"/><item><title>Netwatch: кросплатформенная утилита для анализа сетевой активности</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/netwatch/</link><pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/netwatch/</guid><description>&lt;h2 id="netwatch"&gt;Netwatch&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://github.com/matthart1983/netwatch"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Netwatch
+&lt;/a&gt;
+ — кроссплатформенная утилита, написанная на Rust. Работает на Linux, macOS, Windows и FreeBSD. В Windows для захвата пакетов требуется Npcap.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Тестирование проводилось на &lt;code&gt;Debian 12&lt;/code&gt; и &lt;code&gt;Linux Mint 22.3&lt;/code&gt;.
+Версия Netwatch: &lt;code&gt;1.1.0&lt;/code&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Утилита мне действительно понравилась.&lt;/p&gt;
+&lt;p&gt;Для установки на Debian, Ubuntu или Linux Mint:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;curl -fsSL https://matthart1983.github.io/netwatch/apt/netwatch.gpg &lt;span style="color:#ae81ff"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | sudo tee /usr/share/keyrings/netwatch.gpg &amp;gt;/dev/null
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;echo &lt;span style="color:#e6db74"&gt;&amp;#34;deb [signed-by=/usr/share/keyrings/netwatch.gpg] \
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#e6db74"&gt;https://matthart1983.github.io/netwatch/apt stable main&amp;#34;&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | sudo tee /etc/apt/sources.list.d/netwatch.list
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo apt update &lt;span style="color:#f92672"&gt;&amp;amp;&amp;amp;&lt;/span&gt; sudo apt install netwatch
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Запуск:&lt;/p&gt;</description></item><item><title>Настройка фаервола — Nftables</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/security/setting-firewall-nftables/</link><pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/security/setting-firewall-nftables/</guid><description>&lt;h2 id="netfilter"&gt;Netfilter&lt;/h2&gt;
+&lt;p&gt;В Linux брандмауэр встроен в ядро и называется &lt;strong&gt;Netfilter&lt;/strong&gt;. Управлять им можно разными утилитами. Раньше для этого использовалась утилита &lt;strong&gt;iptables&lt;/strong&gt;, а сейчас её заменяет &lt;strong&gt;nftables&lt;/strong&gt;. Начиная с Debian 10 и Ubuntu 20.10 именно nftables является основным инструментом, а команда &lt;code&gt;iptables&lt;/code&gt; в этих системах — лишь совместимая обёртка (&lt;code&gt;iptables-nft&lt;/code&gt;), которая создаёт правила в тех же структурах nftables.&lt;/p&gt;
+&lt;p&gt;Фаервол &lt;strong&gt;Netfilter&lt;/strong&gt; делит весь трафик на цепочки (&lt;strong&gt;chain&lt;/strong&gt;) и обрабатывает каждую цепочку по отдельности.&lt;/p&gt;</description></item><item><title>Работа с Linux-сервером по SSH</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/linux-using_ssh/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/linux-using_ssh/</guid><description>&lt;h2 id="подготовка-к-подключению"&gt;Подготовка к подключению&lt;/h2&gt;
+&lt;p&gt;Примеры в статье выполнены на Debian 13, в Ubuntu всё то же самое.&lt;/p&gt;
+&lt;p&gt;Подключаемся мы по сети, поэтому нужно знать IP-адрес сервера. Посмотреть его можно командой:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ip addr
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Пример вывода:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;1: lo: &amp;lt;LOOPBACK,UP,LOWER_UP&amp;gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet 127.0.0.1/8 scope host lo
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft forever preferred_lft forever
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet6 ::1/128 scope host noprefixroute
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft forever preferred_lft forever
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;2: eth0: &amp;lt;BROADCAST,MULTICAST,UP,LOWER_UP&amp;gt; mtu 1500 qdisc fq_codel state UP group default qlen 1000
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; link/ether bc:24:11:7c:ec:91 brd ff:ff:ff:ff:ff:ff
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; altname enp0s18
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; altname enxbc24117cec91
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet 192.168.0.15/24 metric 100 brd 192.168.0.255 scope global dynamic eth0
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft 75891sec preferred_lft 75891sec
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inet6 fe80::be24:11ff:fe7c:ec91/64 scope link proto kernel_ll
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; valid_lft forever preferred_lft forever
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Нас интересует строка &lt;code&gt;inet&lt;/code&gt; у интерфейса &lt;code&gt;eth0&lt;/code&gt; — &lt;code&gt;192.168.0.15/24&lt;/code&gt;. Адрес &lt;code&gt;127.0.0.1&lt;/code&gt; относится к петлевому интерфейсу &lt;code&gt;lo&lt;/code&gt; и для подключения не подходит.&lt;/p&gt;</description></item><item><title>Комада pidstat</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/pidstat/</link><pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/pidstat/</guid><description>&lt;h2 id="команда-pidstat"&gt;Команда pidstat&lt;/h2&gt;
+&lt;p&gt;Команда &lt;code&gt;pidstat&lt;/code&gt; входит в пакет &lt;code&gt;sysstat&lt;/code&gt; и показывает статистику использования ресурсов &lt;strong&gt;по каждому процессу&lt;/strong&gt;: процессор, память, диск, переключения контекста. В отличие от &lt;code&gt;ps&lt;/code&gt;, которая показывает срез на текущий момент, &lt;code&gt;pidstat&lt;/code&gt; собирает данные &lt;strong&gt;за интервал времени&lt;/strong&gt; и может выводить их многократно. Благодаря этому с её помощью удобно искать процессы, которые грузят систему, и ловить кратковременные скачки нагрузки.&lt;/p&gt;
+&lt;p&gt;Установим пакет &lt;code&gt;sysstat&lt;/code&gt; и проверим версию:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo apt install sysstat
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;pidstat -V
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;У меня версия - 12.6.1. От версии зависит набор опций и колонок в выводе. Например, в старых версиях нет колонки &lt;code&gt;%wait&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="синтаксис"&gt;Синтаксис&lt;/h2&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;pidstat [опции] [интервал [количество]]
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;интервал&lt;/strong&gt; — через сколько секунд выводить статистику;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;количество&lt;/strong&gt; — сколько раз её выводить. Если не указать, то вывод будет бесконечным.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Если не указать интервал, то мы увидим статистику &lt;strong&gt;с момента загрузки системы&lt;/strong&gt;. Обычно это бесполезно, поэтому интервал указывайте всегда.&lt;/p&gt;</description></item><item><title>Пакетные менеджеры apt и apt-get</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/package-managers-apt-get/</link><pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/package-managers-apt-get/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;В этой статье мы рассмотрим следующие утилиты:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;apt-get&lt;/code&gt; — используется для установки, удаления и обновления пакетов.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;apt-cache&lt;/code&gt; — используется для получения информации о пакетах.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;apt-mark&lt;/code&gt; — используется для установки меток на пакеты. Например, можно, поставив метку, запретить пакету обновляться.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;apt&lt;/code&gt; — более современная и удобная утилита для ручной работы в терминале.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Утилита &lt;code&gt;apt&lt;/code&gt; создана для интерактивной работы, у неё нет стабильного CLI. В скриптах лучше использовать &lt;code&gt;apt-get&lt;/code&gt; и &lt;code&gt;apt-cache&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Пакетный менеджер dpkg</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/linux-dpkg/</link><pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/linux-dpkg/</guid><description>&lt;h2 id="что-умеет-dpkg"&gt;Что умеет dpkg&lt;/h2&gt;
+&lt;p&gt;В дистрибутивах Linux приложения устанавливаются с помощью специальных пакетов.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;В &lt;strong&gt;deb-based&lt;/strong&gt; Linux-системах (Debian/Ubuntu/Mint) — это deb-пакеты (&lt;code&gt;.deb&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;В &lt;strong&gt;rpm-based&lt;/strong&gt; Linux-системах (RHEL/Fedora/Rocky Linux) — это rpm-пакеты (&lt;code&gt;.rpm&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;В этой статье разбираемся с пакетным менеджером &lt;strong&gt;dpkg&lt;/strong&gt;, который работает с &lt;strong&gt;deb-пакетами&lt;/strong&gt;. Я уже писал про &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/package-managers-apt-get/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ apt / apt-get
+&lt;/a&gt;
+ — умный пакетный менеджер в &lt;strong&gt;deb-based&lt;/strong&gt; Linux-системах. А вот &lt;strong&gt;dpkg&lt;/strong&gt; не такой умный, он не работает с репозиториями и не может скачать оттуда зависимости, но это низкоуровневый инструментом и используется тем же &lt;strong&gt;apt&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Шаблоны файлов и скриптов в Bash - метод heredoc</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/bash-heredoc/</link><pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/bash-heredoc/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Heredoc&lt;/strong&gt; &lt;em&gt;(Here Documents)&lt;/em&gt; - это встроенный механизм командных оболочек (bash, sh, zsh), позволяющий передавать команде многострочный текст прямо из терминала, не создавая для этого временный файл. Проще говоря, это способ сказать оболочке: &amp;ldquo;Всё, что я напишу до слова-метки, воспринимай как единый стандартный ввод &lt;strong&gt;(stdin)&lt;/strong&gt; для программы&amp;rdquo;. Метка должна быть написана на последней строчке с начала строки.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Базовый синтаксис:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;команда &amp;lt;&amp;lt; EOF
+строка 1
+строка 2
+строка 3
+EOF
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;EOF&lt;/strong&gt; &lt;em&gt;(End Of File)&lt;/em&gt; - это просто популярное имя метки, вместо &lt;code&gt;EOF&lt;/code&gt; можно использовать любые другие слова (END, BLOCK, SCRIPT и т.п.).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Пример:&lt;/p&gt;</description></item><item><title>Настраиваемые лимиты в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/linux-limits/</link><pubDate>Thu, 09 Jul 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/linux-limits/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;В Linux ограничения можно задавать на нескольких уровнях. Одни лимиты действуют для всей системы, другие — для пользователей или отдельных служб SystemD. В этой статье мы рассмотрим три конфига для разных подсистем Linux, с помощью которых можно задать некоторые ограничения для системы, для процессов, для пользователя или служб:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Лимиты, накладываемые ядром - &lt;code&gt;sysctl.conf&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Лимиты, накладываемые подсистемой PAM - &lt;code&gt;limits.conf&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Лимиты, накладываемые системой инициализации SystemD - &lt;code&gt;system.conf&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Несмотря на похожее назначение, эти механизмы работают независимо друг от друга и применяются на разных этапах работы системы.&lt;/p&gt;</description></item><item><title>Linux и оперативная память</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/processes-linux/linux-ram/</link><pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/processes-linux/linux-ram/</guid><description>&lt;h2 id="общая-информация"&gt;Общая информация&lt;/h2&gt;
+&lt;p&gt;Оперативная память, с которой работает система Linux, организована в виде страниц. &lt;strong&gt;Страница&lt;/strong&gt; — это минимальная единица памяти, с которой происходит работа. По размеру страницы делятся на:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;стандартная&lt;/strong&gt; - 4KB;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;HugePages&lt;/strong&gt; - обычно 2 MB на архитектуре x86-64.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Помимо страниц память делится на зоны:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;DMA&lt;/strong&gt; — содержит первые 16 МБ физической памяти.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;DMA32&lt;/strong&gt; — содержит первые 4 GB и существует только на 64-разрядных системах. Но это не означает, что первые 4 ГБ принадлежат только DMA32.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Normal&lt;/strong&gt; — вся остальная память.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Зоны &lt;strong&gt;DMA&lt;/strong&gt; и &lt;strong&gt;DMA32&lt;/strong&gt; содержат страницы, которые совместимы с режимом &lt;strong&gt;DMA&lt;/strong&gt;. &lt;strong&gt;Режим DMA&lt;/strong&gt; (&lt;a href="https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D1%8F%D0%BC%D0%BE%D0%B9_%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF_%D0%BA_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ direct memory access
+&lt;/a&gt;
+) — это прямой доступ к памяти со стороны периферийного устройства без участия процессора. Если оборудование работает с памятью в режиме DMA, то оно занимает память из этой зоны и не может брать страницы из зоны Normal.&lt;/p&gt;</description></item><item><title>Fwknop - современный port knocking для Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/security/fwknop/</link><pubDate>Wed, 20 May 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/security/fwknop/</guid><description>&lt;h2 id="описание-fwknop"&gt;Описание Fwknop&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Fwknop&lt;/strong&gt; (&lt;em&gt;FireWall KNock OPerator&lt;/em&gt;) - это инструмент для динамического управления правилами брандмауэра на основе криптографической аутентификации. Он позволяет реализовать &lt;strong&gt;SPA&lt;/strong&gt; (&lt;em&gt;Single Packet Authorization&lt;/em&gt;) - авторизацию с помощью одного пакета.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Fwknop&lt;/strong&gt; позволяет полностью скрыть порты приложений от сканеров и ботов. Порт необходимого сервиса открывается только после получения корректного SPA пакета. SPA пакет содержит зашифрованное сообщение с временной меткой и HMAC-подписью.&lt;/p&gt;
+&lt;p&gt;Схема работы следующая:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;Клиент 
+| 
+| SPA пакет (UDP 62201) 
+v 
+fwknopd 
+| 
+| nft add element ... 
+v 
+Открытие SSH (или другого приложения) на некоторое время (только для этого клиента)
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;img src="Pasted_image_20260520115536.png" alt=""&gt;&lt;/p&gt;</description></item><item><title>Управление процессами Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/processes-linux/process-management/</link><pubDate>Tue, 24 Mar 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/processes-linux/process-management/</guid><description>&lt;h2 id="сигналы"&gt;Сигналы&lt;/h2&gt;
+&lt;h3 id="что-такое-сигналы"&gt;Что такое сигналы&lt;/h3&gt;
+&lt;p&gt;Все примеры в данной статье были сделаны в системе &lt;strong&gt;Debian 13&lt;/strong&gt;, в других системах вывод может немного отличаться. Но работать всё должно похожим образом.&lt;/p&gt;
+&lt;p&gt;Сигналы нужны для асинхронного оповещения процессов о разнообразных событиях в системе. Это могут быть события оборудования или события других процессов. Работа сигналов очень похожа на прерывания. То есть, если процесс получает сигнал, то он прерывает свою обычную работу, обрабатывает сигнал, а затем продолжает работать.&lt;/p&gt;</description></item><item><title>OOM Killer в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/processes-linux/oom-killer-linux/</link><pubDate>Wed, 28 Jan 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/processes-linux/oom-killer-linux/</guid><description>&lt;h2 id="теория"&gt;Теория&lt;/h2&gt;
+&lt;p&gt;Любой запущенный процесс в системе потребляет оперативную память. И если память заканчивается, то система может, либо зависнуть, либо завершить один из её процессов. И чтобы система не зависла, в ней существует механизм, который отвечает за завершение процессов в случае нехватки памяти — &lt;strong&gt;OOM Killer&lt;/strong&gt; &lt;em&gt;(Out-Of-Memory Killer)&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;OOM Killer&lt;/strong&gt; выбирает процесс для завершения смотря на баллы &lt;strong&gt;oom_score&lt;/strong&gt;. А именно, при нехватки памяти, будет завершён процесс с наибольшим количеством баллов &lt;strong&gt;oom_score&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Группы пользователей в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/groups_users_in_linux/</link><pubDate>Wed, 16 Apr 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/groups_users_in_linux/</guid><description>&lt;h2 id="просмотр-списка-групп-в-системе"&gt;Просмотр списка групп в системе&lt;/h2&gt;
+&lt;p&gt;Группы объединяют пользователей в одну единицу для облегчения назначения прав доступа к файлам. Про пользователей я писал отдельную статью, если ещё не читали её, то рекомендую вначале изучить её: &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/users-in-linux/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Пользователи в Linux
+&lt;/a&gt;
+.&lt;/p&gt;
 &lt;p&gt;Список всех групп в системе хранится в файле &lt;code&gt;/etc/group&lt;/code&gt;. В следующем примере я использую команду &lt;code&gt;head&lt;/code&gt;, чтобы вывести 10 первых строк этого файла:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;$ head /etc/group
 
@@ -13,23 +166,969 @@ disk:x:6:
 lp:x:7:
 mail:x:8:
 news:x:9:
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;А в этом примере я использую &lt;code&gt;grep&lt;/code&gt; чтобы определить группы своего пользователя:&lt;/p&gt;</description></item><item><title>Права ACL в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/acl_file_permissions_in_linux/</link><pubDate>Wed, 16 Apr 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/acl_file_permissions_in_linux/</guid><description>&lt;h2 id="о-системе-прав-acl-в-linux"&gt;О системе прав ACL в Linux&lt;/h2&gt;
-&lt;p&gt;В простых случаях хватает простых прав, про это я писал в статье &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/standard_linux_file_permissions/"&gt;Стандартные права доступа в Linux&lt;/a&gt;. Но может возникнуть ситуация, что к файлу с правами: &lt;code&gt;rw-r--r-- user1 user1&lt;/code&gt;, нужно дать доступ пользователю &lt;code&gt;admin&lt;/code&gt; с правами &lt;code&gt;rw-&lt;/code&gt;, и пользователю &lt;code&gt;user2&lt;/code&gt; c правами &lt;code&gt;r--&lt;/code&gt;. Стандартная система прав здесь не поможет. Для решения подобной задачи применяют &lt;strong&gt;ACL&lt;/strong&gt; (&lt;em&gt;Access Control List / списки контроля доступа&lt;/em&gt;).&lt;/p&gt;
-&lt;p&gt;ACL бывает 2-х типов:&lt;/p&gt;</description></item><item><title>Стандартные права доступа в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/standard_linux_file_permissions/</link><pubDate>Wed, 16 Apr 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/standard_linux_file_permissions/</guid><description>&lt;h2 id="права-доступа-к-файлам"&gt;Права доступа к файлам&lt;/h2&gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;А в этом примере я использую &lt;code&gt;grep&lt;/code&gt; чтобы определить группы своего пользователя:&lt;/p&gt;</description></item><item><title>Права ACL в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/acl_file_permissions_in_linux/</link><pubDate>Wed, 16 Apr 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/acl_file_permissions_in_linux/</guid><description>&lt;h2 id="о-системе-прав-acl-в-linux"&gt;О системе прав ACL в Linux&lt;/h2&gt;
+&lt;p&gt;В простых случаях хватает простых прав, про это я писал в статье &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/standard_linux_file_permissions/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Стандартные права доступа в Linux
+&lt;/a&gt;
+. Но может возникнуть ситуация, что к файлу с правами: &lt;code&gt;rw-r--r-- user1 user1&lt;/code&gt;, нужно дать доступ пользователю &lt;code&gt;admin&lt;/code&gt; с правами &lt;code&gt;rw-&lt;/code&gt;, и пользователю &lt;code&gt;user2&lt;/code&gt; c правами &lt;code&gt;r--&lt;/code&gt;. Стандартная система прав здесь не поможет. Для решения подобной задачи применяют &lt;strong&gt;ACL&lt;/strong&gt; (&lt;em&gt;Access Control List / списки контроля доступа&lt;/em&gt;).&lt;/p&gt;</description></item><item><title>Стандартные права доступа в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/standard_linux_file_permissions/</link><pubDate>Wed, 16 Apr 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/standard_linux_file_permissions/</guid><description>&lt;h2 id="права-доступа-к-файлам"&gt;Права доступа к файлам&lt;/h2&gt;
 &lt;p&gt;Операционные системы на основе ядра &lt;strong&gt;Linux&lt;/strong&gt; — многопользовательские, и у разных пользователей разные права. Например, один пользователь может читать и создавать одни файлы, а второй может делать тоже самое но с другими файлами, ну а третий пользователь сможет проделать это и с первыми и со вторыми файлами. Помимо чтения и редактирования файлов, их возможно запускать, если это файлы программ или скрипты.&lt;/p&gt;
-&lt;p&gt;Права назначаются для владельца файла, группы владельцев и всех остальных. Рекомендую ознакомится со статьями &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/users-in-linux/"&gt;Пользователи в Linux&lt;/a&gt; и &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/groups_users_in_linux/"&gt;Группы пользователей в Linux&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Использование sudo в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/sudo_utility_in_linux/</link><pubDate>Mon, 14 Apr 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/sudo_utility_in_linux/</guid><description>&lt;h2 id="установка"&gt;Установка&lt;/h2&gt;
+&lt;p&gt;Права назначаются для владельца файла, группы владельцев и всех остальных. Рекомендую ознакомится со статьями &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/users-in-linux/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Пользователи в Linux
+&lt;/a&gt;
+ и &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/groups_users_in_linux/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Группы пользователей в Linux
+&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>Использование sudo в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/sudo_utility_in_linux/</link><pubDate>Mon, 14 Apr 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/sudo_utility_in_linux/</guid><description>&lt;h2 id="установка"&gt;Установка&lt;/h2&gt;
 &lt;p&gt;Утилита &lt;strong&gt;sudo&lt;/strong&gt; — важнейшая утилита Linux, позволяющая выполнять команды с правами администратора. По умолчанию она установлена не во всех дистрибутивах. И если она не установлена, то установить её можно из стандартных репозиториев, например:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;# apt install sudo
-&lt;/code&gt;&lt;/pre&gt;&lt;h2 id="использование"&gt;Использование&lt;/h2&gt;
-&lt;p&gt;По умолчанию использовать &lt;code&gt;sudo&lt;/code&gt; могут пользователи linux, которые есть в &lt;strong&gt;группе sudo&lt;/strong&gt;. Вот так вы можете добавить своего пользователя в эту группу (в &lt;strong&gt;Ubuntu&lt;/strong&gt; или &lt;strong&gt;Debian&lt;/strong&gt;):&lt;/p&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;# adduser alex sudo
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;В других дистрибутивах может не оказаться утилиты &lt;code&gt;adduser&lt;/code&gt;, тогда добавить своего пользователя в группу &lt;strong&gt;sudo&lt;/strong&gt; можете с помощью такой команды:&lt;/p&gt;</description></item><item><title>Пользователи в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/users-in-linux/</link><pubDate>Sat, 12 Apr 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/users-in-linux/</guid><description>&lt;h2 id="определяем-своего-пользователя"&gt;Определяем своего пользователя&lt;/h2&gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="использование"&gt;Использование&lt;/h2&gt;
+&lt;p&gt;По умолчанию использовать &lt;code&gt;sudo&lt;/code&gt; могут пользователи linux, которые есть в &lt;strong&gt;группе sudo&lt;/strong&gt;. Вот так вы можете добавить своего пользователя в эту группу (в &lt;strong&gt;Ubuntu&lt;/strong&gt; или &lt;strong&gt;Debian&lt;/strong&gt;):&lt;/p&gt;</description></item><item><title>Пользователи в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/users-in-linux/</link><pubDate>Sat, 12 Apr 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/users_and_permissions/users-in-linux/</guid><description>&lt;h2 id="определяем-своего-пользователя"&gt;Определяем своего пользователя&lt;/h2&gt;
 &lt;p&gt;Итак, вы подключились к серверу Linux по ssh и скорее всего знаете под каким пользователем, так как использовали это имя для подключения. Если же не знаете, то, скорее всего имя пользователя будет в приглашении командной строки, его ещё называют промтом.&lt;/p&gt;
 &lt;p&gt;&lt;img src="Pasted_image_20260417112729.png" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Если у вас приглашение командной строки не содержит имя пользователя, то узнать его можно из системной переменной &lt;strong&gt;USER&lt;/strong&gt;:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;$ echo $USER
 alex
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Или с помощью команды &lt;strong&gt;whoami&lt;/strong&gt;:&lt;/p&gt;</description></item><item><title>Файловые системы поддерживаемые Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/basics/fajlovye_sistemy_podderzhivaemye_linux/</link><pubDate>Tue, 11 May 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/basics/fajlovye_sistemy_podderzhivaemye_linux/</guid><description>&lt;h2 id="что-такое-файловая-система"&gt;Что такое файловая система&lt;/h2&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Или с помощью команды &lt;strong&gt;whoami&lt;/strong&gt;:&lt;/p&gt;</description></item><item><title>Скрипт блокировки сеанса в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/linux-session-lock-script/</link><pubDate>Fri, 17 Jan 2025 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/linux-session-lock-script/</guid><description>&lt;h2 id="скрипт"&gt;Скрипт&lt;/h2&gt;
+&lt;p&gt;Данный скрипт должен работать на всех системах Linux c системой инициализации &lt;strong&gt;SystemD&lt;/strong&gt;, так как для блокировки сеанса используется команда
+&lt;code&gt;loginctl lock-session&lt;/code&gt;. Также в скрипте используется команда &lt;code&gt;notify-send&lt;/code&gt;, она является частью пакета &lt;strong&gt;libnotify&lt;/strong&gt; и использует сервис уведомлений &lt;strong&gt;D-Bus&lt;/strong&gt;. Она работает в большинстве популярных окружений рабочего стола, таких как:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;GNOME&lt;/li&gt;
+&lt;li&gt;KDE Plasma&lt;/li&gt;
+&lt;li&gt;XFCE&lt;/li&gt;
+&lt;li&gt;Cinnamon&lt;/li&gt;
+&lt;li&gt;MATE&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Но не работает в небольших графических окружения (i3, Openbox, AwesomeWM).&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Для начала представляю вам весь скрипт целиком. Он хорошо прокомментирован и, возможно, вы поймете его работу сразу. А для тех, кто только учится писать скрипты, ниже я опишу его подробнее.&lt;/p&gt;</description></item><item><title>Утилита dmidecode</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/dmidecode-utility/</link><pubDate>Tue, 03 Dec 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/dmidecode-utility/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Я уже писал статью — &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/information-about-hardware/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Получение информации о железе в Linux
+&lt;/a&gt;
+. А в текущей статье описывается специальная утилита &lt;strong&gt;dmidecode&lt;/strong&gt; для сбора информации о железе вашего сервера.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Desktop Management Interface (DMI)&lt;/strong&gt; — это стандарт, который описывает способ доступа к информации о системе. Этот стандарт используется для инвентаризации оборудования и управления системами на аппаратном уровне без необходимости прямого взаимодействия с устройствами. Вся информация хранится в специальной таблице &lt;strong&gt;(DMI Table)&lt;/strong&gt;, которая создаётся прошивкой BIOS или UEFI. Эта таблица содержит записи с данными о каждом аппаратном компоненте.&lt;/p&gt;</description></item><item><title>Утилита lshw</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/lshw-utility/</link><pubDate>Tue, 03 Dec 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/lshw-utility/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;strong&gt;lshw (Lister Hardware)&lt;/strong&gt; умеет показывать данные о процессоре, памяти, материнке, дисках, сетевых интерфейсах и других компонентах сервера. Эта утилита выводит подробные данные, включая производителя, модель, версии прошивок, серийные номера и подобные сведенья. Умеет выводить информацию в разных форматах (TXT, XML, JSON, XTML).&lt;/p&gt;
+&lt;p&gt;Для своего запуска &lt;strong&gt;lshw&lt;/strong&gt; требует права &lt;strong&gt;root&lt;/strong&gt;. И в отличии от &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/dmidecode-utility/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ утилиты dmidecode
+&lt;/a&gt;
+ — эта утилита анализирует данные из &lt;strong&gt;ядра Linux&lt;/strong&gt;, файловых систем &lt;strong&gt;/proc&lt;/strong&gt; и &lt;strong&gt;/sys&lt;/strong&gt;, а также взаимодействует с драйверами устройств. Можно комбинировать обе утилиты для большей информативности, так как о чём-то лучше расскажет &lt;strong&gt;dmidecode&lt;/strong&gt;, а о чём-то &lt;strong&gt;lshw&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Изменение строки в конфиге с помощью sed</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/changing-line-in-config-using-sed/</link><pubDate>Fri, 22 Nov 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/changing-line-in-config-using-sed/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Когда требуется поправить какой-нибудь конфиг, мы можем сделать это с помощью какого-нибудь редактора, например &lt;strong&gt;nano&lt;/strong&gt;. Но иногда хочется чтобы конфиг менялся по команде, например из скрипта, или из подготовленной инструкции. Это возможно сделать с помощью утилиты &lt;strong&gt;sed&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Утилита &lt;strong&gt;sed&lt;/strong&gt; позволяет производить фильтрацию, поиск, замену, вставку и удаление строк или частей текста в файлах или потоках данных. Вот несколько примеров её работы.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Редактирование строк с помощью регулярных выражений, но без редактирования самого файла. Замена производится с помощью команды &lt;code&gt;s&lt;/code&gt;, мы говорим что и на что меняем.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# sed &amp;#39;s/old/new/&amp;#39; file.txt 
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Предыдущая команда не редактирует файл. Внесение изменений непосредственно в файл производится с помощью опции &lt;code&gt;-i&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# sed -i &amp;#39;s/old/new/&amp;#39; file.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Поиск и удаление определённых строк, подпадающих под шаблон выполняется с помощью команды &lt;code&gt;d&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# sed &amp;#39;/pattern/d&amp;#39; file.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Добавление строки после строки, попадающей под шаблон (pattern) выполняется с помощью команды &lt;code&gt;a&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# sed &amp;#39;/pattern/a\New line&amp;#39; file.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Также есть возможность выполнять несколько команд через опцию &lt;code&gt;-e&lt;/code&gt;. Например заменим строки (&lt;code&gt;s&lt;/code&gt;) и удалим строки (&lt;code&gt;d&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;sed -e &amp;#39;s/foo/bar/&amp;#39; -e &amp;#39;/baz/d&amp;#39; file.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Нашей задачей будет поиск и изменение строки в конфиге, то есть значения определённого параметра, с помощью утилиты &lt;strong&gt;sed&lt;/strong&gt;. Делается это примерно так:&lt;/p&gt;</description></item><item><title>Отправка email из консоли linux через Yandex</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/email-from-linux-console-via-yandex/</link><pubDate>Wed, 25 Sep 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/email-from-linux-console-via-yandex/</guid><description>&lt;h2 id="создание-пароля-приложений-yandex"&gt;Создание пароля приложений Yandex&lt;/h2&gt;
+&lt;p&gt;Чтобы появилась возможность отправлять email из консоли linux через yandex-почту, вначале нужно создать пароль приложений. Для этого, переходим по ссылке — &lt;a href="https://id.yandex.ru/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ https://id.yandex.ru/
+&lt;/a&gt;
+, идём в пункт меню &lt;strong&gt;«Безопасность»&lt;/strong&gt;. И, в самом низу, находим пункт &lt;strong&gt;«Пароли приложений»&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260818095030.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Необходимо создать пароль для почты, то есть выбираем пункт &lt;strong&gt;«Почта (IMAP, POP3, SMTP)»&lt;/strong&gt;. При создании придумываем только название для пароля. Сам же пароль сгенерируется самостоятельно, и вы должны этот пароль куда-нибудь записать. В последующем вы не сможете здесь его посмотреть, а сможете лишь удалить его и сделать новый.&lt;/p&gt;</description></item><item><title>Используем ssh ключи на Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/ssh-keys-on-linux/</link><pubDate>Mon, 20 May 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/ssh/ssh-keys-on-linux/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Для того чтобы иметь возможность подключаться с одного Linux сервера на другой по ssh без пароля вы должны настроить аутентификацию по ssh ключам. Для этого на клиенте генерируется пара ключей: приватный и публичный. Затем публичный ключ передаётся на второй сервер. И пользователь с первого сервера, с помощью приватного ключа может подключиться ко второму серверу, где с помощью публичного ключа проверяется приватный ключ подключаемого.&lt;/p&gt;
+&lt;p&gt;Проделанные команды из этой статьи должны работать на &lt;strong&gt;Debian&lt;/strong&gt; или &lt;strong&gt;Ubuntu&lt;/strong&gt; от самых старых до последних версий.&lt;/p&gt;</description></item><item><title>Утилита Rsync</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/rsync/</link><pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/rsync/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Утилита rsync&lt;/strong&gt; — это утилита для быстрого копирования файлов с локального компьютера на удалённый или наоборот.&lt;/p&gt;
+&lt;p&gt;Установить её можете из стандартных репозиториев:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# apt install rsync
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Получить справку по этой утилите можно &lt;a href="https://manpages.ubuntu.com/manpages/focal/man1/rsync.1.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+, или выполнив команду:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# man rsync
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;В качестве транспорта может использовать протокол &lt;strong&gt;SSH&lt;/strong&gt;. И, настроив подключение с одного сервера на другой по ssh-ключам, вы можете использовать rsync в скриптах которые выполняются по расписанию.&lt;/p&gt;</description></item><item><title>Утилита Tmux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/tmux/</link><pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/tmux/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;strong&gt;tmux&lt;/strong&gt; позволяет создавать несколько сессий с виртуальными терминалами, получать к ним доступ и управлять с одного экрана. Вы можете отключиться от сессии с виртуальными терминалами, а сессия с запущенными там процессами продолжит работать в фоновом режиме. Затем, вы можете, снова, подключиться к этой сессии. Дополнительно терминал может быть разделён на несколько частей. И к одному сеансу tmux может быть подключено несколько пользователей.&lt;/p&gt;
+&lt;p&gt;Если вы ни разу не пользовались tmux, то вам наверное не стало яснее что такое tmux. Поэтому разберём всё на практике. Устанавливается утилита из стандартных репозиториев:&lt;/p&gt;</description></item><item><title>Минимальные права для интеграции с LDAP</title><link>https://blog.sysadminium.ru/docs/windows/adm_windows/ldap-minimal-permission/</link><pubDate>Mon, 27 Nov 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/windows/adm_windows/ldap-minimal-permission/</guid><description>&lt;p&gt;Долго думал в какую рубрику положить данную статью. Вроде все приложения, которые я интегрировал с AD были на Linux. И контроллер домена чаще всего у меня это Linux (Zentyal). Но всё-же контроллер домена для большинства это Windows. Ну и так как описанное действие нужно выполнять из под Windows (создание групповых политик), то поместил данную статью в раздел — Windows.&lt;/p&gt;
+&lt;h2 id="примеры-приложений-с-интеграцией-ldap"&gt;Примеры приложений с интеграцией LDAP&lt;/h2&gt;
+&lt;p&gt;Многие корпоративные приложения умеют интегрироваться в AD с помощью синхронизации LDAP, например:&lt;/p&gt;</description></item><item><title>Утилита hping3</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/hping3/</link><pubDate>Mon, 23 Oct 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/hping3/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;strong&gt;hping3&lt;/strong&gt; — это сетевой инструмент, способный отправлять пакеты TCP/IP и отображать целевые ответы, как это делает программа ping с ICMP.&lt;/p&gt;
+&lt;p&gt;Эта утилита умеет обрабатывать фрагментацию, отправлять пакеты с произвольными данными и флагами, менять размеры пакетов, и даже может использоваться для передачи файлов. С помощью этой утилиты вы можете выполнять, например, следующие действия:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;проверять правила брандмауэра;&lt;/li&gt;
+&lt;li&gt;сканировать порты хоста в сети;&lt;/li&gt;
+&lt;li&gt;тестировать производительность сети с использованием различных протоколов;&lt;/li&gt;
+&lt;li&gt;передавать файлы в обход брандмауэра;&lt;/li&gt;
+&lt;li&gt;выполнять трассировку по определённым портам;&lt;/li&gt;
+&lt;li&gt;использовать для изучения TCI/IP.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Утилита устанавливается из стандартных репозиториев:&lt;/p&gt;</description></item><item><title>Утилита smbstatus</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/smbstatus/</link><pubDate>Fri, 06 Oct 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/smbstatus/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;strong&gt;smbstatus&lt;/strong&gt; является частью пакета &lt;strong&gt;Samba&lt;/strong&gt;. Это означает, если вы устанавливаете и настраиваете сервер Samba, то это утилита у вас уже есть и дополнительно ничего устанавливать не нужно.&lt;/p&gt;
+&lt;p&gt;Это очень простая программа для вывода списка текущих подключений &lt;strong&gt;Samba&lt;/strong&gt;. Её часто используют чтобы посмотреть кто какой файл заблокировал на сервере, или кто какую версию протокола для подключения использует. Или кто с каких компьютеров подключен.&lt;/p&gt;
+&lt;h2 id="практика"&gt;Практика&lt;/h2&gt;
+&lt;p&gt;Без опций утилита &lt;strong&gt;smbstatus&lt;/strong&gt; выводит информацию:&lt;/p&gt;</description></item><item><title>Утилита scp</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/scp/</link><pubDate>Wed, 04 Oct 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/scp/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Эта утилита обычно предустановлена в Linux системы. Во всяком случае в Debian или Ubuntu её дополнительно устанавливать не нужно. Она используется именно для копирования файлов по сети с использованием протокола SSH.&lt;/p&gt;
+&lt;p&gt;Так как эта утилита работает поверх протокола SSH, то и аутентификация используется от SSH. То есть мы можем использовать логин и пароль пользователя или SSH ключи.&lt;/p&gt;
+&lt;p&gt;Если мы копируем файл на удалённую систему, нужно чтобы у пользователя (под которым мы подключаемся к удалённой системе) были права на запись в каталог (в который мы производим копирование.)&lt;/p&gt;</description></item><item><title>Фильтруем вывод с помощью awk</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/filtering-awk/</link><pubDate>Wed, 13 Sep 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/filtering-awk/</guid><description>&lt;h2 id="синтаксис"&gt;Синтаксис&lt;/h2&gt;
+&lt;p&gt;Если упростить синтаксис команды &lt;strong&gt;awk&lt;/strong&gt;, то получим что-то вроде этого:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;awk (опции) (условие) &amp;#39;{ команда }&amp;#39;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="команды"&gt;Команды&lt;/h2&gt;
+&lt;p&gt;В этой статье будет рассмотрена только одна команда &lt;code&gt;'{print}'&lt;/code&gt; — она позволяет что-то выводить на экран терминала. Например мы можем вывести на экран определённый столбец. Столбцы обозначаются с помощью:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;$0&lt;/strong&gt; — все столбцы;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;$1&lt;/strong&gt; — первый столбец;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;$2&lt;/strong&gt; — второй столбец;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;$NF&lt;/strong&gt; — последний столбец.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ cat test.txt
+123 234 345 456 567
+qwe wer ert rty tyu
+asd sdf dfg fgh ghj
+zxc xcv cvb vbn bnm
+
+$ cat test.txt | awk &amp;#39;{print $0}&amp;#39;
+123 234 345 456 567
+qwe wer ert rty tyu
+asd sdf dfg fgh ghj
+zxc xcv cvb vbn bnm
+
+$ cat test.txt | awk &amp;#39;{print $1}&amp;#39;
+123
+qwe
+asd
+zxc
+
+$ cat test.txt | awk &amp;#39;{print $NF}&amp;#39;
+567
+tyu
+ghj
+bnm
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;К выводу можно добавить номер строки. Номер строки в &lt;strong&gt;awk&lt;/strong&gt; обозначается с помощью &lt;strong&gt;NR&lt;/strong&gt;, например:&lt;/p&gt;</description></item><item><title>Утилита jc</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/jc/</link><pubDate>Mon, 11 Sep 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/jc/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Данная утилита представлена на &lt;a href="https://github.com/kellyjonbrazil/jc"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ github.com
+&lt;/a&gt;
+. Она может пригодиться при создании скриптов, когда вывод команд будет передаваться другим системам, которые умеют принимать и обрабатывать &lt;strong&gt;json&lt;/strong&gt;. Ниже, на практике покажу как это работает.&lt;/p&gt;
+&lt;h2 id="практика"&gt;Практика&lt;/h2&gt;
+&lt;p&gt;Установить данный инструмент в &lt;strong&gt;Ubuntu&lt;/strong&gt; и &lt;strong&gt;Debian&lt;/strong&gt; можно с помощью &lt;strong&gt;apt&lt;/strong&gt; и стандартных репозиториев:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ apt install jc
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Но в репозиториях находится достаточно старая версия.&lt;/p&gt;
+&lt;p&gt;Лучше установить с помощью &lt;strong&gt;pip&lt;/strong&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ pip3 install jc
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;При установки с помощью &lt;strong&gt;pip&lt;/strong&gt; данная утилита будет располагаться в каталоге &lt;strong&gt;~/.local/bin/&lt;/strong&gt;:&lt;/p&gt;</description></item><item><title>Утилита ttyd</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ttyd/</link><pubDate>Mon, 11 Sep 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ttyd/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Данная утилита доступна на &lt;a href="https://github.com/tsl0922/ttyd"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ github.com
+&lt;/a&gt;
+. Она позволяет запустить выполнение любой утилиты командной строки в браузере.&lt;/p&gt;
+&lt;p&gt;Примеры использования:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Может быть удобно, запустить &lt;strong&gt;top&lt;/strong&gt;, &lt;strong&gt;htop&lt;/strong&gt;, или что-то подобное в браузере. В отдельной вкладке браузера вы всегда сможете посмотреть нагруженность вашего сервера.&lt;/li&gt;
+&lt;li&gt;Можно запустить экземпляр &lt;strong&gt;bash&lt;/strong&gt; и работать в командной строке сервера в браузере. Это может быть удобно, если вы по какой-то причине не можете использовать &lt;strong&gt;ssh&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;И простые команды, которые при выполнении дают какой-то вывод и завершаются, можно запустить с помощью этой утилиты. Это могут быть такие команды как: &lt;strong&gt;ls&lt;/strong&gt;, &lt;strong&gt;df&lt;/strong&gt;, &lt;strong&gt;du&lt;/strong&gt; и тому подобное. При этом, как только вы обновляете страничку, на сервере выполняется данная утилита и результат выводится в браузере.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="практика"&gt;Практика&lt;/h2&gt;
+&lt;p&gt;Данная утилита состоит из одного бинарника, который можно скачать:&lt;/p&gt;</description></item><item><title>Ядро Linux и модули ядра</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/kernel-modules/</link><pubDate>Tue, 22 Nov 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/kernel-modules/</guid><description>&lt;h2 id="ядро-операционной-системы"&gt;Ядро операционной системы&lt;/h2&gt;
+&lt;p&gt;В операционной системе процессы работают в режиме ядра или пользовательском режиме. Режим ядра дает больше прав и в этом режиме работают: само ядро и некоторые подсистемы.&lt;/p&gt;
+&lt;p&gt;Ядро является самой главной частью операционной системы, выполняющая ключевые функции:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;связь с оборудованием и предоставление ресурсов компьютера всем процессам в системе;&lt;/li&gt;
+&lt;li&gt;управление процессами.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;В зависимости от типа ядра, у него могут быть и другие функции. Либо эти функции могут быть вынесены из ядра, но работать в режиме ядра. Или могут быть совсем вынесены в пользовательский режим.&lt;/p&gt;</description></item><item><title>Получение информации о железе в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/information-about-hardware/</link><pubDate>Wed, 16 Nov 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/information-about-hardware/</guid><description>&lt;h2 id="информация-о-центральном-процессоре"&gt;Информация о центральном процессоре&lt;/h2&gt;
+&lt;h3 id="файл-proccpuinfo"&gt;Файл /proc/cpuinfo&lt;/h3&gt;
+&lt;p&gt;Посмотреть информацию о центральном процессоре можно в файле &lt;strong&gt;/proc/cpuinfo&lt;/strong&gt;, например:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# cat /proc/cpuinfo 
+
+*** Вывод обрезан ***
+
+processor : 7
+vendor_id : GenuineIntel
+cpu family : 6
+model : 58
+model name : Intel(R) Xeon(R) CPU E3-1245 V2 @ 3.40GHz
+stepping : 9
+microcode : 0x12
+cpu MHz : 3044.420
+cache size : 8192 KB
+physical id : 0
+siblings : 8
+core id : 3
+cpu cores : 4
+apicid : 7
+initial apicid : 7
+fpu : yes
+fpu_exception : yes
+cpuid level : 13
+wp : yes
+flags : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm cpuid_fault epb pti tpr_shadow vnmi flexpriority ept vpid fsgsbase smep erms xsaveopt dtherm ida arat pln pts
+bugs : cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf mds swapgs itlb_multihit srbds
+bogomips : 6799.95
+clflush size : 64
+cache_alignment : 64
+address sizes : 36 bits physical, 48 bits virtual
+power management:
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Видим информацию по каждому ядру - у меня их 8, отсчет начинается с нуля, последнее (&lt;code&gt;processor : 7&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Модель процессора (&lt;code&gt;model name : Intel(R) Xeon(R) CPU E3-1245 V2 @ 3.40GHz&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h3 id="утилита-lscpu"&gt;Утилита lscpu&lt;/h3&gt;
+&lt;p&gt;Также вы можете использовать утилиту &lt;strong&gt;lscpu&lt;/strong&gt;, которая получает информацию из уже рассмотренного файла &lt;code&gt;/proc/cpuinfo&lt;/code&gt; и файловой системы &lt;strong&gt;sysfs&lt;/strong&gt;. Эта команда выводит информацию об архитектуре ЦП, например:&lt;/p&gt;</description></item><item><title>Лимиты на inotify</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/inotify-limits/</link><pubDate>Thu, 10 Nov 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/inotify-limits/</guid><description>&lt;h2 id="подсистемаinotify"&gt;Подсистема inotify&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Подсистема inotify&lt;/strong&gt; — позволяет получать уведомления о событиях, связанных с файлами и каталогами файловой системы. То есть, если нам нужно следить за изменениями в каком-то каталоге, мы создаем &lt;strong&gt;экземпляр (instances)&lt;/strong&gt; &lt;strong&gt;inotify&lt;/strong&gt; в ядре и начинаем следить за каталог. В случае если какой-нибудь файл в этом каталоге изменится или удалится, то мы получим уведомление.&lt;/p&gt;
+&lt;p&gt;Всё это мы проделываем не вручную. Это проделывают приложения, которые умеют использовать &lt;strong&gt;inotify&lt;/strong&gt;. Но иногда, приложение хочет создать новые экземпляр &lt;strong&gt;inotify&lt;/strong&gt;, но упирается в лимит. Поэтому иногда нужно лимиты inotify поднимать.&lt;/p&gt;</description></item><item><title>Утилита vmstat</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/vmstat/</link><pubDate>Tue, 01 Nov 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/vmstat/</guid><description>&lt;h2 id="утилитаvmstat"&gt;Утилита vmstat&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;strong&gt;vmstat&lt;/strong&gt; поможет вам увидеть статистику использования виртуальной памяти и другую информацию. Получить справку по этой утилите можно &lt;a href="https://man7.org/linux/man-pages/man8/vmstat.8.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+, или выполнив команду &lt;code&gt;man vmstat&lt;/code&gt;. Если выполнить её без дополнительных опций, то вы увидите следующий отчет:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ vmstat
+procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
+ r b swpd free buff cache si so bi bo in cs us sy id wa st
+ 1 0 0 426176 24312 342728 0 0 1469 104 124 543 2 4 94 0 0
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Такой отчет покажет текущую статистику, но вы можете задать два числа: период обновления и количество повторений. А также вы можете указать опцию &lt;code&gt;-t&lt;/code&gt;, чтобы к каждому выводу добавлялась временная метка.&lt;/p&gt;</description></item><item><title>Утилита fio</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/fio/</link><pubDate>Tue, 25 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/fio/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Утилита fio&lt;/strong&gt; позволяет выполнять нагрузочное тестирование дисковой подсистемы. Для этого она создаёт потоки или процессы, которые в свою очередь нагружают дисковую подсистему операциями ввода/вывода.&lt;/p&gt;
+&lt;p&gt;Так как эта утилита не предустановлена в систему, её нужно вначале установить. В &lt;strong&gt;Ubuntu 22.04&lt;/strong&gt; и в &lt;strong&gt;Debian 11&lt;/strong&gt; вы можете установить эту утилиту из стандартных репозиториев:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install fio
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Типичное использование &lt;strong&gt;fio&lt;/strong&gt; выглядит следующем образом:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo fio &amp;lt;файл задания&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;strong&gt;Файл задания&lt;/strong&gt; — это описание теста, который утилита должна выполнить.&lt;/p&gt;</description></item><item><title>Утилита iostat</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/iostat/</link><pubDate>Mon, 17 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/iostat/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;a href="https://man7.org/linux/man-pages/man1/iostat.1.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ iostat
+&lt;/a&gt;
+ используется для мониторинга нагрузки на дисковую подсистему. Она создает отчеты, первый отчет генерируется статистикой с момента загрузки системы и до выполнения команды. Каждый последующий отчет охватывает время с момента предыдущего отчета. Отчет состоит из статистики по CPU, и статистики для каждого диска или раздела. Эта утилита входит в пакет &lt;strong&gt;sysstat&lt;/strong&gt;, который вначале нужно установить:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install sysstat
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="работа-с-iostat"&gt;Работа с iostat&lt;/h2&gt;
+&lt;p&gt;Если выполнить эту команду без дополнительных опций, то вы увидите 1 отчет:&lt;/p&gt;</description></item><item><title>Утилита iotop и ionice</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/iotop-ionice/</link><pubDate>Mon, 17 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/iotop-ionice/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Мы уже разбирали некоторые утилиты для мониторинга за процессами. Например, рассмотрели утилиты: &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/top-utility/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ top
+&lt;/a&gt;
+ и &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/htop/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ htop
+&lt;/a&gt;
+. Утилита &lt;strong&gt;htop&lt;/strong&gt;, кстати, тоже умеет определять нагрузку на диск определённым процессом. Но рассматриваемая здесь утилита &lt;strong&gt;iotop&lt;/strong&gt;, была написана специально для этой задачи.&lt;/p&gt;
+&lt;p&gt;Она не предустановлена в системах &lt;strong&gt;Debian&lt;/strong&gt; и &lt;strong&gt;Ubuntu&lt;/strong&gt;. Поэтому вначале её нужно установить:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install iotop
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="работа-с-iotop"&gt;Работа с iotop&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;code&gt;iotop&lt;/code&gt; запускается только с админскими правами, поэтому для её запуска я использую &lt;code&gt;sudo&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Утилиты df, du и ncdu</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/df-du-ncdu/</link><pubDate>Mon, 17 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/df-du-ncdu/</guid><description>&lt;h2 id="за-что-отвечают-эти-команды"&gt;За что отвечают эти команды&lt;/h2&gt;
+&lt;p&gt;Команда &lt;code&gt;df&lt;/code&gt; позволяет определить занятое место на диске. С помощью команды &lt;code&gt;du&lt;/code&gt; можно посмотреть размер файлов. А утилита &lt;code&gt;ncdu&lt;/code&gt; позволяет быстро определить, что занимает больше всего места на диске. Так как все эти команды используются для определения занимаемого места на диске, то я решил их объединить в одну статью.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="команда-df"&gt;Команда df&lt;/h2&gt;
+&lt;p&gt;Первая команда, которой нужно воспользоваться, чтобы быстро получить информацию о занятом месте на диске — это команда &lt;code&gt;df&lt;/code&gt;. Её удобно использовать с опцией &lt;code&gt;-h&lt;/code&gt;, чтобы смотреть информацию в удобном для человека виде:&lt;/p&gt;</description></item><item><title>Утилита ss</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ss/</link><pubDate>Fri, 14 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ss/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Эта утилита используется для вывода информации о сетевых подключениях. Она может отображать информацию, аналогичную &lt;code&gt;netstat&lt;/code&gt;, которую мы рассмотрели в &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/netstat/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ прошлой статье
+&lt;/a&gt;
+. Но &lt;code&gt;ss&lt;/code&gt; может показать больше информации чем другие инструменты.&lt;/p&gt;
+&lt;p&gt;Ещё одним преимуществом этой утилиты, является то, что она уже предустановлена и в &lt;strong&gt;Debian&lt;/strong&gt; и в &lt;strong&gt;Ubuntu&lt;/strong&gt;. И вам не нужно ставить пакет с устаревшими инструментами (это я про &lt;code&gt;net-tools&lt;/code&gt;).&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Если мы выполним &lt;code&gt;ss&lt;/code&gt; без дополнительных опций, то увидим только активные соединения (TCP и сокеты).&lt;/p&gt;</description></item><item><title>Утилита netstat</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/netstat/</link><pubDate>Tue, 11 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/netstat/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Эта утилита используется для вывода информации о сетевых подключениях. Также она может показать таблицы маршрутизации, статистику по интерфейсам и другое. Эта утилита считается устаревшей и была заменена на утилиту &lt;code&gt;ss&lt;/code&gt;, которую я рассмотрю в следующей статье. Получить справку об этой утилите можно &lt;a href="https://man7.org/linux/man-pages/man8/netstat.8.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Утилита &lt;code&gt;netstat&lt;/code&gt; входит в пакет &lt;code&gt;net-tools&lt;/code&gt;. В этот же пакет также включены следующие инструменты: &lt;code&gt;arp&lt;/code&gt;, &lt;code&gt;ifconfig&lt;/code&gt;, &lt;code&gt;rarp&lt;/code&gt;, &lt;code&gt;nameif&lt;/code&gt; и &lt;code&gt;route&lt;/code&gt;. Все они считаются устаревшими, но иногда используются по привычке. И так, чтобы установить &lt;code&gt;net-tools&lt;/code&gt; выполните:&lt;/p&gt;</description></item><item><title>Текст в речь с помощью Festival в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/text-to-speech-festival/</link><pubDate>Fri, 07 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/text-to-speech-festival/</guid><description>&lt;h2 id="о-программе"&gt;О программе&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Festival&lt;/strong&gt; — это система преобразования текста в речь. Помимо простого преобразования текста в речь, его можно использовать в интерактивном командном режиме для тестирования и разработки различных аспектов технологии синтеза речи.&lt;/p&gt;
+&lt;p&gt;Фестиваль имеет два основных режима: командный и интерактивный.&lt;/p&gt;
+&lt;p&gt;У программы довольно много недостатков:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;неприятный голос;&lt;/li&gt;
+&lt;li&gt;в некоторых словах проглатываются определённые звуки;&lt;/li&gt;
+&lt;li&gt;если в тексте встречается некая последовательность символов, то может вылететь с ошибкой.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Но небольшие полезности можно заставить её проделывать. В конце статьи я покажу небольшой скрипт, который будет проговаривать текущую дату.&lt;/p&gt;</description></item><item><title>Load average в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/processes-linux/load-average/</link><pubDate>Thu, 06 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/processes-linux/load-average/</guid><description>&lt;h2 id="что-такое-load-average"&gt;Что такое Load Average&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Load Average&lt;/strong&gt; (&lt;strong&gt;LA&lt;/strong&gt;) — это показатель, который показывает среднюю нагрузку на сервер за определённый период времени. Чем его значение ниже, тем ниже нагрузка на сервер. В системах Linux этот показатель автоматически рассчитывается за 1, 5 и 15 минут ядром системы.&lt;/p&gt;
+&lt;p&gt;Под средней нагрузкой на сервер понимают суммарную нагрузку процессами на центральный процессор и подсистему ввода/вывода за определённый промежуток времени.&lt;/p&gt;
+&lt;p&gt;Этот показатель может сказать нам, когда наш сервер хорошо нагружен, совсем не нагружен или нагружен слишком сильно. Также, смотря на него можно понять, растёт ли нагрузка, снижается, или остаётся без изменений.&lt;/p&gt;</description></item><item><title>Утилита htop</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/htop/</link><pubDate>Wed, 21 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/htop/</guid><description>&lt;h2 id="утилита-htop"&gt;Утилита htop&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;code&gt;htop&lt;/code&gt; — это консольный диспетчер задач. Он похож на утилиту &lt;code&gt;top&lt;/code&gt;, которую мы рассмотрели в &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/top-utility/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ этой статье
+&lt;/a&gt;
+. Устанавливается &lt;code&gt;htop&lt;/code&gt; из стандартных репозиториев, например так:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install htop
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Пример работы утилиты:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260704214516.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Показанную информацию можно разбить на две части:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Сверху&lt;/strong&gt; — общая информация о системе.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Снизу&lt;/strong&gt; — информация по каждому процессу. При этом здесь есть две вкладки: первая это нагрузка на процессор и память, а вторая — нагрузка на дисковую подсистему.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;С помощью клавиши &lt;code&gt;Tab&lt;/code&gt; вы можете переключаться между вкладками &lt;code&gt;Main&lt;/code&gt; и &lt;code&gt;I/O&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Утилита top</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/top-utility/</link><pubDate>Mon, 19 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/top-utility/</guid><description>&lt;h2 id="утилита-top"&gt;Утилита top&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;code&gt;top&lt;/code&gt; — это консольный диспетчер задач. Она показывает общую информацию о системе и информацию о каждом процессе. Это интерактивная утилита, то есть она постоянно обновляет данные и с ней можно взаимодействовать с помощью горячих клавиш.&lt;/p&gt;
+&lt;p&gt;Пример работы утилиты:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260703164306.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Показанную информацию можно разбить на две части:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Сверху&lt;/strong&gt; — общая информация о системе.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Снизу&lt;/strong&gt; — информация по каждому процессу.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="общая-информация-о-системе"&gt;Общая информация о системе&lt;/h2&gt;
+&lt;p&gt;На первой строке показаны: текущее время, uptime, количество активных пользователей, load average.&lt;/p&gt;</description></item><item><title>Команда ps</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ps-utility/</link><pubDate>Fri, 16 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ps-utility/</guid><description>&lt;h2 id="команда-ps"&gt;Команда ps&lt;/h2&gt;
+&lt;p&gt;Команда &lt;code&gt;ps&lt;/code&gt; используется для получения списка процессов в системе Linux со всеми их метриками и свойствами. Она показывает срез информации на данный момент времени. То есть некоторые свойства процесса могут изменяться со временем. Например, используемая оперативная память может вырасти или уменьшится. А команда &lt;code&gt;ps&lt;/code&gt; покажет занимаемую память процессом в данный момент.&lt;/p&gt;
+&lt;p&gt;Если вызвать &lt;code&gt;ps&lt;/code&gt; без аргументов то увидим процессы своего пользователя привязанные к текущему терминалу (TTY):&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ ps
+ PID TTY TIME CMD
+ 19104 pts/0 00:00:00 bash
+ 19113 pts/0 00:00:00 ps
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Чтобы посмотреть все процессы в системе используют опции &lt;code&gt;ax&lt;/code&gt;, я добавил &lt;code&gt;head&lt;/code&gt; чтобы вывести первые 10 процессов, так как их много:&lt;/p&gt;</description></item><item><title>Процессы в системе Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/processes-linux/processes-linux/</link><pubDate>Thu, 15 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/processes-linux/processes-linux/</guid><description>&lt;h2 id="что-такое-процесс"&gt;Что такое процесс&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Процесс&lt;/strong&gt; — это среда выполнения для работы экземпляра программы. Например, есть какая-то программа и при её запуске, для неё создается процесс. Этот процесс наделяется некоторыми свойствами, ему выделяется часть оперативной памяти и присваивается уникальный идентификатор. Программа работает в рамках этого процесса.&lt;/p&gt;
+&lt;p&gt;Процессор обрабатывает эти процессы не одновременно. Он очень быстро переключается с одного процесса на другой, за счет чего возникает ощущение многозадачности.&lt;/p&gt;
+&lt;p&gt;С процессом связан целый ряд атрибутов, которые расширяют или ограничивают его возможности. В течение жизни процесс может находится в разных состояниях.&lt;/p&gt;</description></item><item><title>Объединение команд в одной строке</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/combining-commands-one-line/</link><pubDate>Wed, 14 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/combining-commands-one-line/</guid><description>&lt;h2 id="результат-выполнения-команды"&gt;Результат выполнения команды&lt;/h2&gt;
+&lt;p&gt;При выполнении команды запускается процесс, он получает какие-то данные из &lt;strong&gt;stdin&lt;/strong&gt;, что-то делает и выводит результат в &lt;strong&gt;stdout,&lt;/strong&gt; а если что-то пошло не так, то выводит ошибку в &lt;strong&gt;stderr&lt;/strong&gt;. Об этом я писал в &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/redirecting-io-streams/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ этой статье
+&lt;/a&gt;
+.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Но при выполнении команды происходит кое-что ещё. Когда команда выполняется то результат её выполнения записывается в особую переменную — &lt;code&gt;?&lt;/code&gt;. Результат выполнения может быть:&lt;/p&gt;</description></item><item><title>Перенаправление потоков ввода вывода</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/redirecting-io-streams/</link><pubDate>Tue, 13 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/redirecting-io-streams/</guid><description>&lt;h2 id="стандартные-потоки"&gt;Стандартные потоки&lt;/h2&gt;
+&lt;p&gt;Когда вы выполняете какую-нибудь команду и это действие выводит что-то на экран терминала. То этот вывод может идти по разным потокам:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;вывод информации &lt;strong&gt;(stdout)&lt;/strong&gt;;&lt;/li&gt;
+&lt;li&gt;вывод ошибок &lt;strong&gt;(stderr)&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Оба эти потока, по умолчанию, привязаны к терминалу, поэтому весь вывод вы видите на экране терминала. Например, попробуем найти что-нибудь в каталоге &lt;strong&gt;/home&lt;/strong&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ find /home/ -name alex
+find: ‘/home/dima’: Отказано в доступе
+find: ‘/home/lena’: Отказано в доступе
+/home/alex
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Вывод этой команды попал на экран терминала, при этом ошибки шли через &lt;strong&gt;stderr&lt;/strong&gt; а нормальный вывод через &lt;strong&gt;stdout&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Кроме этого существует стандартный поток ввода &lt;strong&gt;(stdin)&lt;/strong&gt;. Он также привязан к терминалу, но к клавиатуре терминала. Получается, когда мы вводим что-нибудь в окне терминала, то мы используем &lt;strong&gt;(stdin)&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Команды SystemD</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/commands-systemd/</link><pubDate>Wed, 31 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/commands-systemd/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;В прошлых статьях по &lt;strong&gt;SystemD&lt;/strong&gt; я рассказывал про юниты разных типов, а именно &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ службы
+&lt;/a&gt;
+, &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-target/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ таргеты
+&lt;/a&gt;
+ и &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-timer/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ таймеры
+&lt;/a&gt;
+. А в этой пробегусь по утилитам, которые входят в систему &lt;strong&gt;SystemD&lt;/strong&gt;, рассмотрим следующие команды:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;systemctl&lt;/code&gt; — управляет юнитами, запускает их, останавливает, показывает конфигурацию и делает многое другое,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;systemd-analyze&lt;/code&gt; — показывает необходимое для загрузки время,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;timedatectl&lt;/code&gt; — управляет временем на компьютере,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;hostnamectl&lt;/code&gt; — управляет именем компьютера,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;localectl&lt;/code&gt; — управляет региональными настройками, &lt;/li&gt;
+&lt;li&gt;&lt;code&gt;loginctl&lt;/code&gt; — управляет сессиями и пользователями,&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;journalctl&lt;/code&gt; — позволяет просматривать системный жунрал.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="команда-systemctl"&gt;Команда systemctl&lt;/h2&gt;
+&lt;p&gt;Напомню основные подкоманды для &lt;code&gt;systemctl&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>SystemD - Таймеры (timer)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-timer/</link><pubDate>Fri, 12 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-timer/</guid><description>&lt;h2 id="юниты-systemd-типа-timer"&gt;Юниты SystemD типа timer&lt;/h2&gt;
+&lt;p&gt;Итак, мы уже познакомились с юнитами SystemD — &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ service
+&lt;/a&gt;
+ и &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-target/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ target
+&lt;/a&gt;
+. Сейчас познакомимся с ещё одним типом юнитов — с таймерами (&lt;strong&gt;timer&lt;/strong&gt;).&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Таймеры позволяют по расписанию запускать службы. Это можно использовать как замену &lt;strong&gt;cron&lt;/strong&gt;. Чтобы лучше понять, как работают таймеры проделаем следующее:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Создадим скрипт;&lt;/li&gt;
+&lt;li&gt;Создадим сервис, который будет запускать этот скрипт;&lt;/li&gt;
+&lt;li&gt;Создадим таймер, который будет запускать сервис по определённому расписанию.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="создаём-скрипт"&gt;Создаём скрипт&lt;/h3&gt;
+&lt;p&gt;Скрипт, который я создаю (timer.sh), просто записывает текущее время в файл (date.log):&lt;/p&gt;</description></item><item><title>SystemD - Таргеты (target)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-target/</link><pubDate>Sun, 07 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-target/</guid><description>&lt;h2 id="юниты-systemd-типа-target"&gt;Юниты SystemD типа target&lt;/h2&gt;
+&lt;p&gt;Ранее, мы узнали что &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-init-system/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ система инициализации SystemD
+&lt;/a&gt;
+ состоит из юнитов. А также мы познакомились с &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ юнитом типа service
+&lt;/a&gt;
+. Теперь узнаем про другой тип юнитов SystemD — про &lt;strong&gt;target&lt;/strong&gt;. Таргеты позволяют объединить различные юниты в группу. Например, можно создать &lt;strong&gt;target&lt;/strong&gt; который будет запускать сразу несколько служб.&lt;/p&gt;
+&lt;p&gt;В отличие от сервисов, этот тип юнитов имеют только 2 блока — &lt;code&gt;[Unit]&lt;/code&gt; и &lt;code&gt;[Install]&lt;/code&gt;. Отдельного блока &lt;code&gt;[target]&lt;/code&gt; не существует.&lt;/p&gt;</description></item><item><title>Генерация пароля в терминале Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/generate-password-linux-terminal/</link><pubDate>Thu, 04 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/generate-password-linux-terminal/</guid><description>&lt;h2 id="используем-devurandom"&gt;Используем /dev/urandom&lt;/h2&gt;
+&lt;p&gt;При чтении устройство &lt;strong&gt;/dev/urandom&lt;/strong&gt; возвращает бесконечный набор случайных байтов. Этот вывод можно отфильтровать с помощью утилиты &lt;strong&gt;tr&lt;/strong&gt;. Затем, вывод передать команде &lt;strong&gt;xargs&lt;/strong&gt; которая, по умолчанию выполняет команду &lt;strong&gt;echo&lt;/strong&gt; и ей передается всё, что было прочитано из стандартного ввода. А с помощью утилиты &lt;strong&gt;head&lt;/strong&gt; можно указать необходимое количество символов в пароле.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;То есть сгенерировать пароль в Linux поможет следующая команда:&lt;/p&gt;</description></item><item><title>SystemD — Службы (service)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/</link><pubDate>Tue, 02 Aug 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-services/</guid><description>&lt;h2 id="юниты-systemd-типа-service"&gt;Юниты SystemD типа service&lt;/h2&gt;
+&lt;p&gt;В &lt;strong&gt;SystemD&lt;/strong&gt; все сервисы которые можно запускать или останавливать описываются в специальных юнитах &lt;strong&gt;service&lt;/strong&gt;. Это значит, что в таких юнитах описывается вся информация, которая поможет запустить сервис (службу).&lt;/p&gt;
+&lt;p&gt;Наверно юниты SystemD следовало изучать после изучения процессов. И скорее всего в будущем я поменяю очерёдность в оглавлении. Но сейчас я постарался описать службы (юниты типа service) с минимальным объяснением процессов.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Как вам известно, юниты — это обычные файлы. В юнитах типа &lt;strong&gt;service&lt;/strong&gt; описывается способ запуска исполняемых файлов (бинарных или скриптов).&lt;/p&gt;</description></item><item><title>Система инициализации systemd</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-init-system/</link><pubDate>Wed, 27 Jul 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/systemd-init-system/</guid><description>&lt;h2 id="что-такое-система-инициализации"&gt;Что такое система инициализации&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Система инициализации&lt;/strong&gt; — это система в Linux, которая подготавливает к работе операционную систему. Система инициализации запускается ядром как первый процесс в операционной системе. И уже затем, этот первый процесс, запускает все остальные процессы. Также при выключении система инициализации занимается остановкой всех процессов.&lt;/p&gt;
+&lt;p&gt;Алгоритм загрузки операционной системы я описывал в &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/linux-boot-algorithm/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ этой статье
+&lt;/a&gt;
+.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Систем инициализации много, первой такой системой была &lt;strong&gt;SysV&lt;/strong&gt;, потом для &lt;strong&gt;Ubuntu&lt;/strong&gt; написали &lt;strong&gt;Upstart&lt;/strong&gt;. Но сейчас система инициализации &lt;a href="https://github.com/systemd/systemd"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ SystemD
+&lt;/a&gt;
+ становится системой инициализации по умолчанию во многих популярных дистрибутивах Linux. В том числе и в &lt;strong&gt;Ubuntu 22.04&lt;/strong&gt;, и в &lt;strong&gt;Debian 11&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Дата, время и часовой пояс в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/date-time-linux/</link><pubDate>Wed, 20 Jul 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/date-time-linux/</guid><description>&lt;h2 id="текущее-время-в-системе-linux"&gt;Текущее время в системе Linux&lt;/h2&gt;
+&lt;p&gt;Чтобы посмотреть текущее время на сервере linux воспользуйтесь командой &lt;strong&gt;date&lt;/strong&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ date
+Ср 13 июл 2022 13:40:27 UTC
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;В выводе мы видим не только дату и время, но также и часовой пояс. Сейчас вместо часового пояса используется UTC.&lt;/p&gt;
+&lt;p&gt;Также можно использовать другую команду — &lt;strong&gt;timedatectl&lt;/strong&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ timedatectl
+ Local time: Ср 2022-07-20 07:56:41 UTC
+ Universal time: Ср 2022-07-20 07:56:41 UTC
+ RTC time: Ср 2022-07-20 07:56:41
+ Time zone: UTC (UTC, +0000)
+System clock synchronized: yes
+ NTP service: active
+ RTC in local TZ: no
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;Без опций покажет текущее время, часовой пояс, а также другую информацию связанную с синхронизацией времени. Например в примере выше видно что время успешно синхронизуется (&lt;strong&gt;System clock synchronized: yes&lt;/strong&gt;) и синхронизация настроена (&lt;strong&gt;NTP service: active&lt;/strong&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;С помощью этой же утилиты (&lt;strong&gt;timedatectl&lt;/strong&gt;) мы будем настраивать часовой пояс и следить за синхронизацией времени.&lt;/p&gt;</description></item><item><title>Региональные настройки (locale) в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/locale-linux/</link><pubDate>Tue, 12 Jul 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/locale-linux/</guid><description>&lt;h2 id="locale-в-linux"&gt;Locale в linux&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Locale&lt;/strong&gt; (локаль) — это региональные настройки операционной системы.&lt;/p&gt;
+&lt;p&gt;Каждая &lt;strong&gt;GNU/Linux&lt;/strong&gt; система поставляется с конкретными региональными настройками. Эти настройки влияют на язык:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;интерфейса,&lt;/li&gt;
+&lt;li&gt;сообщений об ошибках;&lt;/li&gt;
+&lt;li&gt;справочной информации;&lt;/li&gt;
+&lt;li&gt;вывода консольных утилит.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Но &lt;strong&gt;locale&lt;/strong&gt; влияет не только на язык. Дополнительно это влияет на формат чисел, даты и времени, денежной валюты и другого.&lt;/p&gt;
+&lt;h2 id="определение-текущей-locale-в-системе"&gt;Определение текущей locale в системе&lt;/h2&gt;
+&lt;p&gt;Во-первых давайте определим с какими региональными настройками вы работаете в данный момент. Другими словами, какая locale сейчас используется в вашей linux системе. Для этого нужно выполнить команду &lt;strong&gt;locale&lt;/strong&gt; без дополнительных параметров:&lt;/p&gt;</description></item><item><title>Снапшоты репозиториев debian</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/debian-repository-snapshots/</link><pubDate>Thu, 16 Jun 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/debian-repository-snapshots/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Официальные снапшоты репозиториев &lt;strong&gt;Debian&lt;/strong&gt; доступны по адресу: &lt;a href="https://snapshot.debian.org/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ https://snapshot.debian.org/
+&lt;/a&gt;
+. Про обычные репозитории для Debian и Ubuntu я писал в &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/install-software/repositories/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ этой статье
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Здесь можно выбрать определённый архив и определённую временную метку. Используя эту информацию можно настроить свой &lt;strong&gt;sources.list&lt;/strong&gt;, чтобы обновлять сервер до определённого момента времени. Я это использовал, чтобы обновить множество серверов на Debian, до одинаковых версий пакетов.&lt;/p&gt;
+&lt;p&gt;И думаю, что программистам возможность просматривать исходный код для любой даты может быть очень полезна в поисках проблем. Например стало известно что после определённой даты пользователи столкнулись с проблемой, программист может посмотреть код программы до этой даты и после, чтобы найти что было изменено.&lt;/p&gt;</description></item><item><title>Настройка дампов ядра (core dumps) в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/logs-diagnostics/core-dumps/</link><pubDate>Tue, 31 May 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/logs-diagnostics/core-dumps/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;При работе в Linux у вас запускается множество процессов, но иногда какой-нибудь процесс может начать падать. Или какая-нибудь программа может не запускаться. Иногда разработчики для анализа таких ситуаций просят выслать им дамп ядра (&lt;strong&gt;core dumps&lt;/strong&gt;) относящийся к падению их программы.&lt;/p&gt;
+&lt;p&gt;Вообще &lt;strong&gt;core dumps&lt;/strong&gt; никак не связан с ядром Linux. Термин «Ядро» в этом случае относится к старой памяти на магнитных сердечниках из старых систем (&lt;strong&gt;&lt;a href="https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D1%8C_%D0%BD%D0%B0_%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D1%8B%D1%85_%D1%81%D0%B5%D1%80%D0%B4%D0%B5%D1%87%D0%BD%D0%B8%D0%BA%D0%B0%D1%85#:~:text=%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%20%D0%BD%D0%B0%20%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D1%8B%D1%85%20%D1%81%D0%B5%D1%80%D0%B4%D0%B5%D1%87%D0%BD%D0%B8%D0%BA%D0%B0%D1%85%20%5c%28%D0%B0%D0%BD%D0%B3%D0%BB,%D1%81%D0%B5%D1%80%D0%B4%D0%B5%D1%87%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2C%20%D0%BE%D0%B1%D1%8B%D1%87%D0%BD%D0%BE%20%D0%B8%D0%BC%D0%B5%D1%8E%D1%89%D0%B8%D1%85%20%D1%84%D0%BE%D1%80%D0%BC%D1%83%20%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%B0."
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ magnetic core memory
+&lt;/a&gt;
+&lt;/strong&gt;). Хотя такая память уже не используется, но термин &lt;strong&gt;core dumps&lt;/strong&gt; всё еще употребляется.&lt;/p&gt;</description></item><item><title>Репозитории Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/repositories/</link><pubDate>Wed, 18 May 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/repositories/</guid><description>&lt;h2 id="что-такое-репозиторий"&gt;Что такое репозиторий&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Репозиторий&lt;/strong&gt; — это своеобразное хранилище приложений. У многих &lt;strong&gt;GNU/Linux&lt;/strong&gt; дистрибутивов есть свои &lt;strong&gt;репозитории&lt;/strong&gt;. А также разработчики какого-нибудь отдельного программного обеспечения могут создать свой репозиторий. Но в этом случае такой репозиторий нужно разделить на ветки, одна ветка будет подходить для одной Linux системы, а другая для другой.&lt;/p&gt;
+&lt;p&gt;В репозиториях, которые подходят для &lt;strong&gt;Debian&lt;/strong&gt; и &lt;strong&gt;Ubuntu&lt;/strong&gt; приложения хранятся в виде архивов. Такие архивы называются &lt;strong&gt;пакетами&lt;/strong&gt;. Эти пакеты имеют особый формат — &lt;strong&gt;deb&lt;/strong&gt;. Есть ещё другой, популярный, формат пакетов — &lt;strong&gt;rpm&lt;/strong&gt;, но системы полагающиеся на такие пакеты я не рассматриваю.&lt;/p&gt;</description></item><item><title>Установка сервера времени Chrony на Debian 11</title><link>https://blog.sysadminium.ru/docs/linux/linux_servers/ntp/install-chrony-debian/</link><pubDate>Thu, 05 May 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/linux_servers/ntp/install-chrony-debian/</guid><description>&lt;h2 id="клиент-синхронизации-времени-на-systemd"&gt;Клиент синхронизации времени на SystemD&lt;/h2&gt;
+&lt;p&gt;В системах базирующихся на &lt;strong&gt;SystemD&lt;/strong&gt; клиентом синхронизации времени, по умолчанию, выступает служба &lt;strong&gt;systemd-timesyncd&lt;/strong&gt;.&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo systemctl status systemd-timesyncd
+● systemd-timesyncd.service - Network Time Synchronization
+ Loaded: loaded (/lib/systemd/system/systemd-timesyncd.service; enabled; vendor preset: enabled)
+ Active: active (running) since Thu 2022-05-05 12:05:00 MSK; 2s ago
+ Docs: man:systemd-timesyncd.service(8)
+ Main PID: 60424 (systemd-timesyn)
+ Status: &amp;#34;Initial synchronization to time server 91.189.94.4:123 (ntp.ubuntu.com).&amp;#34;
+ Tasks: 2 (limit: 2274)
+ Memory: 1.4M
+ CGroup: /system.slice/systemd-timesyncd.service
+ └─60424 /lib/systemd/systemd-timesyncd
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Эта служба использует конфиг &lt;strong&gt;/etc/systemd/timesyncd.conf&lt;/strong&gt;, именно в нём прописаны NTP сервера с которыми сервер синхронизирует своё время.&lt;/p&gt;</description></item><item><title>Настройка сети на Ubuntu</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/security/setting-up-a-network-on-ubuntu/</link><pubDate>Mon, 11 Apr 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/security/setting-up-a-network-on-ubuntu/</guid><description>&lt;h2 id="получение-информации-о-сетевых-интерфейсах"&gt;Получение информации о сетевых интерфейсах&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/security/setting-up-a-network-on-debian/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Здесь
+&lt;/a&gt;
+ я писал про настройку сети на &lt;strong&gt;Debian 11&lt;/strong&gt;, а в этой статье разберём всё тоже самое но для &lt;strong&gt;Ubuntu 22.04&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Посмотреть на доступные сетевые интерфейсы мы точно также можем с помощью утилиты &lt;code&gt;lshw&lt;/code&gt;.&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo lshw -C network
+ *-network:0
+ description: Ethernet controller
+ product: Virtio network device
+ vendor: Red Hat, Inc.
+ physical id: 12
+ bus info: pci@0000:00:12.0
+ version: 00
+ width: 64 bits
+ clock: 33MHz
+ capabilities: msix bus_master cap_list rom
+ configuration: driver=virtio-pci latency=0
+ resources: irq:11 ioport:e0e0(size=32) memory:fea93000-fea93fff memory:fe40c000-fe40ffff memory:fea00000-fea3ffff
+ *-virtio3
+ description: Ethernet interface
+ physical id: 0
+ bus info: virtio@3
+ logical name: ens18
+ serial: 02:6e:f0:fb:d4:71
+ capabilities: ethernet physical
+ configuration: autonegotiation=off broadcast=yes driver=virtio_net driverversion=1.0.0 ip=172.28.90.34 link=yes multicast=yes
+ *-network:1
+ description: Ethernet controller
+ product: Virtio network device
+ vendor: Red Hat, Inc.
+ physical id: 13
+ bus info: pci@0000:00:13.0
+ version: 00
+ width: 64 bits
+ clock: 33MHz
+ capabilities: msix bus_master cap_list rom
+ configuration: driver=virtio-pci latency=0
+ resources: irq:10 ioport:e100(size=32) memory:fea94000-fea94fff memory:fe410000-fe413fff memory:fea40000-fea7ffff
+ *-virtio4
+ description: Ethernet interface
+ physical id: 0
+ bus info: virtio@4
+ logical name: ens19
+ serial: 82:dd:88:27:00:a5
+ capabilities: ethernet physical
+ configuration: autonegotiation=off broadcast=yes driver=virtio_net driverversion=1.0.0 link=yes multicast=yes
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;В этом примере у меня два сетевых интерфейса: &lt;strong&gt;ens18&lt;/strong&gt; (02:6e:f0:fb:d4:71) и &lt;strong&gt;ens19&lt;/strong&gt; (82:dd:88:27:00:a5). При этом ip адрес назначен только на &lt;strong&gt;ens18&lt;/strong&gt; (172.28.90.34).&lt;/p&gt;</description></item><item><title>Настройка сети на Debian</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/security/setting-up-a-network-on-debian/</link><pubDate>Fri, 08 Apr 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/security/setting-up-a-network-on-debian/</guid><description>&lt;h2 id="получение-информации-о-сетевых-интерфейсах"&gt;Получение информации о сетевых интерфейсах&lt;/h2&gt;
+&lt;p&gt;В этой статье будем использовать утилиту sudo для административных действий.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Определить какие интерфейсы есть у вашего сервера поможет утилита &lt;strong&gt;lshw&lt;/strong&gt;. Но её предварительно нужно установить:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install lshw
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Эта утилита предназначена для определения железа вашего сервера. Например, с её помощью можно посмотреть какой на сервере процессор или оперативная память. Сейчас нам нужно получить информацию по сетевым интерфейсам, для этого используя параметр &lt;code&gt;-С network&lt;/code&gt; :&lt;/p&gt;</description></item><item><title>Ссылки в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/links-in-linux/</link><pubDate>Wed, 12 Jan 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/links-in-linux/</guid><description>&lt;h2 id="теория"&gt;Теория&lt;/h2&gt;
+&lt;p&gt;Для начала вспомним про хранение файлов. Файлы и каталоги на жестком диске хранятся в виде набора блоков. Информация о файле (метаданные), например время создания файла, хранится в индексном дескрипторе — &lt;strong&gt;inode&lt;/strong&gt;. &lt;strong&gt;Номер inode&lt;/strong&gt; является уникальным на файловой системе и связывается с определенным набором блоков. А &lt;strong&gt;имя файла&lt;/strong&gt; это всего лишь понятное для человека наименование которое относится к определенному &lt;strong&gt;inode&lt;/strong&gt;. А &lt;strong&gt;каталог&lt;/strong&gt; — это тоже файл, но особого типа, в котором содержится список имен файлов или других каталогов и указатели на &lt;strong&gt;inode&lt;/strong&gt; для этих файлов. Об этом подробнее я писал - &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/file-types-linux/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+.&lt;/p&gt;</description></item><item><title>Типы файлов в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/file-types-linux/</link><pubDate>Wed, 29 Dec 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/file-types-linux/</guid><description>&lt;h2 id="файлы-и-их-индексные-дескрипторы-inode"&gt;Файлы и их индексные дескрипторы (inode)&lt;/h2&gt;
+&lt;p&gt;Каждый файл содержит какие-то данные, но где храниться информация о самом файле? Такую информацию называют &lt;strong&gt;метаданными&lt;/strong&gt;. Метаданные хранятся в &lt;strong&gt;файловых дескрипторах&lt;/strong&gt;, которые называют &lt;strong&gt;inod&lt;/strong&gt;. Разные типы файловых систем работают с метаданными по разному, например &lt;strong&gt;ext4&lt;/strong&gt; выделяет некоторое место в начале раздела для хранения индексных дескрипторов. У каждого индексного дескриптора есть свой уникальный номер.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260622155353.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Индексный дескриптор хранит следующую информацию:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;свой номер;&lt;/li&gt;
+&lt;li&gt;тип файла;&lt;/li&gt;
+&lt;li&gt;владельца файла и права доступа к нему;&lt;/li&gt;
+&lt;li&gt;время:
+&lt;ul&gt;
+&lt;li&gt;создания файла (&lt;strong&gt;crtime&lt;/strong&gt;);&lt;/li&gt;
+&lt;li&gt;доступа к файлу, его ещё называют временем касания (&lt;strong&gt;atime&lt;/strong&gt;);&lt;/li&gt;
+&lt;li&gt;последнего изменения файла (&lt;strong&gt;mtime&lt;/strong&gt;);&lt;/li&gt;
+&lt;li&gt;последнего изменения метаданных файла (например изменили права доступа к файлу) (&lt;strong&gt;ctime&lt;/strong&gt;:);&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;физическое расположение блоков данных на диске.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Чтобы увидеть номера индексных дескрипторов к команде &lt;code&gt;ls&lt;/code&gt; добавляют опцию &lt;code&gt;-i&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Перемещение копирование и удаление файлов</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/moving-copying-deleting-files/</link><pubDate>Tue, 21 Dec 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/moving-copying-deleting-files/</guid><description>&lt;h2 id="создание-файлов-и-каталогов"&gt;Создание файлов и каталогов&lt;/h2&gt;
+&lt;p&gt;Создадим 1 файл, и 2 каталога. Для создания файла используем уже знакомую команду &lt;code&gt;touch&lt;/code&gt;, для создания каталога нужно использовать команду &lt;code&gt;mkdir&lt;/code&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ mkdir dir1
+$ mkdir dir2
+$ touch file1.txt
+
+$ ls -l
+итого 8
+drwxr-xr-x 2 alex alex 4096 дек 21 12:55 dir1
+drwxr-xr-x 2 alex alex 4096 дек 21 12:55 dir2
+-rw-r--r-- 1 alex alex 0 дек 21 12:55 file1.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Если нужно сделать некий путь из каталогов, то есть создать каталог, в нем еще один каталог и так далее, то для команды &lt;code&gt;mkdir&lt;/code&gt; нужно использовать опцию &lt;code&gt;-p&lt;/code&gt;, например:&lt;/p&gt;</description></item><item><title>Создание редактирование и чтение файлов</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/creating-editing-reading-files/</link><pubDate>Sat, 27 Nov 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/creating-editing-reading-files/</guid><description>&lt;h2 id="создание-файлов-и-просмотр-их-в-каталоге"&gt;Создание файлов и просмотр их в каталоге&lt;/h2&gt;
+&lt;p&gt;Все примеры я буду показывать на Debian 11, так как на Ubuntu 22.04 все выполняется аналогично. Вообще в Linux работа в терминале на любых системах практически одинакова. Поэтому создание, редактирование и чтение файлов можно продемонстрировать на любой системе.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Для создания текстового файла служит команда &lt;code&gt;touch&lt;/code&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ touch file.txt
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;С помощью команды &lt;code&gt;ls&lt;/code&gt; можно посмотреть какие файлы есть в каталоге:&lt;/p&gt;</description></item><item><title>GRUB 2 - Dual boot Ubuntu и Debian</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/grub-2-dual-boot-ubuntu-and-debian/</link><pubDate>Thu, 18 Nov 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/grub-2-dual-boot-ubuntu-and-debian/</guid><description>&lt;h2 id="что-такое-dual-boot-или-multi-boot"&gt;Что такое dual boot или multi boot&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Multi boot&lt;/strong&gt; (множественная загрузка) — это когда вы можете на одном компьютере загружать разные операционные системы. Чаще всего это Windows и различные Linux системы. &lt;strong&gt;Dual boot&lt;/strong&gt; (двойная загрузка) — это вариант &lt;strong&gt;Multi boot&lt;/strong&gt;, если используется всего 2 системы.&lt;/p&gt;
+&lt;p&gt;Причины использования dual boot:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Вы работаете на Windows, но хотите попробовать Linux.&lt;/li&gt;
+&lt;li&gt;Для одних операция вы используете Linux, а для других Windows, например - для работы Linux, для игр Windows.&lt;/li&gt;
+&lt;li&gt;У вас дома один компьютер. Вы предпочитаете работать в Linux, а другие члены вашей семьи используют Windows.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Минусы двойной загрузки:&lt;/p&gt;</description></item><item><title>Загрузчик GRUB 2</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/grub-2/</link><pubDate>Sat, 13 Nov 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/grub-2/</guid><description>&lt;h2 id="grub-2"&gt;GRUB 2&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;GRUB 2&lt;/strong&gt; (GRand Unified Bootloader / большой единый загрузчик) — это кроссплатформенный загрузчик операционных систем.&lt;/p&gt;
+&lt;p&gt;При старте системы, когда запускается &lt;strong&gt;GRUB 2&lt;/strong&gt; вы видите следующее меню:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260613220331.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Управление осуществляется следующими клавишами:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Стрелки «вверх/вниз»&lt;/strong&gt; — переход по пунктам меню;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;«Enter»&lt;/strong&gt; — загрузка выбранного пункта;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;«e»&lt;/strong&gt; — редактирование выбранного пункта;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;«c»&lt;/strong&gt; — запуск командной строки.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="настройка-grub-2"&gt;Настройка GRUB 2&lt;/h2&gt;
+&lt;p&gt;При загрузки &lt;strong&gt;GRUB 2&lt;/strong&gt; читает конфигурационный файл &lt;code&gt;/boot/grub/grub.cfg&lt;/code&gt;, но редактировать вручную его не нужно, об этом даже предупреждают в начале этого файла (на английском):&lt;/p&gt;</description></item><item><title>Алгоритм загрузки linux (BIOS и UEFI)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/linux-boot-algorithm/</link><pubDate>Sun, 07 Nov 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/loading_and_initialization/linux-boot-algorithm/</guid><description>&lt;h2 id="алгоритм-загрузки-linux-bios"&gt;Алгоритм загрузки linux (BIOS)&lt;/h2&gt;
+&lt;h3 id="bios"&gt;BIOS&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;BIOS&lt;/strong&gt; расшифровывается как &lt;strong&gt;Basic Input/Output System&lt;/strong&gt;, что в переводе — &lt;strong&gt;Базовая Система Ввода/Вывода&lt;/strong&gt;. Это специальная микросхема, которая находится на материнской плате компьютера.&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260612213009.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Когда компьютер только включается, то выполняется код из микросхемы &lt;strong&gt;BIOS.&lt;/strong&gt; Вначале этот код выполняет тестирование системы &lt;strong&gt;POST (power-on self test)&lt;/strong&gt;, этим тестированием проверяется аппаратная часть системы. А затем из всех дисков определяется загрузочный.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;BIOS&lt;/strong&gt; умеет работать только с дисками размеченными &lt;strong&gt;MBR&lt;/strong&gt; способом. На первом секторе такого диска находится так называемый &lt;strong&gt;MBR&lt;/strong&gt; (master boot record). Сектор диска имеет размер 512 байт. В эти 512 байт помещается маленький загрузчик и таблица разделов. Кстати, если диск не загрузочный, то вместо загрузчика там может находится код, который сообщает, что это не загрузочный диск (&lt;strong&gt;No bootable device&lt;/strong&gt;).&lt;/p&gt;</description></item><item><title>Файловые системы поддерживаемые Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/fajlovye_sistemy_podderzhivaemye_linux/</link><pubDate>Tue, 11 May 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/fajlovye_sistemy_podderzhivaemye_linux/</guid><description>&lt;h2 id="что-такое-файловая-система"&gt;Что такое файловая система&lt;/h2&gt;
 &lt;p&gt;Полезные данные, такие как файлы и каталоги, напрямую на диск не записываются. Между разделом диска и файлами существует прослойка в виде &lt;strong&gt;файловой системы&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Файловая система&lt;/strong&gt; — это средство, которое определяет различные правила работы с файлами, например:&lt;/p&gt;
 &lt;ul&gt;
@@ -38,14 +1137,34 @@ alex
 &lt;li&gt;какие метаданные будут использоваться;&lt;/li&gt;
 &lt;li&gt;как обезопасить файлы от порчи (например при некорректном выключении компьютера);&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;Метаданные&lt;/strong&gt; — это данные о данных, например файл содержит какие-то данные, а метаданные это:&lt;/p&gt;</description></item><item><title>Перемещение по каталогам linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/basics/peremeshchenie_po_katalogam_linux/</link><pubDate>Wed, 21 Apr 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/basics/peremeshchenie_po_katalogam_linux/</guid><description>&lt;h2 id="текущий-или-рабочий-каталога"&gt;Текущий или рабочий каталога&lt;/h2&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;&lt;strong&gt;Метаданные&lt;/strong&gt; — это данные о данных, например файл содержит какие-то данные, а метаданные это:&lt;/p&gt;</description></item><item><title>Перемещение по каталогам linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/peremeshchenie_po_katalogam_linux/</link><pubDate>Wed, 21 Apr 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/peremeshchenie_po_katalogam_linux/</guid><description>&lt;h2 id="текущий-или-рабочий-каталога"&gt;Текущий или рабочий каталога&lt;/h2&gt;
 &lt;p&gt;Все команды на этом уроке можно выполнять и на Ubuntu 22.04 и на Debian 11, при этом поведение будем одинаковым!&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
 &lt;p&gt;Первым делом нужно понять в каком каталоге вы находитесь, для этого есть команда &lt;code&gt;pwd&lt;/code&gt;:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;alex@deb:~$ pwd
 /home/alex
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Из вывода ясно что вы находитесь в каталоге &lt;strong&gt;/home/alex&lt;/strong&gt;, это домашний каталог пользователя &lt;strong&gt;alex&lt;/strong&gt;. Тот каталог в котором вы находитесь называют текущим или рабочим каталогом.&lt;/p&gt;
-&lt;h2 id="перемещение-по-каталогам"&gt;Перемещение по каталогам&lt;/h2&gt;
-&lt;p&gt;Перемещаться по каталогам в Linux не сложно, и для этого используют команду — &lt;code&gt;cd&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Единое дерево каталогов (стандарт FHS)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/basics/linux-filesystem-hierarchy/</link><pubDate>Tue, 06 Apr 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/basics/linux-filesystem-hierarchy/</guid><description>&lt;h2 id="единое-дерево-каталогов"&gt;Единое дерево каталогов&lt;/h2&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Из вывода ясно что вы находитесь в каталоге &lt;strong&gt;/home/alex&lt;/strong&gt;, это домашний каталог пользователя &lt;strong&gt;alex&lt;/strong&gt;. Тот каталог в котором вы находитесь называют текущим или рабочим каталогом.&lt;/p&gt;</description></item><item><title>Единое дерево каталогов (стандарт FHS)</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/linux-filesystem-hierarchy/</link><pubDate>Tue, 06 Apr 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/file_systems/linux-filesystem-hierarchy/</guid><description>&lt;h2 id="единое-дерево-каталогов"&gt;Единое дерево каталогов&lt;/h2&gt;
 &lt;p&gt;В дистрибутивах Linux нет привычных для пользователя Windows дисков, например диск &lt;code&gt;C:\&lt;/code&gt; или &lt;code&gt;D:\&lt;/code&gt;. Вместо этого в Linux существует единое дерево каталогов с корневым каталогом &lt;code&gt;/&lt;/code&gt;, который называют &amp;ldquo;root (&lt;em&gt;корень&lt;/em&gt;)&amp;rdquo;. Получается примерно такая древовидная структура каталогов:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;/
 /каталог_1
@@ -62,7 +1181,18 @@ alex
 /каталог_3/подкаталог_1
 /каталог_3/подкаталог_2
 /каталог_3/подкаталог_3
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;При этом могут использоваться разные физические диски или разделы на дисках. Схематически это можно представить таким образом:&lt;/p&gt;</description></item><item><title>Утилита tcpdump для анализа сети</title><link>https://blog.sysadminium.ru/docs/linux/utilities/tcpdump/</link><pubDate>Thu, 04 Mar 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/utilities/tcpdump/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;При этом могут использоваться разные физические диски или разделы на дисках. Схематически это можно представить таким образом:&lt;/p&gt;</description></item><item><title>Утилита tcpdump для анализа сети</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/tcpdump/</link><pubDate>Thu, 04 Mar 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/tcpdump/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;tcpdump&lt;/strong&gt; — это консольная утилита для захвата и анализа сетевого трафика. Она позволяет просматривать пакеты, проходящие через сетевой интерфейс, и фильтровать их по различным критериям (IP-адрес, порт, протокол и др.). Используется для диагностики сетевых проблем, мониторинга и отладки сетевых приложений.&lt;/p&gt;
 &lt;h2 id="установка-и-начало-использования"&gt;Установка и начало использования&lt;/h2&gt;
 &lt;p&gt;Установить эту утилиту в &lt;strong&gt;debian&lt;/strong&gt; или &lt;strong&gt;ubuntu&lt;/strong&gt; можно из стандартных репозиториев, например так:&lt;/p&gt;

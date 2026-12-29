@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Команды и утилиты on Sysadminium</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/</link><description>Recent content in Команды и утилиты on Sysadminium</description><generator>Hugo</generator><language>ru-ru</language><lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/index.xml" rel="self" type="application/rss+xml"/><item><title>Netwatch: кросплатформенная утилита для анализа сетевой активности</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/netwatch/</link><pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/netwatch/</guid><description>&lt;h2 id="netwatch"&gt;Netwatch&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://github.com/matthart1983/netwatch"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Netwatch
+&lt;/a&gt;
+ — кроссплатформенная утилита, написанная на Rust. Работает на Linux, macOS, Windows и FreeBSD. В Windows для захвата пакетов требуется Npcap.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Тестирование проводилось на &lt;code&gt;Debian 12&lt;/code&gt; и &lt;code&gt;Linux Mint 22.3&lt;/code&gt;.
+Версия Netwatch: &lt;code&gt;1.1.0&lt;/code&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Утилита мне действительно понравилась.&lt;/p&gt;
+&lt;p&gt;Для установки на Debian, Ubuntu или Linux Mint:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;curl -fsSL https://matthart1983.github.io/netwatch/apt/netwatch.gpg &lt;span style="color:#ae81ff"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | sudo tee /usr/share/keyrings/netwatch.gpg &amp;gt;/dev/null
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;echo &lt;span style="color:#e6db74"&gt;&amp;#34;deb [signed-by=/usr/share/keyrings/netwatch.gpg] \
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#e6db74"&gt;https://matthart1983.github.io/netwatch/apt stable main&amp;#34;&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; | sudo tee /etc/apt/sources.list.d/netwatch.list
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo apt update &lt;span style="color:#f92672"&gt;&amp;amp;&amp;amp;&lt;/span&gt; sudo apt install netwatch
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Запуск:&lt;/p&gt;</description></item><item><title>Комада pidstat</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/pidstat/</link><pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/pidstat/</guid><description>&lt;h2 id="команда-pidstat"&gt;Команда pidstat&lt;/h2&gt;
+&lt;p&gt;Команда &lt;code&gt;pidstat&lt;/code&gt; входит в пакет &lt;code&gt;sysstat&lt;/code&gt; и показывает статистику использования ресурсов &lt;strong&gt;по каждому процессу&lt;/strong&gt;: процессор, память, диск, переключения контекста. В отличие от &lt;code&gt;ps&lt;/code&gt;, которая показывает срез на текущий момент, &lt;code&gt;pidstat&lt;/code&gt; собирает данные &lt;strong&gt;за интервал времени&lt;/strong&gt; и может выводить их многократно. Благодаря этому с её помощью удобно искать процессы, которые грузят систему, и ловить кратковременные скачки нагрузки.&lt;/p&gt;
+&lt;p&gt;Установим пакет &lt;code&gt;sysstat&lt;/code&gt; и проверим версию:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;sudo apt install sysstat
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;pidstat -V
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;У меня версия - 12.6.1. От версии зависит набор опций и колонок в выводе. Например, в старых версиях нет колонки &lt;code&gt;%wait&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="синтаксис"&gt;Синтаксис&lt;/h2&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;pidstat [опции] [интервал [количество]]
+&lt;/code&gt;&lt;/pre&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;интервал&lt;/strong&gt; — через сколько секунд выводить статистику;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;количество&lt;/strong&gt; — сколько раз её выводить. Если не указать, то вывод будет бесконечным.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Если не указать интервал, то мы увидим статистику &lt;strong&gt;с момента загрузки системы&lt;/strong&gt;. Обычно это бесполезно, поэтому интервал указывайте всегда.&lt;/p&gt;</description></item><item><title>Openssl - проверка SSL сертификата сайта из консоли Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/check-ssl-certificate-from-linux/</link><pubDate>Thu, 12 Mar 2026 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/check-ssl-certificate-from-linux/</guid><description>&lt;h2 id="проверка-даты-окончания-сертификата"&gt;Проверка даты окончания сертификата&lt;/h2&gt;
+&lt;p&gt;Самое простое, что вы можете проверить, это дату окончания сертификата. Делается это с помощью утилиты &lt;strong&gt;openssl&lt;/strong&gt;. Вот так можно проверить дату окончания сертификата:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# echo | openssl s_client -connect example.com:443 \
+ -servername example.com 2&amp;gt;/dev/null | \
+ openssl x509 -noout -enddate
+
+notAfter=May 14 18:57:50 2026 GMT
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Сравните полученную дату с системным временем, иногда проблема кроется в неверном времени на сервере.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="проверка-сертификата-на-ошибки"&gt;Проверка сертификата на ошибки&lt;/h2&gt;
+&lt;p&gt;С помощью &lt;strong&gt;openssl&lt;/strong&gt; мы также можем проверить сертификат сайта на ошибки:&lt;/p&gt;</description></item><item><title>Утилита dmidecode</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/dmidecode-utility/</link><pubDate>Tue, 03 Dec 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/dmidecode-utility/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Я уже писал статью — &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/cli_bash/information-about-hardware/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ Получение информации о железе в Linux
+&lt;/a&gt;
+. А в текущей статье описывается специальная утилита &lt;strong&gt;dmidecode&lt;/strong&gt; для сбора информации о железе вашего сервера.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Desktop Management Interface (DMI)&lt;/strong&gt; — это стандарт, который описывает способ доступа к информации о системе. Этот стандарт используется для инвентаризации оборудования и управления системами на аппаратном уровне без необходимости прямого взаимодействия с устройствами. Вся информация хранится в специальной таблице &lt;strong&gt;(DMI Table)&lt;/strong&gt;, которая создаётся прошивкой BIOS или UEFI. Эта таблица содержит записи с данными о каждом аппаратном компоненте.&lt;/p&gt;</description></item><item><title>Утилита lshw</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/lshw-utility/</link><pubDate>Tue, 03 Dec 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/lshw-utility/</guid><description>&lt;h2 id="введение"&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;strong&gt;lshw (Lister Hardware)&lt;/strong&gt; умеет показывать данные о процессоре, памяти, материнке, дисках, сетевых интерфейсах и других компонентах сервера. Эта утилита выводит подробные данные, включая производителя, модель, версии прошивок, серийные номера и подобные сведенья. Умеет выводить информацию в разных форматах (TXT, XML, JSON, XTML).&lt;/p&gt;
+&lt;p&gt;Для своего запуска &lt;strong&gt;lshw&lt;/strong&gt; требует права &lt;strong&gt;root&lt;/strong&gt;. И в отличии от &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/dmidecode-utility/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ утилиты dmidecode
+&lt;/a&gt;
+ — эта утилита анализирует данные из &lt;strong&gt;ядра Linux&lt;/strong&gt;, файловых систем &lt;strong&gt;/proc&lt;/strong&gt; и &lt;strong&gt;/sys&lt;/strong&gt;, а также взаимодействует с драйверами устройств. Можно комбинировать обе утилиты для большей информативности, так как о чём-то лучше расскажет &lt;strong&gt;dmidecode&lt;/strong&gt;, а о чём-то &lt;strong&gt;lshw&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Утилита MegaCLI для MegaRaid</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/megacli-utility/</link><pubDate>Wed, 20 Nov 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/megacli-utility/</guid><description>&lt;h2 id="посмотреть-версию-утилиты"&gt;Посмотреть версию утилиты&lt;/h2&gt;
+&lt;p&gt;Я сам не помню как устанавливал утилиту &lt;strong&gt;MegaCLI&lt;/strong&gt;, но &lt;a href="https://geeksinfo.ru/ustanovka-megacli-v-debian-ili-ubuntu"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ вот одна из инструкций
+&lt;/a&gt;
+, она мной не проверена, но выглядит рабочей. Версия моей утилиты MegaCLI — &lt;strong&gt;8.07.10&lt;/strong&gt;. Это довольно старая версия, но и контроллер такой-же старый. Посмотреть версию своей утилиты вы можете так:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# megacli -v
+&lt;/code&gt;&lt;/pre&gt;&lt;h2 id="посмотреть-информацию-об-адаптере"&gt;Посмотреть информацию об адаптере&lt;/h2&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# megacli -AdpAllinfo -aALL
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Эта команда выводит информацию обо всех установленных в систему адаптерах. Вы увидите модель адаптера, версию прошивки, сколько портов поддерживается, сколько памяти содержится и какие RAID массивы можно создать. А также, сколько &lt;strong&gt;VD&lt;/strong&gt; (виртуальных устройств или массивов) уже есть, сколько из них сейчас в состоянии Degraded. И все возможности и ограничения вашего контроллера.&lt;/p&gt;</description></item><item><title>Утилита Rsync</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/rsync/</link><pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/rsync/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Утилита rsync&lt;/strong&gt; — это утилита для быстрого копирования файлов с локального компьютера на удалённый или наоборот.&lt;/p&gt;
+&lt;p&gt;Установить её можете из стандартных репозиториев:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# apt install rsync
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Получить справку по этой утилите можно &lt;a href="https://manpages.ubuntu.com/manpages/focal/man1/rsync.1.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+, или выполнив команду:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;# man rsync
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;В качестве транспорта может использовать протокол &lt;strong&gt;SSH&lt;/strong&gt;. И, настроив подключение с одного сервера на другой по ssh-ключам, вы можете использовать rsync в скриптах которые выполняются по расписанию.&lt;/p&gt;</description></item><item><title>Утилита Tmux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/tmux/</link><pubDate>Fri, 15 Mar 2024 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/tmux/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;strong&gt;tmux&lt;/strong&gt; позволяет создавать несколько сессий с виртуальными терминалами, получать к ним доступ и управлять с одного экрана. Вы можете отключиться от сессии с виртуальными терминалами, а сессия с запущенными там процессами продолжит работать в фоновом режиме. Затем, вы можете, снова, подключиться к этой сессии. Дополнительно терминал может быть разделён на несколько частей. И к одному сеансу tmux может быть подключено несколько пользователей.&lt;/p&gt;
+&lt;p&gt;Если вы ни разу не пользовались tmux, то вам наверное не стало яснее что такое tmux. Поэтому разберём всё на практике. Устанавливается утилита из стандартных репозиториев:&lt;/p&gt;</description></item><item><title>Утилита hping3</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/hping3/</link><pubDate>Mon, 23 Oct 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/hping3/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;strong&gt;hping3&lt;/strong&gt; — это сетевой инструмент, способный отправлять пакеты TCP/IP и отображать целевые ответы, как это делает программа ping с ICMP.&lt;/p&gt;
+&lt;p&gt;Эта утилита умеет обрабатывать фрагментацию, отправлять пакеты с произвольными данными и флагами, менять размеры пакетов, и даже может использоваться для передачи файлов. С помощью этой утилиты вы можете выполнять, например, следующие действия:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;проверять правила брандмауэра;&lt;/li&gt;
+&lt;li&gt;сканировать порты хоста в сети;&lt;/li&gt;
+&lt;li&gt;тестировать производительность сети с использованием различных протоколов;&lt;/li&gt;
+&lt;li&gt;передавать файлы в обход брандмауэра;&lt;/li&gt;
+&lt;li&gt;выполнять трассировку по определённым портам;&lt;/li&gt;
+&lt;li&gt;использовать для изучения TCI/IP.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Утилита устанавливается из стандартных репозиториев:&lt;/p&gt;</description></item><item><title>Утилита smbstatus</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/smbstatus/</link><pubDate>Fri, 06 Oct 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/smbstatus/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;strong&gt;smbstatus&lt;/strong&gt; является частью пакета &lt;strong&gt;Samba&lt;/strong&gt;. Это означает, если вы устанавливаете и настраиваете сервер Samba, то это утилита у вас уже есть и дополнительно ничего устанавливать не нужно.&lt;/p&gt;
+&lt;p&gt;Это очень простая программа для вывода списка текущих подключений &lt;strong&gt;Samba&lt;/strong&gt;. Её часто используют чтобы посмотреть кто какой файл заблокировал на сервере, или кто какую версию протокола для подключения использует. Или кто с каких компьютеров подключен.&lt;/p&gt;
+&lt;h2 id="практика"&gt;Практика&lt;/h2&gt;
+&lt;p&gt;Без опций утилита &lt;strong&gt;smbstatus&lt;/strong&gt; выводит информацию:&lt;/p&gt;</description></item><item><title>Утилита scp</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/scp/</link><pubDate>Wed, 04 Oct 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/scp/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Эта утилита обычно предустановлена в Linux системы. Во всяком случае в Debian или Ubuntu её дополнительно устанавливать не нужно. Она используется именно для копирования файлов по сети с использованием протокола SSH.&lt;/p&gt;
+&lt;p&gt;Так как эта утилита работает поверх протокола SSH, то и аутентификация используется от SSH. То есть мы можем использовать логин и пароль пользователя или SSH ключи.&lt;/p&gt;
+&lt;p&gt;Если мы копируем файл на удалённую систему, нужно чтобы у пользователя (под которым мы подключаемся к удалённой системе) были права на запись в каталог (в который мы производим копирование.)&lt;/p&gt;</description></item><item><title>Фильтруем вывод с помощью awk</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/filtering-awk/</link><pubDate>Wed, 13 Sep 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/filtering-awk/</guid><description>&lt;h2 id="синтаксис"&gt;Синтаксис&lt;/h2&gt;
+&lt;p&gt;Если упростить синтаксис команды &lt;strong&gt;awk&lt;/strong&gt;, то получим что-то вроде этого:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;awk (опции) (условие) &amp;#39;{ команда }&amp;#39;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="команды"&gt;Команды&lt;/h2&gt;
+&lt;p&gt;В этой статье будет рассмотрена только одна команда &lt;code&gt;'{print}'&lt;/code&gt; — она позволяет что-то выводить на экран терминала. Например мы можем вывести на экран определённый столбец. Столбцы обозначаются с помощью:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;$0&lt;/strong&gt; — все столбцы;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;$1&lt;/strong&gt; — первый столбец;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;$2&lt;/strong&gt; — второй столбец;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;$NF&lt;/strong&gt; — последний столбец.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ cat test.txt
+123 234 345 456 567
+qwe wer ert rty tyu
+asd sdf dfg fgh ghj
+zxc xcv cvb vbn bnm
+
+$ cat test.txt | awk &amp;#39;{print $0}&amp;#39;
+123 234 345 456 567
+qwe wer ert rty tyu
+asd sdf dfg fgh ghj
+zxc xcv cvb vbn bnm
+
+$ cat test.txt | awk &amp;#39;{print $1}&amp;#39;
+123
+qwe
+asd
+zxc
+
+$ cat test.txt | awk &amp;#39;{print $NF}&amp;#39;
+567
+tyu
+ghj
+bnm
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;К выводу можно добавить номер строки. Номер строки в &lt;strong&gt;awk&lt;/strong&gt; обозначается с помощью &lt;strong&gt;NR&lt;/strong&gt;, например:&lt;/p&gt;</description></item><item><title>Утилита jc</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/jc/</link><pubDate>Mon, 11 Sep 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/jc/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Данная утилита представлена на &lt;a href="https://github.com/kellyjonbrazil/jc"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ github.com
+&lt;/a&gt;
+. Она может пригодиться при создании скриптов, когда вывод команд будет передаваться другим системам, которые умеют принимать и обрабатывать &lt;strong&gt;json&lt;/strong&gt;. Ниже, на практике покажу как это работает.&lt;/p&gt;
+&lt;h2 id="практика"&gt;Практика&lt;/h2&gt;
+&lt;p&gt;Установить данный инструмент в &lt;strong&gt;Ubuntu&lt;/strong&gt; и &lt;strong&gt;Debian&lt;/strong&gt; можно с помощью &lt;strong&gt;apt&lt;/strong&gt; и стандартных репозиториев:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ apt install jc
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Но в репозиториях находится достаточно старая версия.&lt;/p&gt;
+&lt;p&gt;Лучше установить с помощью &lt;strong&gt;pip&lt;/strong&gt;:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ pip3 install jc
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;При установки с помощью &lt;strong&gt;pip&lt;/strong&gt; данная утилита будет располагаться в каталоге &lt;strong&gt;~/.local/bin/&lt;/strong&gt;:&lt;/p&gt;</description></item><item><title>Утилита ttyd</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ttyd/</link><pubDate>Mon, 11 Sep 2023 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ttyd/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Данная утилита доступна на &lt;a href="https://github.com/tsl0922/ttyd"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ github.com
+&lt;/a&gt;
+. Она позволяет запустить выполнение любой утилиты командной строки в браузере.&lt;/p&gt;
+&lt;p&gt;Примеры использования:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Может быть удобно, запустить &lt;strong&gt;top&lt;/strong&gt;, &lt;strong&gt;htop&lt;/strong&gt;, или что-то подобное в браузере. В отдельной вкладке браузера вы всегда сможете посмотреть нагруженность вашего сервера.&lt;/li&gt;
+&lt;li&gt;Можно запустить экземпляр &lt;strong&gt;bash&lt;/strong&gt; и работать в командной строке сервера в браузере. Это может быть удобно, если вы по какой-то причине не можете использовать &lt;strong&gt;ssh&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;И простые команды, которые при выполнении дают какой-то вывод и завершаются, можно запустить с помощью этой утилиты. Это могут быть такие команды как: &lt;strong&gt;ls&lt;/strong&gt;, &lt;strong&gt;df&lt;/strong&gt;, &lt;strong&gt;du&lt;/strong&gt; и тому подобное. При этом, как только вы обновляете страничку, на сервере выполняется данная утилита и результат выводится в браузере.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="практика"&gt;Практика&lt;/h2&gt;
+&lt;p&gt;Данная утилита состоит из одного бинарника, который можно скачать:&lt;/p&gt;</description></item><item><title>Утилита vmstat</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/vmstat/</link><pubDate>Tue, 01 Nov 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/vmstat/</guid><description>&lt;h2 id="утилитаvmstat"&gt;Утилита vmstat&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;strong&gt;vmstat&lt;/strong&gt; поможет вам увидеть статистику использования виртуальной памяти и другую информацию. Получить справку по этой утилите можно &lt;a href="https://man7.org/linux/man-pages/man8/vmstat.8.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+, или выполнив команду &lt;code&gt;man vmstat&lt;/code&gt;. Если выполнить её без дополнительных опций, то вы увидите следующий отчет:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ vmstat
+procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
+ r b swpd free buff cache si so bi bo in cs us sy id wa st
+ 1 0 0 426176 24312 342728 0 0 1469 104 124 543 2 4 94 0 0
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Такой отчет покажет текущую статистику, но вы можете задать два числа: период обновления и количество повторений. А также вы можете указать опцию &lt;code&gt;-t&lt;/code&gt;, чтобы к каждому выводу добавлялась временная метка.&lt;/p&gt;</description></item><item><title>Утилита fio</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/fio/</link><pubDate>Tue, 25 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/fio/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Утилита fio&lt;/strong&gt; позволяет выполнять нагрузочное тестирование дисковой подсистемы. Для этого она создаёт потоки или процессы, которые в свою очередь нагружают дисковую подсистему операциями ввода/вывода.&lt;/p&gt;
+&lt;p&gt;Так как эта утилита не предустановлена в систему, её нужно вначале установить. В &lt;strong&gt;Ubuntu 22.04&lt;/strong&gt; и в &lt;strong&gt;Debian 11&lt;/strong&gt; вы можете установить эту утилиту из стандартных репозиториев:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install fio
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Типичное использование &lt;strong&gt;fio&lt;/strong&gt; выглядит следующем образом:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo fio &amp;lt;файл задания&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;strong&gt;Файл задания&lt;/strong&gt; — это описание теста, который утилита должна выполнить.&lt;/p&gt;</description></item><item><title>Утилита iostat</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/iostat/</link><pubDate>Mon, 17 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/iostat/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;a href="https://man7.org/linux/man-pages/man1/iostat.1.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ iostat
+&lt;/a&gt;
+ используется для мониторинга нагрузки на дисковую подсистему. Она создает отчеты, первый отчет генерируется статистикой с момента загрузки системы и до выполнения команды. Каждый последующий отчет охватывает время с момента предыдущего отчета. Отчет состоит из статистики по CPU, и статистики для каждого диска или раздела. Эта утилита входит в пакет &lt;strong&gt;sysstat&lt;/strong&gt;, который вначале нужно установить:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install sysstat
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="работа-с-iostat"&gt;Работа с iostat&lt;/h2&gt;
+&lt;p&gt;Если выполнить эту команду без дополнительных опций, то вы увидите 1 отчет:&lt;/p&gt;</description></item><item><title>Утилита iotop и ionice</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/iotop-ionice/</link><pubDate>Mon, 17 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/iotop-ionice/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Мы уже разбирали некоторые утилиты для мониторинга за процессами. Например, рассмотрели утилиты: &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/top-utility/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ top
+&lt;/a&gt;
+ и &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/htop/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ htop
+&lt;/a&gt;
+. Утилита &lt;strong&gt;htop&lt;/strong&gt;, кстати, тоже умеет определять нагрузку на диск определённым процессом. Но рассматриваемая здесь утилита &lt;strong&gt;iotop&lt;/strong&gt;, была написана специально для этой задачи.&lt;/p&gt;
+&lt;p&gt;Она не предустановлена в системах &lt;strong&gt;Debian&lt;/strong&gt; и &lt;strong&gt;Ubuntu&lt;/strong&gt;. Поэтому вначале её нужно установить:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install iotop
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="работа-с-iotop"&gt;Работа с iotop&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;code&gt;iotop&lt;/code&gt; запускается только с админскими правами, поэтому для её запуска я использую &lt;code&gt;sudo&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Утилиты df, du и ncdu</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/df-du-ncdu/</link><pubDate>Mon, 17 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/df-du-ncdu/</guid><description>&lt;h2 id="за-что-отвечают-эти-команды"&gt;За что отвечают эти команды&lt;/h2&gt;
+&lt;p&gt;Команда &lt;code&gt;df&lt;/code&gt; позволяет определить занятое место на диске. С помощью команды &lt;code&gt;du&lt;/code&gt; можно посмотреть размер файлов. А утилита &lt;code&gt;ncdu&lt;/code&gt; позволяет быстро определить, что занимает больше всего места на диске. Так как все эти команды используются для определения занимаемого места на диске, то я решил их объединить в одну статью.&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="команда-df"&gt;Команда df&lt;/h2&gt;
+&lt;p&gt;Первая команда, которой нужно воспользоваться, чтобы быстро получить информацию о занятом месте на диске — это команда &lt;code&gt;df&lt;/code&gt;. Её удобно использовать с опцией &lt;code&gt;-h&lt;/code&gt;, чтобы смотреть информацию в удобном для человека виде:&lt;/p&gt;</description></item><item><title>Утилита ss</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ss/</link><pubDate>Fri, 14 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ss/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Эта утилита используется для вывода информации о сетевых подключениях. Она может отображать информацию, аналогичную &lt;code&gt;netstat&lt;/code&gt;, которую мы рассмотрели в &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/netstat/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ прошлой статье
+&lt;/a&gt;
+. Но &lt;code&gt;ss&lt;/code&gt; может показать больше информации чем другие инструменты.&lt;/p&gt;
+&lt;p&gt;Ещё одним преимуществом этой утилиты, является то, что она уже предустановлена и в &lt;strong&gt;Debian&lt;/strong&gt; и в &lt;strong&gt;Ubuntu&lt;/strong&gt;. И вам не нужно ставить пакет с устаревшими инструментами (это я про &lt;code&gt;net-tools&lt;/code&gt;).&lt;/p&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Если мы выполним &lt;code&gt;ss&lt;/code&gt; без дополнительных опций, то увидим только активные соединения (TCP и сокеты).&lt;/p&gt;</description></item><item><title>Утилита netstat</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/netstat/</link><pubDate>Tue, 11 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/netstat/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;Эта утилита используется для вывода информации о сетевых подключениях. Также она может показать таблицы маршрутизации, статистику по интерфейсам и другое. Эта утилита считается устаревшей и была заменена на утилиту &lt;code&gt;ss&lt;/code&gt;, которую я рассмотрю в следующей статье. Получить справку об этой утилите можно &lt;a href="https://man7.org/linux/man-pages/man8/netstat.8.html"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ здесь
+&lt;/a&gt;
+.&lt;/p&gt;
+&lt;p&gt;Утилита &lt;code&gt;netstat&lt;/code&gt; входит в пакет &lt;code&gt;net-tools&lt;/code&gt;. В этот же пакет также включены следующие инструменты: &lt;code&gt;arp&lt;/code&gt;, &lt;code&gt;ifconfig&lt;/code&gt;, &lt;code&gt;rarp&lt;/code&gt;, &lt;code&gt;nameif&lt;/code&gt; и &lt;code&gt;route&lt;/code&gt;. Все они считаются устаревшими, но иногда используются по привычке. И так, чтобы установить &lt;code&gt;net-tools&lt;/code&gt; выполните:&lt;/p&gt;</description></item><item><title>Текст в речь с помощью Festival в Linux</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/text-to-speech-festival/</link><pubDate>Fri, 07 Oct 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/text-to-speech-festival/</guid><description>&lt;h2 id="о-программе"&gt;О программе&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Festival&lt;/strong&gt; — это система преобразования текста в речь. Помимо простого преобразования текста в речь, его можно использовать в интерактивном командном режиме для тестирования и разработки различных аспектов технологии синтеза речи.&lt;/p&gt;
+&lt;p&gt;Фестиваль имеет два основных режима: командный и интерактивный.&lt;/p&gt;
+&lt;p&gt;У программы довольно много недостатков:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;неприятный голос;&lt;/li&gt;
+&lt;li&gt;в некоторых словах проглатываются определённые звуки;&lt;/li&gt;
+&lt;li&gt;если в тексте встречается некая последовательность символов, то может вылететь с ошибкой.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Но небольшие полезности можно заставить её проделывать. В конце статьи я покажу небольшой скрипт, который будет проговаривать текущую дату.&lt;/p&gt;</description></item><item><title>Утилита htop</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/htop/</link><pubDate>Wed, 21 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/htop/</guid><description>&lt;h2 id="утилита-htop"&gt;Утилита htop&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;code&gt;htop&lt;/code&gt; — это консольный диспетчер задач. Он похож на утилиту &lt;code&gt;top&lt;/code&gt;, которую мы рассмотрели в &lt;a href="https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/top-utility/"
+ 
+ target="_blank" rel="noopener noreferrer"&gt;
+ этой статье
+&lt;/a&gt;
+. Устанавливается &lt;code&gt;htop&lt;/code&gt; из стандартных репозиториев, например так:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install htop
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Пример работы утилиты:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260704214516.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Показанную информацию можно разбить на две части:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Сверху&lt;/strong&gt; — общая информация о системе.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Снизу&lt;/strong&gt; — информация по каждому процессу. При этом здесь есть две вкладки: первая это нагрузка на процессор и память, а вторая — нагрузка на дисковую подсистему.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;С помощью клавиши &lt;code&gt;Tab&lt;/code&gt; вы можете переключаться между вкладками &lt;code&gt;Main&lt;/code&gt; и &lt;code&gt;I/O&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Утилита top</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/top-utility/</link><pubDate>Mon, 19 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/top-utility/</guid><description>&lt;h2 id="утилита-top"&gt;Утилита top&lt;/h2&gt;
+&lt;p&gt;Утилита &lt;code&gt;top&lt;/code&gt; — это консольный диспетчер задач. Она показывает общую информацию о системе и информацию о каждом процессе. Это интерактивная утилита, то есть она постоянно обновляет данные и с ней можно взаимодействовать с помощью горячих клавиш.&lt;/p&gt;
+&lt;p&gt;Пример работы утилиты:&lt;/p&gt;
+&lt;p&gt;&lt;img src="Pasted_image_20260703164306.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Показанную информацию можно разбить на две части:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Сверху&lt;/strong&gt; — общая информация о системе.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Снизу&lt;/strong&gt; — информация по каждому процессу.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;h2 id="общая-информация-о-системе"&gt;Общая информация о системе&lt;/h2&gt;
+&lt;p&gt;На первой строке показаны: текущее время, uptime, количество активных пользователей, load average.&lt;/p&gt;</description></item><item><title>Команда ps</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ps-utility/</link><pubDate>Fri, 16 Sep 2022 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/ps-utility/</guid><description>&lt;h2 id="команда-ps"&gt;Команда ps&lt;/h2&gt;
+&lt;p&gt;Команда &lt;code&gt;ps&lt;/code&gt; используется для получения списка процессов в системе Linux со всеми их метриками и свойствами. Она показывает срез информации на данный момент времени. То есть некоторые свойства процесса могут изменяться со временем. Например, используемая оперативная память может вырасти или уменьшится. А команда &lt;code&gt;ps&lt;/code&gt; покажет занимаемую память процессом в данный момент.&lt;/p&gt;
+&lt;p&gt;Если вызвать &lt;code&gt;ps&lt;/code&gt; без аргументов то увидим процессы своего пользователя привязанные к текущему терминалу (TTY):&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ ps
+ PID TTY TIME CMD
+ 19104 pts/0 00:00:00 bash
+ 19113 pts/0 00:00:00 ps
+&lt;/code&gt;&lt;/pre&gt;
+&lt;div id="yandex_rtb_R-A-19820658-1"&gt;&lt;/div&gt;
+&lt;script&gt;
+window.yaContextCb.push(() =&gt; {
+ Ya.Context.AdvManager.render({
+ "blockId": "R-A-19820658-1",
+ "renderTo": "yandex_rtb_R-A-19820658-1"
+ })
+})
+&lt;/script&gt;
+
+&lt;p&gt;Чтобы посмотреть все процессы в системе используют опции &lt;code&gt;ax&lt;/code&gt;, я добавил &lt;code&gt;head&lt;/code&gt; чтобы вывести первые 10 процессов, так как их много:&lt;/p&gt;</description></item><item><title>Утилита tcpdump для анализа сети</title><link>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/tcpdump/</link><pubDate>Thu, 04 Mar 2021 00:00:00 +0000</pubDate><guid>https://blog.sysadminium.ru/docs/linux/adm_linux/utilities/tcpdump/</guid><description>&lt;h2 id="об-утилите"&gt;Об утилите&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;tcpdump&lt;/strong&gt; — это консольная утилита для захвата и анализа сетевого трафика. Она позволяет просматривать пакеты, проходящие через сетевой интерфейс, и фильтровать их по различным критериям (IP-адрес, порт, протокол и др.). Используется для диагностики сетевых проблем, мониторинга и отладки сетевых приложений.&lt;/p&gt;
+&lt;h2 id="установка-и-начало-использования"&gt;Установка и начало использования&lt;/h2&gt;
+&lt;p&gt;Установить эту утилиту в &lt;strong&gt;debian&lt;/strong&gt; или &lt;strong&gt;ubuntu&lt;/strong&gt; можно из стандартных репозиториев, например так:&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$ sudo apt install tcpdump
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Кстати, для работы с этой утилитой требуются админские права.&lt;/p&gt;</description></item></channel></rss>
